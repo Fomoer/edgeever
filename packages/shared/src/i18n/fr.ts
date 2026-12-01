@@ -67,6 +67,32 @@ export const fr = {
     checkbox: "Case à cocher",
     date: "Date"
   },
+  whiteboard: {
+    name: "Tableau blanc",
+    menuLabel: "Tableau blanc (Excalidraw)",
+    title: "Titre du tableau blanc",
+    back: "Retour aux notes",
+    save: "Enregistrer",
+    saving: "Enregistrement…",
+    saved: "Enregistré",
+    unsaved: "Non enregistré",
+    readOnly: "Lecture seule",
+    loading: "Chargement du tableau blanc…",
+    offline: "Reconnectez-vous pour enregistrer les fichiers du tableau blanc. Votre toile actuelle est conservée.",
+    conflict: "Ce tableau blanc a été mis à jour ailleurs. Rechargez-le avant d’enregistrer.",
+    reload: "Recharger",
+    error: "Échec de l’opération sur le tableau blanc. Veuillez réessayer.",
+    loadError: "Impossible de charger le contenu du tableau blanc.",
+    exportPng: "Exporter en PNG",
+    exportSvg: "Exporter en SVG",
+    exportFile: "Exporter en .excalidraw",
+    importFile: "Importer un .excalidraw",
+    copyImage: "Copier l’image",
+    copied: "Image copiée dans le presse-papiers",
+    copyFailed: "Impossible de copier l’image. Utilisez Exporter en PNG.",
+    emptyCanvas: "La toile est vide. Dessinez d’abord quelque chose.",
+    downloadSource: "Télécharger la source originale",
+  },
   poster: {
     design: {
       downloadSource: "Télécharger la source originale",
@@ -2699,12 +2725,14 @@ export const fr = {
   },
   options: {
     memoDensity: {
-      preview: "Liste avec aperçu",
+      preview: "Cartes avec aperçu",
       compact: "Liste compacte"
     },
     memoSort: {
       updatedDesc: "Modifiées récemment",
+      updatedAsc: "Plus anciennes modifications",
       createdDesc: "Date de création",
+      createdAsc: "Plus anciennes d'abord",
       titleAsc: "Titre A-Z",
       titleDesc: "Titre Z-A"
     },
@@ -2762,8 +2790,10 @@ export const fr = {
     listOptions: "Options de liste",
     filterTitle: "Filtre : {{label}}",
     sortTitle: "Tri : {{label}}",
-    previewList: "Liste avec aperçu",
+    viewTitle: "Vue : {{label}}",
+    previewList: "Cartes avec aperçu",
     compactList: "Liste compacte",
+    showDescription: "Afficher la description",
     emptyTrashTitle: "Vider la corbeille. Cette action est irréversible",
     emptyTrash: "Vider",
     more: "Plus",
@@ -4056,6 +4086,7 @@ export const fr = {
     descriptionPlaceholder: "Décrivez brièvement quand et comment utiliser ce modèle",
     noteTitle: "Titre de note par défaut",
     noteTitlePlaceholder: "par ex., [Hebdo] Note sans titre (laisser vide pour utiliser le nom du modèle)",
+    titleVariablesHint: "Variables prises en charge : {{date}}, {{date:YYYY/MM/DD}}, {{time}}, {{weekday}}, {{title}}, {{周次}}",
     tags: "Étiquettes prédéfinies",
     tagsPlaceholder: "par ex., travail, bilan (séparées par une virgule)",
     content: "Contenu Markdown du modèle",

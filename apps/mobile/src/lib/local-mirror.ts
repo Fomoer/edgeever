@@ -1,4 +1,4 @@
-import type { createEdgeEverClient, ListMemosResponse, MemoFilterMode, MemoSortMode } from "@edgeever/client";
+import type { createMobileEdgeEverClient, ListMemosResponse, MemoFilterMode, MemoSortMode } from "@edgeever/client/mobile";
 import {
   hasSyncStateReset,
   isSyncMetadataInitialized,
@@ -7,7 +7,7 @@ import {
   type MemoSummary,
   type Notebook,
   type TagSummary,
-} from "@edgeever/shared";
+} from "@edgeever/shared/mobile-native";
 import * as SQLite from "expo-sqlite";
 import { serializeMobileDatabaseWrites } from "./mobile-database-access";
 import { filterLocalMemosByExactTag, summarizeMobileTags } from "./mobile-tags";
@@ -133,13 +133,17 @@ export const listLocalMemos = async (scope: string, params: LocalMemoListParams)
 
   const orderBy = params.trash
     ? "deleted_at DESC, id DESC"
-    : params.sort === "created-desc"
-      ? "is_pinned DESC, created_at DESC, id DESC"
-      : params.sort === "title-asc"
-        ? "is_pinned DESC, title COLLATE NOCASE ASC, updated_at DESC, id DESC"
-        : params.sort === "title-desc"
-          ? "is_pinned DESC, title COLLATE NOCASE DESC, updated_at DESC, id DESC"
-          : "is_pinned DESC, updated_at DESC, id DESC";
+    : params.sort === "updated-asc"
+      ? "is_pinned DESC, updated_at ASC, id ASC"
+      : params.sort === "created-desc"
+        ? "is_pinned DESC, created_at DESC, id DESC"
+        : params.sort === "created-asc"
+          ? "is_pinned DESC, created_at ASC, id ASC"
+          : params.sort === "title-asc"
+            ? "is_pinned DESC, title COLLATE NOCASE ASC, updated_at DESC, id DESC"
+            : params.sort === "title-desc"
+              ? "is_pinned DESC, title COLLATE NOCASE DESC, updated_at DESC, id DESC"
+              : "is_pinned DESC, updated_at DESC, id DESC";
   const tag = params.tag?.trim() ?? "";
   const limit = params.limit ?? 50;
   const offset = Math.max(0, params.offset ?? 0);
@@ -254,7 +258,7 @@ export const replaceLocalMemoId = async (scope: string, temporaryId: string, mem
 };
 
 export const syncMobileLocalMirror = async (
-  client: ReturnType<typeof createEdgeEverClient>,
+  client: ReturnType<typeof createMobileEdgeEverClient>,
   scope: string,
   options: MobileLocalMirrorSyncOptions = {}
 ) => {
@@ -270,7 +274,7 @@ export const syncMobileLocalMirror = async (
 };
 
 const performMobileLocalMirrorSync = async (
-  client: ReturnType<typeof createEdgeEverClient>,
+  client: ReturnType<typeof createMobileEdgeEverClient>,
   scope: string,
   options: MobileLocalMirrorSyncOptions = {}
 ) => {

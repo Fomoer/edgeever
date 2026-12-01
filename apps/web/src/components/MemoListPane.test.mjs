@@ -72,3 +72,30 @@ describe("desktop bulk move", () => {
     expect(memoListSource).not.toContain("setMoveTargetNotebookId(notebook.id)");
   });
 });
+
+describe("desktop list options menu", () => {
+  test("prefixes the list density trigger with the view label like filter and sort", () => {
+    const source = readFileSync(new URL("./MemoListPane.tsx", import.meta.url), "utf8");
+
+    expect(source).toContain('t("memoList.viewTitle", { label: activeListDensityLabel })');
+  });
+
+  test("omits redundant sidebar navigation items and only shows empty trash in trash view", () => {
+    const memoListSource = readFileSync(new URL("./MemoListPane.tsx", import.meta.url), "utf8");
+    const mobileSheetsSource = readFileSync(new URL("./MemoListMobileSheets.tsx", import.meta.url), "utf8");
+    const desktopMenu = memoListSource.split('aria-label={t("memoList.moreActions")}')[1]?.split("</DropdownMenuContent>")[0];
+
+    expect(desktopMenu).toBeDefined();
+    expect(desktopMenu).not.toContain('t("memoList.tags")');
+    expect(desktopMenu).not.toContain('t("memoList.assets")');
+    expect(desktopMenu).not.toContain('t("memoList.trash")');
+    expect(desktopMenu).not.toContain("MCP Token");
+    expect(desktopMenu).toContain('{view === "trash" && (');
+    expect(desktopMenu).toContain('t("memoList.emptyTrash")');
+
+    expect(mobileSheetsSource).not.toContain("MCP Token");
+    expect(mobileSheetsSource).toContain('t("mobileSheets.tags")');
+    expect(mobileSheetsSource).toContain('t("mobileSheets.assets")');
+    expect(mobileSheetsSource).toContain('t("mobileSheets.emptyTrash")');
+  });
+});

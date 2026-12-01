@@ -29,6 +29,7 @@ import {
   Download,
   RotateCcw,
   FileText,
+  PenTool,
   Workflow,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -158,18 +159,16 @@ const SidebarTrashShortcut = ({
   return (
     <div className="group relative min-w-0 [container-type:inline-size]">
       <SidebarShortcutButton active={active} icon={<Trash2 className="h-4 w-4" />} label={t("notebookPane.trash")} onClick={onOpenTrash} showTooltip={false} />
-      {!active && (
-        <div className="pointer-events-none absolute right-0 top-full z-20 w-max pt-1 opacity-0 transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
-          <button
-            className="relative flex h-8 items-center gap-1.5 rounded-md border border-rose-200 bg-card px-2 text-xs font-medium text-rose-700 shadow-lg shadow-slate-900/10 transition-colors before:absolute before:-top-1 before:right-[calc(50cqw-4px)] before:h-2 before:w-2 before:rotate-45 before:border-l before:border-t before:border-rose-200 before:bg-card hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/70"
-            type="button"
-            onClick={onEmptyTrash}
-          >
-            <Trash2 className="h-3.5 w-3.5" />
-            {t("notebookPane.emptyTrash")}
-          </button>
-        </div>
-      )}
+      <div className="pointer-events-none absolute right-0 top-full z-20 w-max pt-1 opacity-0 transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
+        <button
+          className="relative flex h-8 items-center gap-1.5 rounded-md border border-rose-200 bg-card px-2 text-xs font-medium text-rose-700 shadow-lg shadow-slate-900/10 transition-colors before:absolute before:-top-1 before:right-[calc(50cqw-4px)] before:h-2 before:w-2 before:rotate-45 before:border-l before:border-t before:border-rose-200 before:bg-card hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/70"
+          type="button"
+          onClick={onEmptyTrash}
+        >
+          <Trash2 className="h-3.5 w-3.5" />
+          {t("notebookPane.emptyTrash")}
+        </button>
+      </div>
     </div>
   );
 };
@@ -347,6 +346,10 @@ const CreateMemoTypeItems = ({
       <DropdownMenuItem className="gap-2 text-xs leading-5" onSelect={() => onCreateMemo("poster")}>
         <FileText className="h-4 w-4 shrink-0" />
         <span className="min-w-0 flex-1 truncate">{t("poster.name")}</span>
+      </DropdownMenuItem>
+      <DropdownMenuItem className="gap-2 text-xs leading-5" onSelect={() => onCreateMemo("whiteboard")}>
+        <PenTool className="h-4 w-4 shrink-0" />
+        <span className="min-w-0 flex-1 truncate">{t("whiteboard.menuLabel")}</span>
         <span className={BETA_BADGE_CLASSNAME}>Beta</span>
       </DropdownMenuItem>
       <DropdownMenuItem className="gap-2 text-xs leading-5" onSelect={() => onCreateMemo("table")}>
@@ -785,7 +788,7 @@ export const NotebookPane = ({
                 <ChevronDown className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-data-[state=open]:rotate-180" aria-hidden="true" />
               </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" sideOffset={8} className="w-52">
+            <DropdownMenuContent align="start" sideOffset={8} className="w-60">
               <CreateMemoTypeItems onCreateMemo={onCreateMemo} onOpenTemplates={showTemplateEntry ? onOpenTemplates : undefined} />
             </DropdownMenuContent>
           </DropdownMenu>
@@ -941,7 +944,7 @@ export const NotebookPane = ({
                   </TooltipTrigger>
                   <TooltipContent side="right">{t("diagram.createType")}</TooltipContent>
                 </Tooltip>
-                <DropdownMenuContent align="start" side="right" sideOffset={8} className="w-52">
+                <DropdownMenuContent align="start" side="right" sideOffset={8} className="w-60">
                   <CreateMemoTypeItems onCreateMemo={onCreateMemo} onOpenTemplates={showTemplateEntry ? onOpenTemplates : undefined} />
                 </DropdownMenuContent>
               </DropdownMenu>

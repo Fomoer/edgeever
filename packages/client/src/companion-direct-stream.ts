@@ -18,7 +18,7 @@ import {
   companionFailureDiagnostics,
   fitCompanionTurnBody,
   sealCompanionProcess,
-} from "@edgeever/shared";
+} from "@edgeever/shared/companion";
 import { throwIfAborted } from "./abort-signal";
 import { createClientAiModel } from "./ai-model";
 
@@ -245,6 +245,9 @@ export const streamDirectCompanion = async (
         }),
       };
     });
+    // Mark the end of the prompt so Anthropic can reuse the tools, instructions and messages on later agent steps.
+    const lastMessage = messages.at(-1);
+    if (lastMessage && prepared.tools.length) lastMessage.providerOptions = { anthropic: { cacheControl: { type: "ephemeral" } } };
     const result = streamText({
       ...generation,
       messages,

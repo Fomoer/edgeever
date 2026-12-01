@@ -156,6 +156,7 @@ export const EDITOR_TOOLBAR_EXPANDED_STORAGE_KEY = "edgeever.editorToolbarExpand
 export const EDITOR_PHONE_PREVIEW_STORAGE_KEY = "edgeever.editor.phonePreviewOpen";
 export const EDITOR_PHONE_PREVIEW_FOLLOW_STORAGE_KEY = "edgeever.editor.phonePreviewFollow";
 export const MEMO_LIST_DENSITY_STORAGE_KEY = "edgeever.memoListDensity";
+const COMPACT_MEMO_DESCRIPTION_STORAGE_KEY = "edgeever.showCompactMemoDescription";
 export const MEMO_LIST_WIDTH_STORAGE_KEY = "edgeever.memoListWidth";
 export const MEMO_SORT_STORAGE_KEY = "edgeever.memoSort";
 export const NOTEBOOK_SORT_STORAGE_KEY = "edgeever.notebookSort";
@@ -176,12 +177,21 @@ export const NOTEBOOK_DRAG_MIME = "application/x-edgeever-notebook";
 
 export const getMemoSortOptions = (t: TFunction): Array<{ value: MemoSortMode; label: string }> => [
   { value: "updated-desc", label: t("options.memoSort.updatedDesc") },
+  { value: "updated-asc", label: t("options.memoSort.updatedAsc") },
   { value: "created-desc", label: t("options.memoSort.createdDesc") },
+  { value: "created-asc", label: t("options.memoSort.createdAsc") },
   { value: "title-asc", label: t("options.memoSort.titleAsc") },
   { value: "title-desc", label: t("options.memoSort.titleDesc") },
 ];
 
-const MEMO_SORT_VALUES: MemoSortMode[] = ["updated-desc", "created-desc", "title-asc", "title-desc"];
+const MEMO_SORT_VALUES: MemoSortMode[] = [
+  "updated-desc",
+  "updated-asc",
+  "created-desc",
+  "created-asc",
+  "title-asc",
+  "title-desc",
+];
 const NOTEBOOK_SORT_VALUES: NotebookSortMode[] = ["custom", "name-asc", "memo-count-desc", "updated-desc"];
 
 export const getNotebookSortOptions = (t: TFunction): Array<{ value: NotebookSortMode; label: string }> => [
@@ -494,6 +504,22 @@ export const writeMemoListDensityPreference = (density: MemoListDensity) => {
     window.localStorage.setItem(MEMO_LIST_DENSITY_STORAGE_KEY, density);
   } catch {
     // Local storage can be unavailable in private or restricted browser contexts.
+  }
+};
+
+export const readCompactMemoDescriptionPreference = () => {
+  try {
+    return window.localStorage.getItem(COMPACT_MEMO_DESCRIPTION_STORAGE_KEY) !== "false";
+  } catch {
+    return true;
+  }
+};
+
+export const writeCompactMemoDescriptionPreference = (show: boolean) => {
+  try {
+    window.localStorage.setItem(COMPACT_MEMO_DESCRIPTION_STORAGE_KEY, String(show));
+  } catch {
+    // The list can still apply the preference for the current session.
   }
 };
 
@@ -860,6 +886,14 @@ export const sortMemos = (memos: MemoSummary[], sortMode: MemoSortMode, prioriti
 
     if (sortMode === "created-desc") {
       return compareDateDesc(first.createdAt, second.createdAt);
+    }
+
+    if (sortMode === "created-asc") {
+      return compareDateDesc(second.createdAt, first.createdAt);
+    }
+
+    if (sortMode === "updated-asc") {
+      return compareDateDesc(second.updatedAt, first.updatedAt);
     }
 
     return compareDateDesc(first.updatedAt, second.updatedAt);

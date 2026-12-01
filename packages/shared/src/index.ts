@@ -70,6 +70,7 @@ export { attachDiagramScroll } from "./diagram-scroll";
 export * from "./front-matter";
 
 export * from "./poster";
+export * from "./whiteboard";
 
 export * from "./poster-fonts";
 export * from "./poster-platforms";
@@ -87,3 +88,4 @@ export * from "./publish-image";
 
 export * from "./table-sync";
 export * from "./client-id";
+export * from "./template-title";

@@ -90,13 +90,17 @@ EdgeEver 是一款現代化的開源筆記與個人知識庫工作區。它延�
 
 | 模組 | 核心功能與特性 |
 | :--- | :--- |
-| **寫作、整理與檢索** | • **沉浸式雙模編輯器**：可調三欄工作區，富文字與 Markdown 瞬時切換，內建筆記範本庫、數學與化學公式、語法突顯、大綱摺疊記憶及版本歷程回溯<br>• **自訂排版**：支援依筆記本或單篇自訂封面、章節導覽、內文主題配色、拍立得畫框與字級行距<br>• **多層級目錄與毫秒級檢索**：無限層級目錄樹、標籤體系、拖放排序與批次合併/移動，搭配毫秒級全文搜尋與歷史篩選<br>• **桌面端多視窗與大附件**：支援多視窗獨立編輯、外部編輯器修改附件自動回存；圖片上傳前自動壓縮 50%–90%，分塊串流上傳支援最大 1 GiB 附件 |
+| **寫作、整理與檢索** | • **沉浸式雙模編輯器**：可調三欄工作區，富文字與 Markdown 瞬時切換，內建筆記範本庫、數學與化學公式、語法突顯、大綱摺疊記憶及版本歷程回溯<br>• **自訂排版**：支援依筆記本或單篇自訂封面、章節導覽、內文主題配色、拍立得畫框與字級行距<br>• **多層級目錄與毫秒級檢索**：無限層級目錄樹、標籤體系、拖放排序與批次合併/移動，搭配毫秒級全文搜尋與歷史篩選<br>• **大附件與本機編輯回存**：支援筆記內直接預覽 PDF 與 Word 文件；桌面端可用本機軟體直接開啟 Word / Excel / PDF 等附件編輯，儲存後自動回存；圖片上傳前自動壓縮 50%–90%，分塊串流上傳支援最大 1 GiB 附件 |
 | **多形態富筆記與視覺化** | • **AI 多維表格與公開表單**：一句話產生結構化業務表（支援多命名視圖、多條件篩選、多欄位排序與儲存格連結直達），一鍵發布免登入外鏈收集表單<br>• **AI 心智圖與架構圖表**：支援互動式心智圖與 Mermaid 流程圖、循序圖、架構圖即時繪製及 AI 對話產生<br>• **AI 智慧資訊圖**：對話式一鍵產生時間線、對比矩陣、四象限圖等結構化視覺圖表<br>• **原生畫布海報筆記**：內建畫布級圖文排版與視覺卡片筆記形態，按兩下即改，輕鬆製作封面與社群視覺卡片 |
 | **全渠道採集與遷移** | • **瀏覽器擷取與 20+ 平台適配**：支援網頁內文提取、選取圖文與區域框選擷取，深度適配小紅書、X、Instagram、知乎、Reddit、GitHub、Bilibili、YouTube 等<br>• **行動端分享與桌面快捷截圖**：手機系統分享一鍵轉存圖片與公眾號文章；桌面端支援全域快捷鍵框選螢幕截圖直存筆記<br>• **微信聊天記錄一鍵歸檔**：手機與桌面端合併轉發整段對話，一鍵轉為保留時間軸、引用、表情與多媒體附件的結構化筆記<br>• **第三方筆記原生一鍵遷入**：圖形介面原生匯入 Evernote（印象筆記）、Obsidian、Notion、思源筆記、flomo、Joplin 及 Markdown 目錄，完整保留層級與附件 |
 | **排版分發與知識發布** | • **獨立知識庫網站發布**：一鍵將整個筆記本公開發布為帶目錄樹導覽的獨立靜態網站（支援密碼保護）<br>• **單篇筆記外鏈分享**：支援自訂短網址、存取密碼、有效期限、閱讀統計、摺疊大綱、QR Code 下載與 Raw Markdown 直連<br>• **帶排版複製**：保留目前排版樣式與圖片，可直接貼上到微信公眾號、知乎、X 文章、部落格等編輯器<br>• **高質感長圖與多格式匯出**：內建多款質感長圖主題與 Monogram 頭像，支援匯出高畫質長圖、程式碼卡片及標準 MD / HTML / PDF |
 | **AI 與 Agent 協同** | • **伴隨式 AI 助手與 BYOK**：側邊欄選取範圍/全文摘要、潤色、翻譯與超長文自動分段續寫；相容 OpenAI、Anthropic、Gemini 等協定並支援輸出預算控制<br>• **原生 Agent 協定（MCP & ACP）**：內建 Remote MCP（支援依筆記本精細化授權讀寫）；桌面端內建 ACP 直接喚起 Codex、Claude Code、Antigravity、CodeBuddy、WorkBuddy 協同創作<br>• **AI 影音語音轉文字**：用戶端提取音軌並自動切片，直連 OpenAI 相容語音模型轉寫並一鍵插入筆記 |
 | **外掛與主題生態** | • **官方市集與跨端同步**：支援從官方市集、GitHub 儲存庫或 Manifest 網址一鍵安裝擴充功能，已安裝外掛與主題隨工作區在 Web 與桌面端間自動同步<br>• **全能力外掛 API（`@edgeever/plugin-api`）**：開放筆記/範本/附件讀寫、編輯器與內嵌區塊（Embeds）互動、自訂面板（Panels）與全域指令、內建 AI 呼叫及桌面定時任務<br>• **無程式碼主題與宿主託管設定**：支援純宣告式 JSON 主題包自訂介面；提供宿主自動繪製的外掛設定表單、獨立鍵值儲存與加密憑據（Secrets）管理 |
 | **多端同步與自託管底座** | • **全平台瞬時同步與離線優先**：涵蓋 Web / macOS / Windows / Linux / iOS / Android 且無裝置數限制；斷網流暢寫作、連網增量同步，基於 SQLite 與無損 ZIP 匯入匯出<br>• **零成本 Serverless 與 Docker 自託管**：100% 執行於 Cloudflare 免費配額（約 15 萬條短筆記與 5 萬張圖片），或使用同一套程式碼在私有 VPS / NAS 上透過 Docker 一鍵部署<br>• **儲存擴充與第三方圖床**：實例支援掛載 S3 相容物件儲存（OSS）；支援桌面端 PicGo / PicList 及網頁與桌面端 CloudFlare ImgBed 圖床直傳<br>• **桌面端自動災備與企業級安全**：本機定時備份（多快照、可選 `.edgeever.enc` 密碼加密與 WebDAV 異地同步）；單一實例多帳號空間實體隔離、防暴力破解限流、TOTP 2FA 與工作階段管理 |
+
+## 不只是筆記
+
+除了作為個人筆記與知識庫，EdgeEver 也可以直接作為 **AI 自動化內容創作的底座** 使用。借助原生 MCP / ACP、開放外掛機制（支援定時任務與內建 AI 呼叫）、多形態富筆記（文件、多維表格、圖表、資訊圖表、海報）及全管道採集分發能力，你可以用 AI Agent 或外掛串聯起「素材沉澱 → 自動生成 → 人工審校 → 一鍵發布」的完整內容工作流。
 
 ## 部署
 
@@ -202,9 +206,9 @@ curl -fsSL https://edgeever.org/install.sh | bash
 
 ### 儲存擴充與第三方圖床
 
-- **OSS 物件儲存**：實例 Owner 可在**設定 → 進階設定 → OSS 物件儲存**中設定相容 S3 API 的物件儲存。切換儲存不會遷移或影響既有附件。
-- **桌面端 PicGo 圖床**：桌面端可以把新插入的圖片交給本機或你信任的遠端 PicGo、PicList 服務（例如 NAS），再由它上傳到 GitHub、SM.MS、又拍雲、七牛雲或自建圖床。位址只需以 `/upload` 結尾，經過反向代理的 PicList 也能使用。
-- **桌面端與網頁端 CloudFlare ImgBed**：使用 API Token 將新插入的圖片直接上傳到自建 [CloudFlare ImgBed](https://github.com/MarSeventh/CloudFlare-ImgBed)，目錄支援 `{Y}/{m}/{d}`、`{memoId}` 等佔位符。網頁端需要 HTTPS，並在圖床跨來源設定中允許目前 EdgeEver 來源和 `Authorization` 請求標頭。憑據僅儲存在目前瀏覽器或桌面端，圖片不納入 EdgeEver 備份。
+- **OSS 物件儲存**：支援為實例接入相容 S3 API 的物件儲存，靈活擴充附件儲存空間。
+- **PicGo / PicList 圖床**：桌面端支援對接本機或遠端 PicGo / PicList 服務，將圖片上傳至第三方或自建圖床。
+- **CloudFlare ImgBed**：桌面端與網頁端均支援直連自建 [CloudFlare ImgBed](https://github.com/MarSeventh/CloudFlare-ImgBed) 上傳圖片。
 
 ### 外掛與個人化主題
 
@@ -349,12 +353,15 @@ EdgeEver 是自行託管軟體。除官方展示實例外，專案維護者不�
   <a href="https://github.com/alyyasser"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/16476111?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@alyyasser" /></a>
   <a href="https://github.com/MadlyFX"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/4896705?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@MadlyFX" /></a>
   <a href="https://github.com/claude"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/81847?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@claude" /></a>
+  <a href="https://github.com/AdoShan"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/44154107?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@AdoShan" /></a>
   <a href="https://github.com/CottonChou"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/17818375?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@CottonChou" /></a>
   <a href="https://github.com/Z-DDV"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/122068983?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@Z-DDV" /></a>
   <a href="https://github.com/DavidPivert"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/61420909?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@DavidPivert" /></a>
   <a href="https://github.com/flipcyde101"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/169501444?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@flipcyde101" /></a>
   <a href="https://github.com/0xfelixli"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/81979996?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@0xfelixli" /></a>
   <a href="https://github.com/jayhemnani9910"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/193022578?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@jayhemnani9910" /></a>
+  <a href="https://github.com/JeffordCong"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/223650196?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@JeffordCong" /></a>
+  <a href="https://github.com/kvlshah"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/41369518?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@kvlshah" /></a>
   <a href="https://github.com/anhnt256"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/19179293?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@anhnt256" /></a>
   <a href="https://github.com/Golden007-prog"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/140976895?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@Golden007-prog" /></a>
   <a href="https://github.com/Sergmay911"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/304439776?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@Sergmay911" /></a>

@@ -2579,6 +2579,123 @@ html[data-edgeever-extension-theme] .edgeever-memo-divider {
   color: #64748b;
 }
 
+/* Show a borderless monospace H1-H6 level indicator in the left gutter only on the active heading line. */
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h1[data-active-heading="true"],
+.edgeever-editor[data-editor-theme="default"]:not([data-note-heading-style="numbered"]) .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"],
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h3[data-active-heading="true"],
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h4[data-active-heading="true"],
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h5[data-active-heading="true"],
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h6[data-active-heading="true"] {
+  position: relative;
+}
+
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h1[data-active-heading="true"]::before,
+.edgeever-editor[data-editor-theme="default"]:not([data-note-heading-style="numbered"]) .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"]::before,
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h3[data-active-heading="true"]::before,
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h4[data-active-heading="true"]::before,
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h5[data-active-heading="true"]::before,
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h6[data-active-heading="true"]::before {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 0.5rem);
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--editor-body-font-size, 1rem) * var(--active-heading-line-factor, 1.55));
+  color: rgb(var(--slate-400-rgb) / 0.85);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+:root.dark .edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h1[data-active-heading="true"]::before,
+:root.dark .edgeever-editor[data-editor-theme="default"]:not([data-note-heading-style="numbered"]) .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"]::before,
+:root.dark .edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h3[data-active-heading="true"]::before,
+:root.dark .edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h4[data-active-heading="true"]::before,
+:root.dark .edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h5[data-active-heading="true"]::before,
+:root.dark .edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h6[data-active-heading="true"]::before {
+  color: rgb(var(--slate-400-rgb) / 0.72);
+}
+
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h1[data-active-heading="true"]::before {
+  content: "H1";
+  --active-heading-line-factor: 1.92;
+}
+
+.edgeever-editor[data-editor-theme="default"]:not([data-note-heading-style="numbered"]) .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"]::before {
+  content: "H2";
+  --active-heading-line-factor: 1.65;
+}
+
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h3[data-active-heading="true"]::before {
+  content: "H3";
+  --active-heading-line-factor: 1.5525;
+}
+
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h4[data-active-heading="true"]::before {
+  content: "H4";
+  --active-heading-line-factor: 1.4875;
+}
+
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h5[data-active-heading="true"]::before {
+  content: "H5";
+  --active-heading-line-factor: 1.42;
+}
+
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h6[data-active-heading="true"]::before {
+  content: "H6";
+  --active-heading-line-factor: 1.36;
+}
+
+/* Clear the left accent border in bar heading style. */
+.edgeever-editor[data-editor-theme="default"][data-note-heading-style="bar"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"]::before {
+  right: calc(100% + 0.45rem + 4px);
+}
+
+.edgeever-editor[data-editor-theme="default"][data-note-heading-style="bar"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h3[data-active-heading="true"]::before {
+  right: calc(100% + 0.45rem + 3px);
+}
+
+/* Preserve the numbered H2 counter badge while surfacing H2 in its active-only kicker. */
+.edgeever-editor[data-editor-theme="default"][data-note-heading-style="numbered"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"]::after {
+  content: "H2 · SECTION " counter(note-prose-h2, decimal-leading-zero);
+}
+
+.edgeever-editor[data-editor-theme="default"][data-note-heading-style="numbered"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"]:last-of-type::after {
+  content: "H2 · SUMMARY";
+}
+
+.edgeever-editor[data-editor-theme="default"][data-note-heading-style="numbered"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h4[data-active-heading="true"]::before {
+  top: 1px;
+  --active-heading-line-factor: 1.4;
+}
+
+@media (max-width: 639px) {
+  .edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] :is(h1, h3, h4, h5, h6)[data-active-heading="true"]::before,
+  .edgeever-editor[data-editor-theme="default"]:not([data-note-heading-style="numbered"]) .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"]::before {
+    content: none;
+  }
+}
+
+@media print {
+  .edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] :is(h1, h3, h4, h5, h6)[data-active-heading="true"]::before,
+  .edgeever-editor[data-editor-theme="default"]:not([data-note-heading-style="numbered"]) .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"]::before {
+    content: none !important;
+  }
+
+  .edgeever-editor[data-editor-theme="default"][data-note-heading-style="numbered"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"]::after {
+    content: "SECTION " counter(note-prose-h2, decimal-leading-zero);
+  }
+
+  .edgeever-editor[data-editor-theme="default"][data-note-heading-style="numbered"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"]:last-of-type::after {
+    content: "SUMMARY";
+  }
+}
+
 /* Custom premium scrollbar style */
 ::-webkit-scrollbar {
   width: 6px;
@@ -2671,6 +2788,21 @@ html[data-edgeever-extension-theme] .edgeever-memo-divider {
   font-size: 1.2rem;
   border-left: 4px solid var(--brand-green);
   padding-left: 0.75rem;
+}
+.markdown-content h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.markdown-content h5,
+.markdown-content h6 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #334155;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
 }
 .markdown-content p {
   margin: 0.85rem 0;
@@ -3051,7 +3183,10 @@ html[data-edgeever-extension-theme] .edgeever-memo-divider {
 
 :root.dark .markdown-content h1,
 :root.dark .markdown-content h2,
-:root.dark .markdown-content h3 {
+:root.dark .markdown-content h3,
+:root.dark .markdown-content h4,
+:root.dark .markdown-content h5,
+:root.dark .markdown-content h6 {
   color: hsl(var(--foreground));
 }
 

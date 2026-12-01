@@ -77,7 +77,7 @@ struct ListActionsSheet: View {
                     optionRow(
                         active: env.preferences.listDensity == .preview,
                         icon: "doc.text",
-                        label: env.preferences.t("预览列表", en: "Preview list", pl: "Lista z podglądem")
+                        label: env.preferences.t("摘要卡片", en: "Preview cards", pl: "Karty z podglądem")
                     ) {
                         env.preferences.listDensity = .preview
                         dismiss()
@@ -103,11 +103,29 @@ struct ListActionsSheet: View {
                         dismiss()
                     }
                     optionRow(
+                        active: store.sort == .updatedAsc,
+                        icon: nil,
+                        label: env.preferences.t("最早更新", en: "Oldest updated", pl: "Najdawniej zaktualizowane")
+                    ) {
+                        store.sort = .updatedAsc
+                        store.reload(env: env)
+                        dismiss()
+                    }
+                    optionRow(
                         active: store.sort == .createdDesc,
                         icon: nil,
                         label: env.preferences.t("创建时间", en: "Created time", pl: "Data utworzenia")
                     ) {
                         store.sort = .createdDesc
+                        store.reload(env: env)
+                        dismiss()
+                    }
+                    optionRow(
+                        active: store.sort == .createdAsc,
+                        icon: nil,
+                        label: env.preferences.t("最早创建", en: "Oldest created", pl: "Najstarsze utworzone")
+                    ) {
+                        store.sort = .createdAsc
                         store.reload(env: env)
                         dismiss()
                     }

@@ -24,9 +24,7 @@ import {
   Search,
   MoreHorizontal,
   Tag,
-  Paperclip,
   Trash2,
-  KeyRound,
   CheckSquare,
   LayoutList,
   List,
@@ -55,6 +53,7 @@ import { IconTooltip } from "./editor/EditorPaneChrome";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
@@ -92,6 +91,8 @@ import {
   getNotebookMoveOptions,
   resolveSelectionMoveTargetNotebookId,
   readMemoListDensityPreference,
+  readCompactMemoDescriptionPreference,
+  writeCompactMemoDescriptionPreference,
   writeMemoListDensityPreference,
 } from "@/lib/app-helpers";
 import {
@@ -403,7 +404,6 @@ export const MemoListPane = ({
   onOpenTrash,
   onBackFromTrash,
   onClearTag,
-  onOpenSettings,
   onSyncMemos,
   onCreateMemo,
   onImportMarkdownFiles,
@@ -481,7 +481,6 @@ export const MemoListPane = ({
   onOpenTrash: () => void;
   onBackFromTrash: () => void;
   onClearTag: () => void;
-  onOpenSettings: () => void;
   onSyncMemos: () => void;
   onCreateMemo: () => void;
   onImportMarkdownFiles: (files: File[]) => void;
@@ -515,6 +514,7 @@ export const MemoListPane = ({
     staleTime: 30_000,
   });
   const [listDensity, setListDensity] = useState<MemoListDensity>(() => readMemoListDensityPreference());
+  const [showCompactDescription, setShowCompactDescription] = useState(readCompactMemoDescriptionPreference);
   const [lastSelectedMemoId, setLastSelectedMemoId] = useState<string | null>(null);
   const [moveTargetNotebookId, setMoveTargetNotebookId] = useState("");
   const [memoIdCopyNotice, setMemoIdCopyNotice] = useState<{ status: "copied" | "error"; id: string } | null>(null);
@@ -554,7 +554,7 @@ export const MemoListPane = ({
   const memoListVirtualizer = useVirtualizer({
     count: memos.length,
     getScrollElement: () => listScrollElement,
-    estimateSize: () => estimateMemoListItemSize(listDensity, isDesktopList),
+    estimateSize: () => estimateMemoListItemSize(listDensity, isDesktopList, showCompactDescription),
     overscan: MEMO_LIST_VIRTUAL_OVERSCAN,
     gap: isDesktopList ? 0 : MEMO_LIST_MOBILE_ITEM_GAP_PX,
     getItemKey: (index) => memos[index]?.id ?? index,
@@ -612,6 +612,7 @@ export const MemoListPane = ({
   const hasListConstraint = searchActive || filterMode !== "all" || Boolean(selectedTag);
   const activeFilterLabel = filterOptions.find((option) => option.value === filterMode)?.label ?? t("options.memoFilter.all");
   const activeSortLabel = memoSortOptions.find((option) => option.value === sortMode)?.label ?? t("options.memoSort.updatedDesc");
+  const activeListDensityLabel = listDensity === "compact" ? t("memoList.compactList") : t("memoList.previewList");
   const syncMemosTitle = !canSyncMemos
     ? t("memoList.manualSyncOffline")
     : isSyncingMemos
@@ -668,7 +669,7 @@ export const MemoListPane = ({
 
   const handleCopyContextMemoToWeChat = async () => {
     const memo = memoContextMenu?.memo;
-    if (!memo || memo.diagramKind || memo.structuredTable || memo.infographic || memo.poster || wechatCopyPendingRef.current) return;
+    if (!memo || memo.diagramKind || memo.structuredTable || memo.infographic || memo.poster || memo.whiteboard || wechatCopyPendingRef.current) return;
     setMemoContextMenu(null);
     wechatCopyPendingRef.current = true;
     if (wechatCopyNoticeTimerRef.current !== null) {
@@ -733,7 +734,7 @@ export const MemoListPane = ({
 
   useEffect(() => {
     memoListVirtualizer.measure();
-  }, [isDesktopList, listDensity, memoListVirtualizer]);
+  }, [isDesktopList, listDensity, showCompactDescription, memoListVirtualizer]);
 
   useEffect(() => {
     if (!hasMoreMemos || isLoadingMoreMemos) {
@@ -982,6 +983,11 @@ export const MemoListPane = ({
   const handleFilterModeChange = (value: MemoFilterMode) => {
     onClearSelection();
     onFilterModeChange(value);
+  };
+
+  const handleCompactDescriptionChange = (show: boolean) => {
+    setShowCompactDescription(show);
+    writeCompactMemoDescriptionPreference(show);
   };
 
   const handleListDensityChange = (value: MemoListDensity) => {
@@ -1316,8 +1322,8 @@ export const MemoListPane = ({
                 </DropdownMenuSubContent>
               </DropdownMenuSub>
               <DropdownMenuSub>
-                <DropdownMenuSubTrigger className="text-xs">{listDensity === "compact" ? t("memoList.compactList") : t("memoList.previewList")}</DropdownMenuSubTrigger>
-                <DropdownMenuSubContent className="w-40 border border-slate-200 bg-card py-1 shadow-md">
+                <DropdownMenuSubTrigger className="text-xs">{t("memoList.viewTitle", { label: activeListDensityLabel })}</DropdownMenuSubTrigger>
+                <DropdownMenuSubContent className="min-w-44 border border-slate-200 bg-card py-1 shadow-md">
                   <DropdownMenuItem
                     className={cn("text-xs", listDensity === "preview" && "bg-slate-100 text-slate-900")}
                     onClick={() => handleListDensityChange("preview")}
@@ -1334,6 +1340,15 @@ export const MemoListPane = ({
                   </DropdownMenuItem>
                 </DropdownMenuSubContent>
               </DropdownMenuSub>
+              {listDensity === "compact" && (
+                <DropdownMenuCheckboxItem
+                  className="text-xs"
+                  checked={showCompactDescription}
+                  onCheckedChange={handleCompactDescriptionChange}
+                >
+                  {t("memoList.showDescription")}
+                </DropdownMenuCheckboxItem>
+              )}
               <DropdownMenuItem
                 className="flex h-9 w-full items-center gap-2 px-3 text-left text-xs text-slate-700 hover:bg-slate-50 cursor-pointer outline-none"
                 disabled={!canSyncMemos || isSyncingMemos}
@@ -1342,35 +1357,18 @@ export const MemoListPane = ({
                 <RefreshCw className={cn("h-4 w-4 text-slate-500", isSyncingMemos && "animate-spin")} />
                 {syncMemosTitle}
               </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem
-                className="flex h-9 w-full items-center gap-2 px-3 text-left text-xs text-slate-700 hover:bg-slate-50 cursor-pointer outline-none"
-                onClick={onOpenTags}
-              >
-                <Tag className="h-4 w-4 text-slate-500" />
-                {t("memoList.tags")}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                className="flex h-9 w-full items-center gap-2 px-3 text-left text-xs text-slate-700 hover:bg-slate-50 cursor-pointer outline-none"
-                onClick={onOpenAssets}
-              >
-                <Paperclip className="h-4 w-4 text-slate-500" />
-                {t("memoList.assets")}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                className="flex h-9 w-full items-center gap-2 px-3 text-left text-xs text-slate-700 hover:bg-slate-50 cursor-pointer outline-none"
-                onClick={view === "trash" ? onEmptyTrash : onOpenTrash}
-              >
-                <Trash2 className="h-4 w-4 text-rose-700" />
-                {view === "trash" ? t("memoList.emptyTrash") : t("memoList.trash")}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                className="flex h-9 w-full items-center gap-2 px-3 text-left text-xs text-slate-700 hover:bg-slate-50 cursor-pointer outline-none"
-                onClick={onOpenSettings}
-              >
-                <KeyRound className="h-4 w-4 text-slate-500" />
-                MCP Token
-              </DropdownMenuItem>
+              {view === "trash" && (
+                <>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    className="flex h-9 w-full items-center gap-2 px-3 text-left text-xs text-slate-700 hover:bg-slate-50 cursor-pointer outline-none"
+                    onClick={onEmptyTrash}
+                  >
+                    <Trash2 className="h-4 w-4 text-rose-700" />
+                    {t("memoList.emptyTrash")}
+                  </DropdownMenuItem>
+                </>
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
           <div className="flex shrink-0 items-center gap-2 lg:hidden">
@@ -1493,6 +1491,7 @@ export const MemoListPane = ({
                       isTrashView={view === "trash"}
                       selectionMode={selectionMode}
                       listDensity={listDensity}
+                      showCompactDescription={showCompactDescription}
                       sortMode={view === "trash" ? "updated-desc" : sortMode}
                       multiSelectKeyDown={multiSelectKeyDown}
                       onOpen={() => onOpenMemo(memo.id)}
@@ -1664,7 +1663,7 @@ export const MemoListPane = ({
                     {t(isLocalMemoId(memoContextMenu.memo.id) ? "sharing.afterSync" : contextShareQuery.data?.share ? "sharing.manage" : "sharing.action")}
                   </DropdownMenuItem>
                   {!isLocalMemoId(memoContextMenu.memo.id) && <MemoNotebookSites key={memoContextMenu.memo.id} memoId={memoContextMenu.memo.id} presentation="menu" />}
-                  {!memoContextMenu.memo.diagramKind && !memoContextMenu.memo.structuredTable && !memoContextMenu.memo.infographic && !memoContextMenu.memo.poster && (
+                  {!memoContextMenu.memo.diagramKind && !memoContextMenu.memo.structuredTable && !memoContextMenu.memo.infographic && !memoContextMenu.memo.poster && !memoContextMenu.memo.whiteboard && (
                     <IconTooltip
                       side="right"
                       contentClassName="z-[110] max-w-xs whitespace-normal"
@@ -1767,6 +1766,8 @@ export const MemoListPane = ({
             canSelectMemos={canEnterSelectionMode}
             isSelectionMode={selectionMode}
             listDescription={listCountLabel}
+            showCompactDescription={showCompactDescription}
+            onCompactDescriptionChange={handleCompactDescriptionChange}
             listDensity={listDensity}
             listTitle={listTitle}
             sortMode={sortMode}
@@ -1783,10 +1784,6 @@ export const MemoListPane = ({
             onOpenAssets={() => {
               setMobileListActionsOpen(false);
               onOpenAssets();
-            }}
-            onOpenSettings={() => {
-              setMobileListActionsOpen(false);
-              onOpenSettings();
             }}
             onOpenTags={() => {
               setMobileListActionsOpen(false);

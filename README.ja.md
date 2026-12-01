@@ -90,13 +90,17 @@ EdgeEver は、オープンソースのノートと知識ベースの作業領�
 
 | モジュール | コア機能と特徴 |
 | :--- | :--- |
-| **執筆・整理と検索** | • **没入型デュアルモードエディタ**：幅調節可能な 3 ペイン構成、リッチテキストと Markdown の瞬時切り替え、内蔵テンプレートギャラリー、数式・化学式、コードハイライト、目次折りたたみ記憶、履歴リビジョン管理<br>• **カスタム組版**：ノートブックやノート単位でカバー、章ナビゲーション、本文カラーパレット、ポラロイド風画像フレーム、行間・余白をカスタマイズ可能<br>• **無制限階層ツリー＆ミリ秒単位の検索**：無制限階層のフォルダツリー、タグ管理、ドラッグ＆ドロップ並べ替え、ノートの一括結合・移動、ミリ秒単位の即時全文検索と履歴フィルタ<br>• **デスクトップ複数ウィンドウ＆大容量添付**：複数ウィンドウ独立編集と外部アプリ編集添付の自動書き戻し；画像アップロード前の 50%〜90% 自動軽量化と最大 1 GiB の分割ストリーミング転送に対応 |
+| **執筆・整理と検索** | • **没入型デュアルモードエディタ**：幅調節可能な 3 ペイン構成、リッチテキストと Markdown の瞬時切り替え、内蔵テンプレートギャラリー、数式・化学式、コードハイライト、目次折りたたみ記憶、履歴リビジョン管理<br>• **カスタム組版**：ノートブックやノート単位でカバー、章ナビゲーション、本文カラーパレット、ポラロイド風画像フレーム、行間・余白をカスタマイズ可能<br>• **無制限階層ツリー＆ミリ秒単位の検索**：無制限階層のフォルダツリー、タグ管理、ドラッグ＆ドロップ並べ替え、ノートの一括結合・移動、ミリ秒単位の即時全文検索と履歴フィルタ<br>• **大容量添付とネイティブ編集・自動書き戻し**：ノート内で PDF・Word を直接プレビュー可能；デスクトップでは Word・Excel・PDF などの添付ファイルをネイティブアプリで編集し保存時に自動書き戻し；画像アップロード前の 50%〜90% 自動軽量化と最大 1 GiB の分割ストリーミング転送に対応 |
 | **マルチモーダルノートと可視化** | • **AI 多次元テーブル＆一般公開フォーム**：自然言語プロンプトから型付き業務テーブルを生成（名前付きビュー、複数条件フィルタ、複数列ソート、セル内リンク直オープン）；ログイン不要の収集フォームをワンクリック公開<br>• **AI マインドマップ＆アーキテクチャ図**：対話型マインドマップおよび Mermaid フローチャート・シーケンス図・構成図のライブ描画と AI 対話生成に対応<br>• **AI インフォグラフィック**：対話形式でタイムライン、比較マトリクス、四象限チャートなどの構造化ビジュアル図表をワンクリック生成<br>• **ネイティブキャンバスポスターノート**：キャンバスベースのビジュアルカードノート形態を内蔵し、ダブルクリックでカバーや SNS カードを即座に編集 |
 | **全チャネル収集とデータ移行** | • **ブラウザクリップ＆ 20+ サービス対応**：Web 本文抽出、テキスト・画像選択クリップ、ページ領域選択クリップに対応；小紅書、X、Instagram、知乎、Reddit、GitHub、YouTube、Bilibili などを専用解析<br>• **モバイル共有＆デスクトップ範囲スクショ**：スマホ共有メニューから画像や記事を即保存；デスクトップではグローバルショートカットで画面範囲スクリーンショットを直接ノート化<br>• **WeChat チャット履歴のワンクリック保存**：モバイル・デスクトップの複数メッセージ転送からタイムライン、引用、スタンプ、メディア添付付き構造化ノートへ一括変換<br>• **サードパーティからのワンクリック移行**：GUI から Evernote、Obsidian、Notion、思源筆記（SiYuan）、flomo、Joplin および Markdown フォルダを、階層や添付ファイルごと一括インポート |
 | **組版配信と知識ベース公開** | • **独立した知識ベースサイト公開**：ノートブック全体をツリーナビゲーション付きの静的 Web サイトとしてワンクリック公開（パスワード保護対応）<br>• **単体ノートの外部共有リンク**：カスタム URL、パスワード、有効期限、閲覧数カウント、折りたたみ目次、QR コード保存、Raw Markdown 直リンクに対応<br>• **書式付きコピー**：現在の書式と画像を保持したままコピーし、WeChat・Substack・Medium・ブログなどのエディタにそのまま貼り付け可能<br>• **高画質縦長画像＆多形式書き出し**：洗練された縦長画像テーマとモノグラムアバターを内蔵し、高解像度画像、コードカード、MD / HTML / PDF 書き出しに対応 |
 | **AI と Agent 連携** | • **伴走型 AI アシスタント＆ BYOK**：サイドバーから選択範囲や全文の要約・推敲・翻訳、長文の自動分割連続生成に対応；OpenAI、Anthropic、Gemini 互換プロトコルと出力トークン予算制御をサポート<br>• **ネイティブ Agent プロトコル（MCP & ACP）**：ノートブック単位で読み書き権限を細かく設定できる Remote MCP を内蔵；デスクトップ版 ACP により Codex、Claude Code、Antigravity、CodeBuddy、WorkBuddy などのローカル Agent と直接協調作業<br>• **AI 音声・動画文字起こし**：クライアント側で音声トラックを抽出・自動分割し、OpenAI 互換音声モデルに直結して文字起こし結果をノートへ挿入 |
 | **プラグインとテーマエコシステム** | • **公式マーケット＆端末間同期**：公式マーケット、GitHub リポジトリ、Manifest URL からワンクリック導入でき、導入済みプラグインとテーマは Web・デスクトップのワークスペース間で自動同期<br>• **フル機能プラグイン API（`@edgeever/plugin-api`）**：ノート・テンプレート・添付の読み書き、エディタ選択範囲や独自埋め込み（Embeds）、サイドパネル（Panels）、グローバルコマンド、内蔵 AI 呼び出し、デスクトップ定期実行タスクを開放<br>• **ノーコードテーマ＆ホスト管理設定**：スクリプト実行なしの宣言的 JSON テーマパッケージによる外観カスタマイズに加え、ホスト自動描画の設定フォーム、独立キーバリューストレージ、暗号化シークレット（Secrets）管理を提供 |
 | **マルチ端末同期とセルフホスト基盤** | • **全プラットフォーム瞬時同期＆オフラインファースト**：Web / macOS / Windows / Linux / iOS / Android の公式アプリを台数制限なしで提供；オフライン執筆と増分同期、SQLite と可逆 ZIP 入出力に対応<br>• **ゼロコスト Serverless ＆ Docker セルフホスト**：Cloudflare 無料枠で 100% 無料稼働（短文約 15 万件＋画像約 5 万枚）、または同一コードベースを自宅サーバー・VPS・NAS に Docker でワンクリック配置<br>• **ストレージ拡張＆外部画像ホスティング**：インスタンス単位で S3 互換ストレージ（OSS）に対応；デスクトップの PicGo / PicList に加え、Web・デスクトップ双方で CloudFlare ImgBed 直アップロードに対応<br>• **デスクトップ自動バックアップ＆企業級セキュリティ**：定期ローカルバックアップ（複数世代・暗号化 `.edgeever.enc`・WebDAV 複製）；マルチアカウント空間の物理分離、ブルートフォース制限、TOTP 2FA、セッション管理を標準搭載 |
+
+## ノートにとどまらない活用
+
+個人のノート・ナレッジベースとしてだけでなく、EdgeEver は **AI による自動コンテンツ制作の基盤** としてもそのまま活用できます。ネイティブ MCP / ACP、オープンなプラグイン機構（定期実行タスクや内蔵 AI 呼び出しに対応）、多形態リッチノート（ドキュメント、多次元テーブル、図表、インフォグラフィック、ポスター）、そして全チャネル収集・配信機能により、AI エージェントやプラグインを使って「素材の蓄積 → 自動生成 → 人によるレビュー → ワンクリック公開」という一連のコンテンツワークフローを駆動できます。
 
 ## 導入
 
@@ -201,9 +205,9 @@ curl -fsSL https://edgeever.org/install.sh | bash
 
 ### ストレージ拡張とサードパーティ画像ホスティング
 
-- **OSS オブジェクトストレージ**：インスタンスのオーナーは **設定 → 詳細 → OSS オブジェクトストレージ** で S3 互換ストレージを設定できます。切り替えは既存添付を移さず、影響しません。
-- **デスクトップ版 PicGo 連携**：デスクトップ版は、このパソコンまたは信頼できる別のマシン（NAS など）の PicGo / PicList に挿入画像を渡し、GitHub、SM.MS、又拍雲、七牛雲や自前ホストへアップロードできます。アドレスは `/upload` で終われば良いので、リバースプロキシ配下の PicList も使えます。
-- **デスクトップ・Web 版 CloudFlare ImgBed**：API トークンで挿入画像を自前の [CloudFlare ImgBed](https://github.com/MarSeventh/CloudFlare-ImgBed) に直接アップロードできます。フォルダーは `{Y}/{m}/{d}` や `{memoId}` に対応します。Web 版では HTTPS と、EdgeEver のオリジンおよび `Authorization` ヘッダーを許可する CORS 設定が必要です。認証情報は現在のブラウザーまたはデスクトップアプリ内に保存されます。画像は EdgeEver のバックアップ対象外です。
+- **OSS オブジェクトストレージ**：インスタンスに S3 互換オブジェクトストレージを連携し、添付ファイルの保存容量を柔軟に拡張できます。
+- **PicGo / PicList**：デスクトップ版はローカルまたはリモートの PicGo / PicList サービスと連携し、サードパーティや自前の画像ホスティングへアップロードできます。
+- **CloudFlare ImgBed**：デスクトップ版・Web 版のどちらからでも、自前の [CloudFlare ImgBed](https://github.com/MarSeventh/CloudFlare-ImgBed) へ直接画像をアップロードできます。
 
 ### プラグインとカスタムテーマ
 
@@ -342,12 +346,15 @@ EdgeEver はセルフホスト型ソフトウェアです。公式デモを除�
   <a href="https://github.com/alyyasser"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/16476111?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@alyyasser" /></a>
   <a href="https://github.com/MadlyFX"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/4896705?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@MadlyFX" /></a>
   <a href="https://github.com/claude"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/81847?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@claude" /></a>
+  <a href="https://github.com/AdoShan"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/44154107?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@AdoShan" /></a>
   <a href="https://github.com/CottonChou"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/17818375?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@CottonChou" /></a>
   <a href="https://github.com/Z-DDV"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/122068983?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@Z-DDV" /></a>
   <a href="https://github.com/DavidPivert"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/61420909?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@DavidPivert" /></a>
   <a href="https://github.com/flipcyde101"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/169501444?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@flipcyde101" /></a>
   <a href="https://github.com/0xfelixli"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/81979996?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@0xfelixli" /></a>
   <a href="https://github.com/jayhemnani9910"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/193022578?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@jayhemnani9910" /></a>
+  <a href="https://github.com/JeffordCong"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/223650196?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@JeffordCong" /></a>
+  <a href="https://github.com/kvlshah"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/41369518?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@kvlshah" /></a>
   <a href="https://github.com/anhnt256"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/19179293?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@anhnt256" /></a>
   <a href="https://github.com/Golden007-prog"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/140976895?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@Golden007-prog" /></a>
   <a href="https://github.com/Sergmay911"><img src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/304439776?v=4&h=96&w=96&fit=cover&mask=circle&maxage=7d" width="48" height="48" alt="@Sergmay911" /></a>

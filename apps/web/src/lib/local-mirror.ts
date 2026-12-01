@@ -13,6 +13,7 @@ import {
   getImageOnlyDocumentImages,
   getInfographicSummary,
   getPosterSummary,
+  getWhiteboardSummary,
   getTableSummary,
   getNotebookDescendantIds,
   resolveMemoContentDoc,
@@ -89,6 +90,7 @@ const toSummary = (memo: MemoDetail): MemoSummary => ({
   ...getDiagramSummary(memo.contentMarkdown),
   ...getInfographicSummary(memo.contentMarkdown),
   ...getPosterSummary(memo.contentMarkdown),
+  ...getWhiteboardSummary(memo.contentMarkdown),
   ...getTableSummary(memo.contentMarkdown),
   tags: memo.tags,
   isPinned: memo.isPinned,
@@ -273,6 +275,8 @@ export const listLocalMemos = async (scope: string, params: LocalMemoListParams)
     if (params.trash) return (right.deletedAt ?? "").localeCompare(left.deletedAt ?? "") || right.id.localeCompare(left.id);
     if (left.isPinned !== right.isPinned) return left.isPinned ? -1 : 1;
     if (params.sort === "created-desc") return right.createdAt.localeCompare(left.createdAt) || right.id.localeCompare(left.id);
+    if (params.sort === "created-asc") return left.createdAt.localeCompare(right.createdAt) || left.id.localeCompare(right.id);
+    if (params.sort === "updated-asc") return left.updatedAt.localeCompare(right.updatedAt) || left.id.localeCompare(right.id);
     if (params.sort === "title-asc" || params.sort === "title-desc") {
       const titleCompare = (left.title || left.excerpt).localeCompare(right.title || right.excerpt, "zh-CN");
       if (titleCompare !== 0) return params.sort === "title-desc" ? -titleCompare : titleCompare;
