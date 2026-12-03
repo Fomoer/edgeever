@@ -1064,6 +1064,10 @@ export const ru = {
     },
   },
   notebookTree: {
+    copyId: "Скопировать ID блокнота",
+    copyIdAfterSync: "Синхронизируйте, чтобы скопировать ID блокнота",
+    idCopied: "ID блокнота скопирован: {{id}}",
+    idCopyFailed: "Не удалось скопировать ID блокнота.",
     dragNotebook: "Переместить блокнот «{{name}}»",
     expandCollapse: "Развернуть/свернуть",
     collapse: "Свернуть {{name}}",
@@ -1444,6 +1448,8 @@ export const ru = {
       version: "Версия",
       source: "Источник",
       installedAt: "Установлен",
+      author: "Автор",
+      category: "Категория",
       networkHosts: "Объявленные сайты (устаревшие метаданные)",
     },
     updates: {
@@ -1465,6 +1471,7 @@ export const ru = {
     panel: "Панель плагина",
     panelDescription: "Этот интерфейс предоставлен включённым доверенным плагином.",
     sources: {
+      official: "Официальный",
       verified: "Проверено",
       community: "Сообщество",
       github: "Установка с GitHub",
@@ -1490,6 +1497,13 @@ export const ru = {
       precheckRunning: "Предпроверка…",
       precheckPassed: "Предпроверка пройдена. Добавьте plugins/{{id}}.json в репозиторий сообщества с тем же URL и ID плагина.",
       openSubmission: "Открыть инструкцию по отправке",
+      searchPlaceholder: "Поиск плагинов…",
+      installedOnly: "Только установленные",
+      count: "Показано плагинов: {{count}}",
+      noMatches: "Подходящие плагины не найдены.",
+      installed: "Установлен",
+      official: "Официальный",
+      installFromUrl: "Установить по URL",
     },
     toolbar: {
       open: "Плагины",

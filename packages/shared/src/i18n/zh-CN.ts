@@ -1064,6 +1064,10 @@ export const zhCN = {
     },
   },
   notebookTree: {
+    copyId: "复制笔记本 ID",
+    copyIdAfterSync: "同步后可复制笔记本 ID",
+    idCopied: "笔记本 ID 已复制：{{id}}",
+    idCopyFailed: "复制笔记本 ID 失败。",
     dragNotebook: "移动笔记本「{{name}}」",
     expandCollapse: "展开/折叠",
     collapse: "收起 {{name}}",
@@ -1444,6 +1448,8 @@ export const zhCN = {
       version: "版本",
       source: "来源",
       installedAt: "安装时间",
+      author: "作者",
+      category: "分类",
       networkHosts: "声明的网站（旧版元数据）",
     },
     updates: {
@@ -1465,6 +1471,7 @@ export const zhCN = {
     panel: "插件面板",
     panelDescription: "此界面由已启用的受信任插件提供。",
     sources: {
+      official: "官方",
       verified: "已验证",
       community: "社区",
       github: "GitHub 自由安装",
@@ -1490,6 +1497,13 @@ export const zhCN = {
       precheckRunning: "正在预检…",
       precheckPassed: "预检通过。请在社区仓库新增 plugins/{{id}}.json，并让其中的仓库地址和插件 ID 与这里一致。",
       openSubmission: "打开提交说明",
+      searchPlaceholder: "搜索插件…",
+      installedOnly: "仅显示已安装",
+      count: "当前显示 {{count}} 个插件",
+      noMatches: "没有找到匹配的插件。",
+      installed: "已安装",
+      official: "官方",
+      installFromUrl: "从链接安装",
     },
     toolbar: {
       open: "插件",

@@ -1053,6 +1053,10 @@ export const pl = {
     },
   },
   notebookTree: {
+    copyId: "Kopiuj ID notatnika",
+    copyIdAfterSync: "Zsynchronizuj, aby skopiować ID notatnika",
+    idCopied: "Skopiowano ID notatnika: {{id}}",
+    idCopyFailed: "Nie udało się skopiować ID notatnika.",
     dragNotebook: "Przenieś notatnik „{{name}}”",
     expandCollapse: "Rozwiń/zwiń",
     collapse: "Zwiń {{name}}",
@@ -1433,6 +1437,8 @@ export const pl = {
       version: "Wersja",
       source: "Źródło",
       installedAt: "Zainstalowano",
+      author: "Autor",
+      category: "Kategoria",
       networkHosts: "Zadeklarowane witryny (starsze metadane)",
     },
     updates: {
@@ -1454,6 +1460,7 @@ export const pl = {
     panel: "Panel wtyczki",
     panelDescription: "Ten interfejs zapewnia włączona zaufana wtyczka.",
     sources: {
+      official: "Oficjalna",
       verified: "Zweryfikowana",
       community: "Społeczność",
       github: "Instalacja ręczna z GitHub",
@@ -1479,6 +1486,13 @@ export const pl = {
       precheckRunning: "Trwa wstępna kontrola…",
       precheckPassed: "Wstępna kontrola zakończona. Dodaj plugins/{{id}}.json w repozytorium społeczności, z tym samym adresem repozytorium i identyfikatorem wtyczki.",
       openSubmission: "Otwórz instrukcję zgłoszenia",
+      searchPlaceholder: "Szukaj wtyczek…",
+      installedOnly: "Tylko zainstalowane",
+      count: "Wyświetlono {{count}} wtyczek",
+      noMatches: "Nie znaleziono pasujących wtyczek.",
+      installed: "Zainstalowano",
+      official: "Oficjalna",
+      installFromUrl: "Zainstaluj z URL",
     },
     toolbar: {
       open: "Wtyczki",

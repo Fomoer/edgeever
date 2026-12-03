@@ -153,6 +153,9 @@
       }
     }
   },
+  "discourseLoadedPosts": {
+    "message": "剪藏时已加载的楼层"
+  },
   "sourceLabel": {
     "message": "来源"
   },
@@ -507,6 +510,9 @@
   "videoNotRead": {
     "message": "没有读到这个视频"
   },
+  "feishuEmbeddedMedia": {
+    "message": "嵌入媒体"
+  },
   "videoSourceLabel": {
     "message": "来源"
   },
@@ -820,5 +826,37 @@
   },
   "regionEmpty": {
     "message": "该区域没有可读内容或已被移除，请重新选择。"
+  },
+  "organizeClip": {
+    "message": "整理"
+  },
+  "clipNotebook": {
+    "message": "笔记本"
+  },
+  "clipTags": {
+    "message": "标签"
+  },
+  "addClipTag": {
+    "message": "添加标签"
+  },
+  "removeClipTag": {
+    "message": "移除 $TAG$",
+    "placeholders": {
+      "tag": {
+        "content": "$1"
+      }
+    }
+  },
+  "applyClipChanges": {
+    "message": "保存修改"
+  },
+  "clipUpdated": {
+    "message": "修改已保存。"
+  },
+  "clipInstanceChanged": {
+    "message": "请切回保存此剪藏的实例。"
+  },
+  "clipEditorFailed": {
+    "message": "无法打开剪藏编辑窗口。"
   }
 }
