@@ -11,16 +11,19 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { createClientUuid } from "@/lib/client-id";
 import {
   CustomEditorThemeFileError,
   DEFAULT_CUSTOM_LIGHT_COLORS,
   DEFAULT_CUSTOM_DARK_COLORS,
   MAX_CUSTOM_EDITOR_THEME_FILE_BYTES,
   customEditorThemeFileName,
+  customEditorThemeManifestFileName,
   getEditorThemeContrastIssues,
   isValidThemeColors,
   parseCustomEditorThemeFile,
   serializeCustomEditorTheme,
+  serializeCustomEditorThemeAsManifest,
   type CustomEditorTheme,
   type ThemeColors,
 } from "@/lib/custom-editor-theme";
@@ -105,7 +108,7 @@ export const CustomEditorThemeDialog = ({
         throw new CustomEditorThemeFileError("fileTooLarge", "Editor theme file is too large.");
       }
       const imported = parseCustomEditorThemeFile(await file.text());
-      setDraft({ id: `custom-${crypto.randomUUID()}`, ...imported });
+      setDraft({ id: `custom-${createClientUuid()}`, ...imported });
       setActiveMode("light");
     } catch (error) {
       setImportError(describeImportError(error));
@@ -119,6 +122,17 @@ export const CustomEditorThemeDialog = ({
     const anchor = document.createElement("a");
     anchor.href = url;
     anchor.download = customEditorThemeFileName(draft.name);
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 0);
+  };
+
+  const handleExportManifest = () => {
+    const url = URL.createObjectURL(new Blob([serializeCustomEditorThemeAsManifest(draft)], { type: "application/json;charset=utf-8" }));
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = customEditorThemeManifestFileName(draft.name);
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
@@ -278,6 +292,10 @@ export const CustomEditorThemeDialog = ({
             <Button variant="ghost" size="sm" className="h-8 px-2.5 text-xs text-slate-500 hover:text-slate-800" disabled={!valid} onClick={handleExport}>
               <Download className="h-3.5 w-3.5 mr-1" />
               {t("settings.customEditorTheme.export")}
+            </Button>
+            <Button variant="ghost" size="sm" className="h-8 px-2.5 text-xs text-slate-500 hover:text-slate-800" disabled={!valid} onClick={handleExportManifest}>
+              <Download className="h-3.5 w-3.5 mr-1" />
+              {t("settings.customEditorTheme.exportManifest")}
             </Button>
             <input
               ref={fileInputRef}
