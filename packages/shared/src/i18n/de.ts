@@ -1155,7 +1155,10 @@ export const de = {
       "discardingConflicts": "Cloud-Versionen werden verwendet",
       "retry": "{{count}} Synchronisierungselemente erfordern Aufmerksamkeit",
       "pending": "{{count}} ausstehend",
-      "synced": "Synchronisiert"
+      "synced": "Synchronisiert",
+      "uploadingProgress": "Wird hochgeladen {{uploaded}} / {{total}} ({{percent}}%)",
+      "confirmingUpload": "Upload wird bestätigt…",
+      "uploadConfirmed": "Upload bestätigt: {{filename}}"
     },
     "syncDetails": {
       "title": "Synchronisierungsdetails",
@@ -1178,6 +1181,9 @@ export const de = {
       "discardDescription": "Inhalte dieses Synchronisierungselements, die noch nicht hochgeladen wurden, werden dauerhaft gelöscht. Andere Notizen und Cloud-Daten sind nicht betroffen.",
       "reportIssue": "Problem melden",
       "reportTitlePrefix": "[Sync] Desktop-Synchronisierung erfordert Aufmerksamkeit",
+      "stagedResumableTitle": "Fortsetzbare Anhangs-Uploads",
+      "stagedResumableProgress": "{{uploaded}} / {{total}} ({{percent}}%) hochgeladen, wird beim nächsten Sync fortgesetzt",
+      "stagedPendingUpload": "Wartet auf Upload ({{total}})",
       "reportPasteField": "Der Bericht ist zu lang zum automatischen Ausfüllen. Kopiere den folgenden Text in das Feld „{{field}}“ auf GitHub.",
       "reportCopyField": "Inhalt für „{{field}}“ kopieren",
       "operations": {
@@ -1640,7 +1646,8 @@ export const de = {
       "submissionRepository": "URL des einzureichenden GitHub-Repositorys",
       "precheck": "Vorabprüfung",
       "precheckRunning": "Vorabprüfung läuft…",
-      "precheckPassed": "Vorabprüfung bestanden. Ergänzen Sie licenseSpdx und sourceRevision in plugins/{{id}}.json und öffnen Sie einen Pull Request.",
+      "precheckPassedReady": "Vorabprüfung bestanden. Der Entwurf für plugins/{{id}}.json wurde automatisch ausgefüllt und kann als Pull Request eingereicht werden.",
+      "precheckPassed": "Vorabprüfung bestanden. Ergänzen Sie {{fields}} in plugins/{{id}}.json und öffnen Sie einen Pull Request.",
       "openSubmission": "Pull Request auf GitHub erstellen",
       "searchPlaceholder": "Plugins durchsuchen…",
       "installedOnly": "Nur installierte",
@@ -3130,7 +3137,10 @@ export const de = {
       "imageCompressing": "Bild wird komprimiert",
       "imagePreparing": "Bild wird verarbeitet",
       "waitingToUpload": "Wartet auf Upload",
-      "fileUploading": "Datei wird hochgeladen"
+      "fileUploading": "Datei wird hochgeladen",
+      "uploadingProgress": "Wird hochgeladen {{percent}}% ({{uploaded}} / {{total}})",
+      "confirmingUpload": "Wird auf Server bestätigt…",
+      "uploadConfirmed": "Upload bestätigt"
     },
     "notebookFallback": "Notizbuch",
     "saveAndBack": "Speichern und zurück zur Liste",

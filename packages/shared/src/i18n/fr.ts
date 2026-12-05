@@ -1155,7 +1155,10 @@ export const fr = {
       discardingConflicts: "Application des versions cloud...",
       retry: "{{count}} éléments de synchronisation requièrent votre attention",
       pending: "{{count}} en attente",
-      synced: "Synchronisé"
+      synced: "Synchronisé",
+      uploadingProgress: "Téléversement {{uploaded}} / {{total}} ({{percent}}%)",
+      confirmingUpload: "Confirmation du téléversement…",
+      uploadConfirmed: "Téléversement confirmé : {{filename}}"
     },
     syncDetails: {
       title: "Détails de la synchronisation",
@@ -1178,6 +1181,9 @@ export const fr = {
       discardDescription: "Le contenu de cet élément de synchronisation qui n'a pas été téléversé sera définitivement supprimé. Les autres notes et données du cloud ne sont pas affectées.",
       reportIssue: "Signaler un problème",
       reportTitlePrefix: "[Sync] La synchronisation de l'application de bureau requiert votre attention",
+      stagedResumableTitle: "Téléversements de pièces jointes reprenables",
+      stagedResumableProgress: "Téléversé {{uploaded}} / {{total}} ({{percent}}%), reprendra à la prochaine synchronisation",
+      stagedPendingUpload: "En attente de téléversement ({{total}})",
       reportPasteField: "Le rapport est trop long pour être prérempli. Copiez le texte ci-dessous dans le champ « {{field}} » sur GitHub.",
       reportCopyField: "Copier le contenu du champ « {{field}} »",
       operations: {
@@ -1640,7 +1646,8 @@ export const fr = {
       submissionRepository: "URL du dépôt GitHub à soumettre",
       precheck: "Vérification préalable",
       precheckRunning: "Vérification préalable en cours…",
-      precheckPassed: "Vérification préalable réussie. Complétez licenseSpdx et sourceRevision dans plugins/{{id}}.json puis ouvrez une pull request.",
+      precheckPassedReady: "Vérification préalable réussie. Le brouillon de plugins/{{id}}.json a été prérempli et est prêt pour une pull request.",
+      precheckPassed: "Vérification préalable réussie. Complétez {{fields}} dans plugins/{{id}}.json puis ouvrez une pull request.",
       openSubmission: "Créer une pull request sur GitHub",
       searchPlaceholder: "Rechercher des extensions…",
       installedOnly: "Installées uniquement",
@@ -3130,7 +3137,10 @@ export const fr = {
       imageCompressing: "Compression de l'image",
       imagePreparing: "Traitement de l'image",
       waitingToUpload: "En attente de téléversement",
-      fileUploading: "Téléversement du fichier en cours"
+      fileUploading: "Téléversement du fichier en cours",
+      uploadingProgress: "Téléversement {{percent}}% ({{uploaded}} / {{total}})",
+      confirmingUpload: "Confirmation sur le serveur…",
+      uploadConfirmed: "Téléversement confirmé"
     },
     notebookFallback: "Carnet",
     saveAndBack: "Enregistrer et revenir à la liste",

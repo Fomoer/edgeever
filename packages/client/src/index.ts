@@ -8,7 +8,12 @@ import type { AiRunRequest } from "./ai-long-generation";
 import { throwIfAborted } from "./abort-signal";
 import { createBackupRestoreEndpoints } from "./backup-restore-client";
 import { ApiRequestError, createRequestTransport, type EdgeEverClientRequestContext } from "./request-transport";
-import { createResourceTransfer, type ResourceResponse } from "./resource-transfer";
+import {
+  createResourceTransfer,
+  type ResourceUploadProgressOptions,
+  type ResourceResponse,
+} from "./resource-transfer";
+export type { ResourceUploadProgressOptions };
 
 import { createPluginCapabilities } from './plugin-capabilities';
 import type {
@@ -1460,6 +1465,8 @@ export const createEdgeEverClient = (options: EdgeEverClientOptions = {}) => {
     },
 
     ...backupRestore,
+    getResourceMetadata: resources.getResourceMetadata,
+    getResourceUploadStatus: resources.getResourceUploadStatus,
     getResourceResponse: resources.getResourceResponse,
     getResourceBlob: resources.getResourceBlob,
 
@@ -1510,6 +1517,17 @@ export const createEdgeEverClient = (options: EdgeEverClientOptions = {}) => {
       if (response.status === 404) return null;
       if (!response.ok) await throwRequestError(context, response, "Community plugin stats request failed");
       return response.json() as Promise<unknown>;
+    },
+
+    getGithubPluginSubmissionMetadata: async (owner: string, repository: string, releaseTag: string) => {
+      const path = `/api/v1/plugins/github/${encodeURIComponent(owner)}/${encodeURIComponent(repository)}/releases/tags/${encodeURIComponent(releaseTag)}/submission-metadata`;
+      const { context, response } = await send(path, undefined, { setJsonContentType: false });
+      if (response.status === 404) return null;
+      if (!response.ok) await throwRequestError(context, response, "GitHub plugin submission metadata request failed");
+      return response.json() as Promise<{
+        licenseSpdx: string | null;
+        sourceRevision: string | null;
+      }>;
     },
 
     getGithubPluginRelease: async (owner: string, repository: string, releaseTag: string) => {
