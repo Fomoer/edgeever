@@ -10,7 +10,6 @@ import {
   Code2,
   List,
   ListTodo,
-  CalendarClock,
   ListOrdered,
   Quote,
   SquareCode,
@@ -188,7 +187,6 @@ export const EditorToolbar = ({
   onPickExternalLink,
   onPickNoteLink,
   onPickMathFormula,
-  onPickTodoSchedule,
   externalLinkActive = false,
 }: {
   editor: Editor | null;
@@ -205,7 +203,6 @@ export const EditorToolbar = ({
   onPickExternalLink?: () => void;
   onPickNoteLink?: () => void;
   onPickMathFormula?: () => void;
-  onPickTodoSchedule?: () => void;
   externalLinkActive?: boolean;
 }) => {
   const { t } = useTranslation();
@@ -533,16 +530,6 @@ export const EditorToolbar = ({
           >
             <ListTodo className="h-4 w-4" />
           </EditorToolbarButton>
-          {onPickTodoSchedule && (
-            <EditorToolbarButton
-              title={t("todoReminders.toolbarSchedule")}
-              active={isActive("taskItem")}
-              disabled={disabled || !isActive("taskItem")}
-              onClick={onPickTodoSchedule}
-            >
-              <CalendarClock className="h-4 w-4" />
-            </EditorToolbarButton>
-          )}
           <EditorToolbarButton
             title={`${t("editorToolbar.orderedList")} · ${t("editorToolbar.listIndentHint")}`}
             active={isActive("orderedList")}

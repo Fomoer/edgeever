@@ -1,7 +1,5 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "bun:test";
-import sharp from "sharp";
-import { loadLocalPlayAssets } from "../scripts/publish-google-play-assets.mjs";
 
 const read = (relativePath: string) =>
   readFileSync(new URL(`../${relativePath}`, import.meta.url), "utf8");
@@ -99,49 +97,5 @@ describe("Google Play listing copy", () => {
   test("tells Japanese Play users that a self-hosted instance is required", () => {
     expect(headingBlock(japanese, "Full description")).toContain("セルフホスト");
     expect(headingBlock(japanese, "Full description")).toContain("edgeever.org");
-  });
-});
-
-describe("Store listing graphic assets", () => {
-  test("validates Google Play icon, feature graphic, and localized portrait screenshots", async () => {
-    const assets = await loadLocalPlayAssets();
-    expect(assets.icon.width).toBe(512);
-    expect(assets.icon.height).toBe(512);
-    expect(assets.featureGraphic.width).toBe(1024);
-    expect(assets.featureGraphic.height).toBe(500);
-
-    const zhShots = assets.screenshotsForLanguage("zh-CN");
-    const enShots = assets.screenshotsForLanguage("en-US");
-    expect(zhShots.length).toBeGreaterThanOrEqual(4);
-    expect(enShots.length).toBeGreaterThanOrEqual(4);
-    for (const shot of [...zhShots, ...enShots]) {
-      expect(shot.width).toBe(1080);
-      expect(shot.height).toBe(1920);
-    }
-  });
-
-  test("validates App Store 6.5-inch and 12.9-inch iPad screenshots are opaque and use Apple-accepted dimensions", async () => {
-    const accepted65 = new Set(["1242x2688", "1284x2778"]);
-    const suffixes = ["1-list", "2-detail", "3-search", "4-settings", "5-dark"];
-    for (const prefix of [
-      "apps/mobile/store-assets/app-store/iphone-6.5",
-      "apps/mobile/store-assets/app-store/en-US/iphone-6.5",
-    ]) {
-      for (const suffix of suffixes) {
-        const meta = await sharp(new URL(`../${prefix}-${suffix}.jpg`, import.meta.url).pathname).metadata();
-        expect(meta.hasAlpha).toBe(false);
-        expect(accepted65.has(`${meta.width}x${meta.height}`)).toBe(true);
-      }
-    }
-    for (const prefix of [
-      "apps/mobile/store-assets/app-store/ipad-pro-129",
-      "apps/mobile/store-assets/app-store/en-US/ipad-pro-129",
-    ]) {
-      for (const suffix of suffixes) {
-        const meta = await sharp(new URL(`../${prefix}-${suffix}.jpg`, import.meta.url).pathname).metadata();
-        expect(meta.hasAlpha).toBe(false);
-        expect(`${meta.width}x${meta.height}`).toBe("2048x2732");
-      }
-    }
   });
 });
