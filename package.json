@@ -1,6 +1,6 @@
 {
   "name": "edgeever",
-  "version": "2.47.0",
+  "version": "2.49.0",
   "packageManager": "bun@1.3.14",
   "private": true,
   "type": "module",
@@ -67,6 +67,7 @@
     "sync:contributors": "bun scripts/sync-readme-contributors.mjs",
     "release": "bun scripts/release.mjs",
     "publish:stores": "bun scripts/store-delivery.mjs",
+    "publish:store-assets": "bun scripts/publish-store-listings.mjs",
     "publish:extension": "bun scripts/publish-web-clipper.mjs",
     "test:plugin-sync": "bun tests/plugin-structured-sync.integration.mjs",
     "test:webdav": "bun tests/desktop-webdav-backup.integration.mjs",

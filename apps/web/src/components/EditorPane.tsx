@@ -63,6 +63,13 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { EditorToolbar } from "./EditorToolbar";
 import { EditorOutline } from "./EditorOutline";
+import {
+  buildTaskScheduleTransaction,
+  findTaskItemAtPos,
+  readTaskScheduleFromDoc,
+} from "./editor/todo-schedule-editor";
+import { createInlineFieldExtension, type TodoScheduleEditTarget } from "./editor/InlineField";
+import { TextSelection } from "@tiptap/pm/state";
 import { SelectionAiActions } from "./editor/SelectionAiActions";
 import { EditorMagazineHeader } from "./editor/EditorMagazineHeader";
 import { useAiBubbleMenu } from "./editor/useAiBubbleMenu";
@@ -114,6 +121,7 @@ const RevisionHistoryDialog = lazy(() => import("./dialogs/RevisionHistoryDialog
 
 const ShareMemoDialog = lazy(() => import("./dialogs/ShareMemoDialog").then((module) => ({ default: module.ShareMemoDialog })));
 const ConnectorPushDialog = lazy(() => import("./ConnectorPushDialog").then((module) => ({ default: module.ConnectorPushDialog })));
+const TodoSchedulePopover = lazy(() => import("./editor/TodoSchedulePopover").then((module) => ({ default: module.TodoSchedulePopover })));
 import { ConnectorProviderIcon, formatConnectorProviderShortName } from "./settings/ConnectorProviderIcon";
 
 const MarkdownSourceEditor = lazy(() =>
@@ -122,8 +130,8 @@ const MarkdownSourceEditor = lazy(() =>
   })),
 );
 import { sanitizeAndScopeCss } from "@/lib/css-sandbox";
-import { ExternalLinkDialog } from "./dialogs/ExternalLinkDialog";
-import { MathFormulaDialog } from "./dialogs/MathFormulaDialog";
+const ExternalLinkDialog = lazy(() => import("./dialogs/ExternalLinkDialog").then((module) => ({ default: module.ExternalLinkDialog })));
+const MathFormulaDialog = lazy(() => import("./dialogs/MathFormulaDialog").then((module) => ({ default: module.MathFormulaDialog })));
 import { SpeechProviderReachabilityError } from "@/lib/speech-transcription-error";
 import {
   applyMathFormula,
@@ -286,7 +294,6 @@ import { imageSelectionKey } from "./editor/image-selection";
 import { ImageViewer } from "./editor/ImageViewer";
 import { PdfAttachment } from "./editor/PdfAttachment";
 import { FileAttachment } from "./editor/FileAttachment";
-import { createInlineFieldExtension } from "./editor/InlineField";
 import { createPluginEmbedExtension } from "./editor/PluginEmbed";
 import { useEditorDocumentActions } from "./editor/useEditorDocumentActions";
 import { useEditorSaveStatus } from "./editor/useEditorSaveStatus";
@@ -1405,8 +1412,18 @@ const RichEditorPane = ({
     return true;
   }, [markDirtyStatus, queryClient, resourceInsertionLimit, t, uploadEditorResource]);
 
+  const [todoScheduleTarget, setTodoScheduleTarget] = useState<TodoScheduleEditTarget | null>(null);
+  useEffect(() => {
+    setTodoScheduleTarget(null);
+  }, [memo?.id, effectiveReadOnly]);
   const pluginEmbedExtension = useMemo(() => createPluginEmbedExtension(pluginHost), [pluginHost]);
-  const inlineFieldExtension = useMemo(() => createInlineFieldExtension(i18n.getFixedT(i18n.language)), [i18n, i18n.language]);
+  const inlineFieldExtension = useMemo(
+    () => createInlineFieldExtension(i18n.getFixedT(i18n.language), {
+      onEditTodoSchedule: (target) => setTodoScheduleTarget(target),
+      scheduleTriggerLabel: i18n.getFixedT(i18n.language)("todoReminders.inlineTriggerLabel"),
+    }),
+    [i18n, i18n.language],
+  );
   const editor = useEditor({
     extensions: [
       ...createEdgeEverDocumentExtensions({
@@ -4293,46 +4310,54 @@ const RichEditorPane = ({
     <div className="relative flex h-full min-w-0 bg-transparent">
       <div ref={editorColumnRef} className="relative flex h-full min-w-0 min-h-0 flex-1 flex-col">
       {selectionActionBar}
-      <ExternalLinkDialog
-        open={externalLinkDialogOpen}
-        onOpenChange={setExternalLinkDialogOpen}
-        initialHref={externalLinkDraft.href}
-        initialText={externalLinkDraft.text}
-        showTextField={externalLinkDraft.showTextField}
-        canRemove={externalLinkDraft.canRemove}
-        onApply={applyExternalLink}
-        onRemove={removeExternalLink}
-      />
-      <MathFormulaDialog
-        open={mathFormulaOpen}
-        draft={mathFormulaDraft}
-        onOpenChange={setMathFormulaOpen}
-        onApply={(draft) => {
-          if (!isEditorReady(editor) || effectiveReadOnly) return;
-          const stored = mathFormulaDraftRef.current;
-          applyMathFormula(editor, {
-            ...draft,
-            from: stored?.from ?? draft.from,
-            to: stored?.to ?? draft.to,
-            pos: stored?.pos ?? draft.pos,
-          });
-          // Keep the selection the insert left after the formula; focusing
-          // `from` put the caret back in front of it, so typing went there.
-          editor.chain().focus(null, { scrollIntoView: true }).run();
-        }}
-        onRemove={
-          mathFormulaDraft && typeof mathFormulaDraft.pos === "number"
-            ? () => {
+      {externalLinkDialogOpen && (
+        <Suspense fallback={<DeferredToolLoading />}>
+          <ExternalLinkDialog
+            open={externalLinkDialogOpen}
+            onOpenChange={setExternalLinkDialogOpen}
+            initialHref={externalLinkDraft.href}
+            initialText={externalLinkDraft.text}
+            showTextField={externalLinkDraft.showTextField}
+            canRemove={externalLinkDraft.canRemove}
+            onApply={applyExternalLink}
+            onRemove={removeExternalLink}
+          />
+        </Suspense>
+      )}
+      {mathFormulaOpen && (
+        <Suspense fallback={<DeferredToolLoading />}>
+          <MathFormulaDialog
+            open={mathFormulaOpen}
+            draft={mathFormulaDraft}
+            onOpenChange={setMathFormulaOpen}
+            onApply={(draft) => {
               if (!isEditorReady(editor) || effectiveReadOnly) return;
               const stored = mathFormulaDraftRef.current;
-              const pos = stored?.pos ?? mathFormulaDraft.pos;
-              if (typeof pos !== "number") return;
-              deleteMathFormula(editor, { kind: stored?.kind ?? mathFormulaDraft.kind, pos });
-              editor.chain().focus(pos, { scrollIntoView: true }).run();
+              applyMathFormula(editor, {
+                ...draft,
+                from: stored?.from ?? draft.from,
+                to: stored?.to ?? draft.to,
+                pos: stored?.pos ?? draft.pos,
+              });
+              // Keep the selection the insert left after the formula; focusing
+              // `from` put the caret back in front of it, so typing went there.
+              editor.chain().focus(null, { scrollIntoView: true }).run();
+            }}
+            onRemove={
+              mathFormulaDraft && typeof mathFormulaDraft.pos === "number"
+                ? () => {
+                  if (!isEditorReady(editor) || effectiveReadOnly) return;
+                  const stored = mathFormulaDraftRef.current;
+                  const pos = stored?.pos ?? mathFormulaDraft.pos;
+                  if (typeof pos !== "number") return;
+                  deleteMathFormula(editor, { kind: stored?.kind ?? mathFormulaDraft.kind, pos });
+                  editor.chain().focus(pos, { scrollIntoView: true }).run();
+                }
+                : undefined
             }
-            : undefined
-        }
-      />
+          />
+        </Suspense>
+      )}
       {noteLinkPickerOpen && (
         <EditorNoteLinkPicker
           query={noteLinkQuery}
@@ -4947,6 +4972,16 @@ const RichEditorPane = ({
             externalLinkActive={externalLinkActive}
             onPickNoteLink={() => setNoteLinkPickerOpen(true)}
             onPickMathFormula={() => openMathFormula()}
+            onPickTodoSchedule={() => {
+              if (!isEditorReady(editor) || effectiveReadOnly) return;
+              const target = findTaskItemAtPos(editor.state.doc, editor.state.selection.from);
+              if (!target) return;
+              const coords = editor.view.coordsAtPos(target.paragraphPos + 1);
+              setTodoScheduleTarget({
+                taskPos: target.taskPos,
+                rect: new DOMRect(coords.left, coords.top, 0, Math.max(18, coords.bottom - coords.top)),
+              });
+            }}
           />
         )}
         {readingStyleSaveError === memo.id && (
@@ -5378,6 +5413,35 @@ const RichEditorPane = ({
       )}
 
       {imgBedFailureDialog}
+      {todoScheduleTarget && !effectiveReadOnly && isEditorReady(editor) && (() => {
+        const currentSchedule = readTaskScheduleFromDoc(editor.state.doc, todoScheduleTarget.taskPos);
+        return (
+          <Suspense fallback={null}>
+            <TodoSchedulePopover
+              anchorRect={todoScheduleTarget.rect}
+              initialDue={currentSchedule.due}
+              initialRemind={currentSchedule.remind}
+              canEditRaw={typeof todoScheduleTarget.focusRawPos === "number"}
+              onClose={() => setTodoScheduleTarget(null)}
+              onEditRaw={() => {
+                const rawPos = todoScheduleTarget.focusRawPos;
+                setTodoScheduleTarget(null);
+                if (typeof rawPos !== "number" || !isEditorReady(editor)) return;
+                const clamped = Math.max(0, Math.min(rawPos, editor.state.doc.content.size));
+                editor.view.dispatch(editor.state.tr.setSelection(TextSelection.create(editor.state.doc, clamped)));
+                editor.view.focus();
+              }}
+              onSave={(schedule) => {
+                if (!isEditorReady(editor)) return;
+                const tr = buildTaskScheduleTransaction(editor.state, todoScheduleTarget.taskPos, schedule);
+                if (tr) editor.view.dispatch(tr);
+                setTodoScheduleTarget(null);
+                editor.view.focus();
+              }}
+            />
+          </Suspense>
+        );
+      })()}
       {shareOpen && (
         <Suspense fallback={<DeferredToolLoading />}>
           <ShareMemoDialog memoId={memo.id} open={shareOpen} onOpenChange={setShareOpen} />
