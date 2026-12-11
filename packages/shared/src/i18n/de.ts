@@ -1350,6 +1350,15 @@ export const de = {
     "imageCompressionTitle": "Notizbilder komprimieren",
     "imageCompressionDescription": "Große Bilder vor dem Hochladen in WebP umwandeln, dabei die Breite langer Screenshots erhalten und kleine oder animierte Bilder überspringen. Deaktivieren, um Originale zu behalten.",
     "imageCompressionAria": "Notizbilder komprimieren",
+    "startupNotebook": {
+      "title": "Standardnotizbuch beim Start",
+      "all": "Alle Notizen",
+      "last": "Zuletzt geöffnetes Notizbuch",
+      "specific": "Bestimmtes Notizbuch",
+      "chooseNotebook": "Notizbuch auswählen",
+      "missing": "Dieses Notizbuch ist nicht verfügbar. Beim Start werden alle Notizen geöffnet.",
+      "saveFailed": "Die Einstellung für das Startnotizbuch konnte nicht gespeichert werden.",
+    },
     "showDescendantNotesTitle": "Notizen aus Unter-Notizbüchern anzeigen",
     "showDescendantNotesAria": "Notizen aus Unter-Notizbüchern in übergeordneten Notizbüchern anzeigen",
     "loginItem": {
@@ -2967,7 +2976,18 @@ export const de = {
     "openInNewWindow": "In neuem Fenster öffnen",
     "deleteTitle": "Anhang löschen",
     "deleteDescription": "Der Anhang wird dauerhaft aus dem Speicher gelöscht. Zugehörige Links in der Notiz können nicht mehr geöffnet werden. Dies kann nicht rückgängig gemacht werden.",
-    "deleteAria": "Anhang {{filename}} löschen"
+    "deleteAria": "Anhang {{filename}} löschen",
+    "select": "Auswählen",
+    "exitSelection": "Fertig",
+    "selectAll": "Alle auswählen",
+    "deselectAll": "Auswahl aufheben",
+    "selectedCount": "{{count}} ausgewählt",
+    "deleteSelected": "Ausgewählte löschen ({{count}})",
+    "selectAria": "Anhang {{filename}} auswählen",
+    "batchDeleteTitle": "{{count}} Anhänge löschen",
+    "batchDeleteDescription": "Die {{count}} ausgewählten Anhänge werden dauerhaft aus dem Speicher gelöscht. Zugehörige Links in Notizen können nicht mehr geöffnet werden. Dies kann nicht rückgängig gemacht werden.",
+    "batchDeletePartial": "{{deleted}} Anhänge gelöscht, aber {{failed}} fehlgeschlagen. Fehlgeschlagene Elemente bleiben für einen erneuten Versuch ausgewählt.",
+    "batchDeleteFailed": "{{failed}} ausgewählte Anhänge konnten nicht gelöscht werden. Bitte versuchen Sie es erneut."
   },
   "tagsDialog": {
     "title": "Tags",
@@ -3792,7 +3812,20 @@ export const de = {
     "empty": "Keine Notizen gefunden",
     "loading": "Notizen werden gesucht...",
     "close": "Notizauswahl schließen",
-    "openHint": "Halten Sie {{modifier}} gedrückt und klicken Sie, um den Link zu öffnen. Um Links mit einem Klick zu öffnen, deaktivieren Sie diese Option unter Profil → Editor"
+    "openHint": "Halten Sie {{modifier}} gedrückt und klicken Sie, um den Link zu öffnen. Um Links mit einem Klick zu öffnen, deaktivieren Sie diese Option unter Profil → Editor",
+    "validating": "Zielnotiz wird geprüft...",
+    "insertFailedDeleted": "Verweis kann nicht eingefügt werden: Diese Notiz befindet sich im Papierkorb.",
+    "insertFailedUnavailable": "Verweis kann nicht eingefügt werden: Die Zielnotiz existiert nicht mehr oder ist nicht zugänglich.",
+    "insertFailedForbidden": "Verweis kann nicht eingefügt werden: Keine Berechtigung für den Zugriff auf diese Notiz.",
+    "insertFailedOffline": "Sie sind offline und diese Notiz konnte lokal nicht überprüft werden.",
+    "cardFallback": "Verlinkte Notiz",
+    "cardLoading": "Notizlink wird geprüft...",
+    "cardUnavailable": "Zielnotiz ist nicht zugänglich",
+    "cardDeleted": "Zielnotiz ist im Papierkorb und nicht zugänglich",
+    "cardForbidden": "Kein Zugriff auf die Zielnotiz",
+    "cardOffline": "Offline · Link kann derzeit nicht geprüft werden",
+    "cardRetry": "Erneut prüfen",
+    "cardRemove": "Notizverweis entfernen"
   },
   "mobileNotebookPicker": {
     "title": "Notizbuch wechseln",

@@ -43,6 +43,12 @@ import {
 } from "@/lib/staged-resource-repair";
 import type { ResourceListItem, ResourceStorageSummary } from "@edgeever/shared";
 import { notifySyncQueueDeferred } from "@/lib/sync-events";
+import {
+  classifyNoteLinkLookupError,
+  mapWithConcurrency,
+  resolutionFromMemo,
+  type NoteLinkResolution,
+} from "@/lib/note-link-validation";
 
 const resolveResourceUrls = <T extends { resources: Array<{ url: string }> }>(result: T): T => {
   const baseUrl = getConfiguredDesktopApiBaseUrl();
@@ -426,9 +432,55 @@ export const createDesktopRepository = (): EdgeEverRepository => ({
     return request("memo.list", rpcParams);
   },
 
+  listTodoMemos: async () => {
+    try {
+      return await request("memo.listTodoMemos", {});
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      if (!message.includes("Unknown sidecar method: memo.listTodoMemos")) throw error;
+      // Compatibility fallback if the renderer runs against an older sidecar binary.
+      const memos: MemoDetail[] = [];
+      let offset = 0;
+      const limit = 200;
+      while (true) {
+        const page = await request("memo.list", { trash: false, limit, offset });
+        if (page.memos.length > 0) {
+          const details = await Promise.all(
+            page.memos.map((summary) =>
+              request("memo.get", { memoId: summary.id, includeDeleted: false })
+                .then((res) => res.memo)
+                .catch(() => null),
+            ),
+          );
+          for (const memo of details) {
+            if (memo && !memo.isDeleted) memos.push(memo);
+          }
+        }
+        if (page.memos.length < limit || !page.nextCursor) break;
+        offset += page.memos.length;
+      }
+      return { memos };
+    }
+  },
+
   getMemo: async (memoId, includeDeleted = false) => {
     const result = await request("memo.get", { memoId, includeDeleted });
     return { memo: await repairDisplayedMemo(result.memo) };
+  },
+
+  resolveMemoLinks: async (memoIds) => {
+    const uniqueIds = [...new Set(memoIds.filter((id) => typeof id === "string" && id.length > 0))];
+    if (uniqueIds.length === 0) return {};
+    const results: Record<string, NoteLinkResolution> = {};
+    await mapWithConcurrency(uniqueIds, 4, async (memoId) => {
+      try {
+        const result = await request("memo.get", { memoId, includeDeleted: true });
+        results[memoId] = resolutionFromMemo(result.memo);
+      } catch (error) {
+        results[memoId] = classifyNoteLinkLookupError(error);
+      }
+    });
+    return results;
   },
 
   createMemo: (input) => {

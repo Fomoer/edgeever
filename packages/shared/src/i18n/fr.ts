@@ -1350,6 +1350,15 @@ export const fr = {
     imageCompressionTitle: "Compresser les images des notes",
     imageCompressionDescription: "Convertit les grandes images en WebP avant l'envoi tout en préservant la largeur des captures longues et en ignorant les petites images ou animations. Désactivez pour garder les originaux.",
     imageCompressionAria: "Compresser les images des notes",
+    "startupNotebook": {
+      "title": "Carnet par défaut au démarrage",
+      "all": "Toutes les notes",
+      "last": "Dernier carnet ouvert",
+      "specific": "Carnet spécifique",
+      "chooseNotebook": "Choisir un carnet",
+      "missing": "Ce carnet est indisponible. Toutes les notes seront ouvertes au démarrage.",
+      "saveFailed": "Impossible d’enregistrer le réglage du carnet de démarrage.",
+    },
     showDescendantNotesTitle: "Afficher les notes des sous-carnets",
     showDescendantNotesAria: "Afficher les notes des sous-carnets dans les carnets parents",
     loginItem: {
@@ -2967,7 +2976,18 @@ export const fr = {
     openInNewWindow: "Ouvrir dans une nouvelle fenêtre",
     deleteTitle: "Supprimer la pièce jointe",
     deleteDescription: "La pièce jointe sera définitivement supprimée du stockage. Les liens associés dans la note ne s'ouvriront plus. Cette action est irréversible.",
-    deleteAria: "Supprimer la pièce jointe {{filename}}"
+    deleteAria: "Supprimer la pièce jointe {{filename}}",
+    select: "Sélectionner",
+    exitSelection: "Terminer",
+    selectAll: "Tout sélectionner",
+    deselectAll: "Tout désélectionner",
+    selectedCount: "{{count}} sélectionné(s)",
+    deleteSelected: "Supprimer la sélection ({{count}})",
+    selectAria: "Sélectionner la pièce jointe {{filename}}",
+    batchDeleteTitle: "Supprimer {{count}} pièces jointes",
+    batchDeleteDescription: "Les {{count}} pièces jointes sélectionnées seront définitivement supprimées du stockage. Les liens associés dans les notes ne s'ouvriront plus. Cette action est irréversible.",
+    batchDeletePartial: "{{deleted}} pièces jointes supprimées, mais {{failed}} ont échoué. Les éléments en échec restent sélectionnés pour réessayer.",
+    batchDeleteFailed: "Impossible de supprimer {{failed}} pièces jointes sélectionnées. Veuillez réessayer."
   },
   tagsDialog: {
     title: "Étiquettes",
@@ -3792,7 +3812,20 @@ export const fr = {
     empty: "Aucune note trouvée",
     loading: "Recherche de notes en cours...",
     close: "Fermer le sélecteur de notes",
-    openHint: "Maintenez {{modifier}} et cliquez pour ouvrir le lien. Pour ouvrir les liens d'un simple clic, désactivez cette option dans Profil → Éditeur"
+    openHint: "Maintenez {{modifier}} et cliquez pour ouvrir le lien. Pour ouvrir les liens d'un simple clic, désactivez cette option dans Profil → Éditeur",
+    validating: "Vérification de la note cible...",
+    insertFailedDeleted: "Impossible d'insérer la référence : cette note est dans la corbeille.",
+    insertFailedUnavailable: "Impossible d'insérer la référence : la note cible n'existe plus ou est inaccessible.",
+    insertFailedForbidden: "Impossible d'insérer la référence : vous n'avez pas l'autorisation d'accéder à cette note.",
+    insertFailedOffline: "Vous êtes hors ligne et cette note n'a pas pu être vérifiée localement.",
+    cardFallback: "Note liée",
+    cardLoading: "Vérification du lien de note...",
+    cardUnavailable: "La note cible est inaccessible",
+    cardDeleted: "La note cible est dans la corbeille et inaccessible",
+    cardForbidden: "Accès refusé à la note cible",
+    cardOffline: "Hors ligne · vérification du lien impossible",
+    cardRetry: "Réessayer la vérification",
+    cardRemove: "Supprimer la référence de note"
   },
   mobileNotebookPicker: {
     title: "Changer de carnet",

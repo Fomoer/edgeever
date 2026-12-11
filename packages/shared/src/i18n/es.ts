@@ -1350,6 +1350,15 @@ export const es = {
     "imageCompressionTitle": "Comprimir imágenes de notas",
     "imageCompressionDescription": "Convierte imágenes grandes a WebP antes de subirlas, conservando el ancho de capturas largas y omitiendo imágenes pequeñas o animadas. Desactívalo para conservar siempre los originales.",
     "imageCompressionAria": "Comprimir imágenes de notas",
+    "startupNotebook": {
+      "title": "Cuaderno predeterminado al iniciar",
+      "all": "Todas las notas",
+      "last": "Último cuaderno abierto",
+      "specific": "Cuaderno específico",
+      "chooseNotebook": "Seleccionar un cuaderno",
+      "missing": "Ese cuaderno no está disponible. Al iniciar se abrirán todas las notas.",
+      "saveFailed": "No se pudo guardar la configuración del cuaderno de inicio.",
+    },
     "showDescendantNotesTitle": "Mostrar notas de subcuadernos",
     "showDescendantNotesAria": "Mostrar notas de subcuadernos en los cuadernos superiores",
     "loginItem": {
@@ -2967,7 +2976,18 @@ export const es = {
     "openInNewWindow": "Abrir en una ventana nueva",
     "deleteTitle": "Eliminar archivo adjunto",
     "deleteDescription": "El archivo adjunto se eliminará permanentemente del almacenamiento. Los enlaces relacionados en la nota ya no se abrirán. Esta acción no se puede deshacer.",
-    "deleteAria": "Eliminar archivo adjunto {{filename}}"
+    "deleteAria": "Eliminar archivo adjunto {{filename}}",
+    "select": "Seleccionar",
+    "exitSelection": "Listo",
+    "selectAll": "Seleccionar todo",
+    "deselectAll": "Deseleccionar todo",
+    "selectedCount": "{{count}} seleccionados",
+    "deleteSelected": "Eliminar seleccionados ({{count}})",
+    "selectAria": "Seleccionar archivo adjunto {{filename}}",
+    "batchDeleteTitle": "Eliminar {{count}} archivos adjuntos",
+    "batchDeleteDescription": "Los {{count}} archivos adjuntos seleccionados se eliminarán permanentemente del almacenamiento. Los enlaces relacionados en las notas ya no se abrirán. Esta acción no se puede deshacer.",
+    "batchDeletePartial": "Se eliminaron {{deleted}} archivos adjuntos, pero fallaron {{failed}}. Los elementos con error siguen seleccionados para reintentar.",
+    "batchDeleteFailed": "No se pudieron eliminar {{failed}} archivos adjuntos seleccionados. Inténtalo de nuevo."
   },
   "tagsDialog": {
     "title": "Etiquetas",
@@ -3792,7 +3812,20 @@ export const es = {
     "empty": "No se encontraron notas",
     "loading": "Buscando notas...",
     "close": "Cerrar selector de notas",
-    "openHint": "Mantén presionado {{modifier}} y haz clic para abrir el enlace. Para abrir enlaces con un solo clic, desactiva esta opción en Perfil → Editor"
+    "openHint": "Mantén presionado {{modifier}} y haz clic para abrir el enlace. Para abrir enlaces con un solo clic, desactiva esta opción en Perfil → Editor",
+    "validating": "Comprobando la nota de destino...",
+    "insertFailedDeleted": "No se puede insertar la referencia: esta nota está en la papelera.",
+    "insertFailedUnavailable": "No se puede insertar la referencia: la nota de destino no existe o no es accesible.",
+    "insertFailedForbidden": "No se puede insertar la referencia: no tienes permiso para acceder a esta nota.",
+    "insertFailedOffline": "Estás sin conexión y no se pudo verificar esta nota localmente.",
+    "cardFallback": "Nota vinculada",
+    "cardLoading": "Comprobando enlace de nota...",
+    "cardUnavailable": "La nota de destino no es accesible",
+    "cardDeleted": "La nota de destino está en la papelera y no es accesible",
+    "cardForbidden": "No tienes permiso para acceder a la nota de destino",
+    "cardOffline": "Sin conexión · no se puede verificar el enlace",
+    "cardRetry": "Reintentar comprobación",
+    "cardRemove": "Eliminar referencia de nota"
   },
   "mobileNotebookPicker": {
     "title": "Cambiar de libreta",
