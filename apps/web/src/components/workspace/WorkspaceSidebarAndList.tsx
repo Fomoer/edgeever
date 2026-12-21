@@ -181,6 +181,7 @@ export const WorkspaceSidebarAndList = ({
         {(runtime.isDesktop || visibleActivePane === "notebooks") && (
           <Suspense fallback={<PaneLoadingFallback label={t("workspace.loading.notebooks")} />}>
             <NotebookPane
+              sidebar={prefs.sidebar}
               notebooks={queries.notebooks}
               isLoading={queries.notebooksQuery.isLoading}
               authRequired={authRequired}
@@ -200,8 +201,7 @@ export const WorkspaceSidebarAndList = ({
               onMoveNotebook={mutations.handleMoveNotebook}
               onMoveMemos={selectionActions.handleMoveDraggedMemos}
               onBackToList={nav.handleSelectAllMemos}
-              isWorkbenchActive={rightView === "workbench"}
-              onOpenWorkbench={nav.handleOpenWorkbench}
+              isPluginPanelActive={rightView === "plugin-panel"}
               showSharedWithMe={queries.showSharedWithMeEntry}
               onOpenSharedWithMe={nav.handleOpenSharedWithMe}
               onLogout={onLogout}
