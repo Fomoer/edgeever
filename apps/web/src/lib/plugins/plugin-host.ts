@@ -15,6 +15,9 @@ import {
   type PluginPanelCloseDecision,
   type PluginPanelOpenOptions,
   type PluginSettingValue,
+  type PluginSidebarIcon,
+  type PluginSidebarView,
+  type PluginSidebarViewLayout,
   type PluginThemeState,
   type ThemeManifest,
 } from "@edgeever/plugin-api";
@@ -81,12 +84,14 @@ import type {
   PluginPanelAdapter,
   PluginPanelChromeAdapter,
   PluginScheduleAdapter,
+  PluginSidebarViewAdapter,
   RegisteredPluginAction,
   RegisteredPluginCommand,
   RegisteredPluginEditorAction,
   RegisteredPluginEmbed,
   RegisteredPluginPanel,
   RegisteredPluginSidebarItem,
+  RegisteredPluginSidebarView,
 } from "./plugin-host-types";
 
 export { applyPluginMarkdownEdits };
@@ -100,16 +105,19 @@ export type {
   PluginPanelAdapter,
   PluginPanelChromeAdapter,
   PluginScheduleAdapter,
+  PluginSidebarViewAdapter,
   RegisteredPluginAction,
   RegisteredPluginCommand,
   RegisteredPluginEditorAction,
   RegisteredPluginEmbed,
   RegisteredPluginPanel,
   RegisteredPluginSidebarItem,
+  RegisteredPluginSidebarView,
 };
 
 export class EdgeEverPluginHost {
   private readonly aiAdapter?: PluginHostOptions["aiAdapter"];
+  private readonly agentSessionsAdapter?: PluginHostOptions["agentSessionsAdapter"];
   private readonly publicNetworkAdapter?: PluginHostOptions["publicNetworkAdapter"];
   private readonly repository: EdgeEverRepository;
   private readonly scope: string;
@@ -130,6 +138,8 @@ export class EdgeEverPluginHost {
   private readonly embeds = new Map<string, PluginEmbedRenderer & { pluginId: string }>();
   private readonly mountedEmbeds = new Map<string, Set<() => void>>();
   private readonly sidebarItems = new Map<string, RegisteredPluginSidebarItem & { onClick: () => void | Promise<void> }>();
+  private readonly sidebarViews = new Map<string, PluginSidebarView & { pluginId: string; icon: PluginSidebarIcon; layout: PluginSidebarViewLayout }>();
+  private readonly mountedSidebarViews = new Map<string, Set<() => void>>();
   private readonly editorActions = new Map<string, RegisteredPluginEditorAction & { run: () => void | Promise<void> }>();
   private readonly inlineFieldActions = new Map<string, { pluginId: string; id: string; keys: Set<string>; onClick: (info: PluginInlineFieldClickInfo) => void | Promise<void> }>();
   private readonly windowMaterialRegistry: PluginWindowMaterialRegistry;
@@ -149,6 +159,7 @@ export class EdgeEverPluginHost {
     panels: [],
     embeds: [],
     sidebarItems: [],
+    sidebarViews: [],
     editorActions: [],
     inlineFieldActionKeys: [],
     activeThemeId: null,
@@ -157,6 +168,7 @@ export class EdgeEverPluginHost {
   private editorAdapter: PluginEditorAdapter | null = null;
   private navigationAdapter: PluginNavigationAdapter | null = null;
   private panelAdapter: PluginPanelAdapter | null = null;
+  private sidebarViewAdapter: PluginSidebarViewAdapter | null = null;
   private notificationAdapter: PluginNotificationAdapter | null = null;
   private themeObserver: MutationObserver | null = null;
   private themeSyncListening = false;
@@ -174,6 +186,7 @@ export class EdgeEverPluginHost {
 
   constructor(options: PluginHostOptions) {
     this.aiAdapter = options.aiAdapter;
+    this.agentSessionsAdapter = options.agentSessionsAdapter;
     this.publicNetworkAdapter = options.publicNetworkAdapter;
     this.repository = options.repository;
     this.scope = options.scope;
@@ -234,6 +247,13 @@ export class EdgeEverPluginHost {
     this.panelAdapter = adapter;
     return () => {
       if (this.panelAdapter === adapter) this.panelAdapter = null;
+    };
+  }
+
+  setSidebarViewAdapter(adapter: PluginSidebarViewAdapter | null) {
+    this.sidebarViewAdapter = adapter;
+    return () => {
+      if (this.sidebarViewAdapter === adapter) this.sidebarViewAdapter = null;
     };
   }
 
@@ -635,6 +655,38 @@ export class EdgeEverPluginHost {
     });
   }
 
+  async openSidebarView(pluginId: string, viewId: string) {
+    if (!this.sidebarViews.has(`${pluginId}:${viewId}`)) throw new Error("Plugin sidebar view is not registered.");
+    if (!this.sidebarViewAdapter) throw new Error("Plugin sidebar views are unavailable in this host.");
+    await this.sidebarViewAdapter.openSidebarView(pluginId, viewId);
+  }
+
+  async closeSidebarView() {
+    if (!this.sidebarViewAdapter) throw new Error("Plugin sidebar views are unavailable in this host.");
+    await this.sidebarViewAdapter.closeSidebarView();
+  }
+
+  async mountSidebarView(
+    pluginId: string,
+    viewId: string,
+    container: HTMLElement,
+    onClose?: () => void,
+  ) {
+    const key = `${pluginId}:${viewId}`;
+    const view = this.sidebarViews.get(key);
+    if (!view) throw new Error("Plugin sidebar view is not registered.");
+    const pluginDispose = await view.mount(container, {
+      close: () => { onClose?.(); },
+    });
+    return trackMountedContribution(
+      this.mountedSidebarViews,
+      key,
+      () => this.sidebarViews.get(key) === view,
+      pluginDispose,
+      "Plugin sidebar view was closed while mounting.",
+    );
+  }
+
   async mountPanel(
     pluginId: string,
     panelId: string,
@@ -797,14 +849,14 @@ export class EdgeEverPluginHost {
       try { dispose(); } catch { /* A broken disposer must not strand the plugin. */ }
     }
     try { await active.plugin.deactivate?.(); } catch { /* Cleanup must continue after a broken deactivate hook. */ }
-    for (const map of [this.commands, this.panels, this.embeds, this.sidebarItems, this.editorActions, this.inlineFieldActions]) {
+    for (const map of [this.commands, this.panels, this.embeds, this.sidebarItems, this.sidebarViews, this.editorActions, this.inlineFieldActions]) {
       for (const key of Array.from(map.keys())) {
         if (key.startsWith(`${pluginId}:`)) map.delete(key);
       }
     }
     this.notificationAdapter?.dismissForPlugin?.(pluginId);
     await this.windowMaterialRegistry.clearForPlugin(pluginId, this.currentThemeState.appearance);
-    for (const mountedMap of [this.mountedPanels, this.mountedEmbeds]) {
+    for (const mountedMap of [this.mountedPanels, this.mountedEmbeds, this.mountedSidebarViews]) {
       for (const [key, disposers] of Array.from(mountedMap)) {
         if (!key.startsWith(`${pluginId}:`)) continue;
         for (const dispose of Array.from(disposers)) {
@@ -843,6 +895,7 @@ export class EdgeEverPluginHost {
         scope: this.scope,
         repository: this.repository,
         aiAdapter: this.aiAdapter,
+        agentSessionsAdapter: this.agentSessionsAdapter,
         publicNetworkAdapter: this.publicNetworkAdapter,
         secretStorage: this.secretStorage,
         scheduleAdapter: this.scheduleAdapter,
@@ -850,6 +903,7 @@ export class EdgeEverPluginHost {
         getEditorAdapter: () => this.editorAdapter,
         getNavigationAdapter: () => this.navigationAdapter,
         getPanelAdapter: () => this.panelAdapter,
+        getSidebarViewAdapter: () => this.sidebarViewAdapter,
         getNotificationAdapter: () => this.notificationAdapter,
         getThemeState: () => this.getThemeState(),
         getSettingValue: (extensionId, key, revealSecret) => this.getSettingValue(extensionId, key, revealSecret),
@@ -860,6 +914,8 @@ export class EdgeEverPluginHost {
         embeds: this.embeds,
         mountedEmbeds: this.mountedEmbeds,
         sidebarItems: this.sidebarItems,
+        sidebarViews: this.sidebarViews,
+        mountedSidebarViews: this.mountedSidebarViews,
         editorActions: this.editorActions,
         inlineFieldActions: this.inlineFieldActions,
         windowMaterialRegistry: this.windowMaterialRegistry,
@@ -953,6 +1009,7 @@ export class EdgeEverPluginHost {
       panels: this.panels,
       embeds: this.embeds,
       sidebarItems: this.sidebarItems,
+      sidebarViews: this.sidebarViews,
       editorActions: this.editorActions,
       inlineFieldActions: this.inlineFieldActions,
       activeThemeId: this.activeThemeId,

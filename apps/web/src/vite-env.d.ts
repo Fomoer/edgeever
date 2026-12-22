@@ -174,6 +174,10 @@ interface EdgeEverDesktopBridge {
     transparentBackground?: boolean;
     appearance?: "light" | "dark";
   } | null): Promise<import("@edgeever/plugin-api").PluginWindowMaterialResult>;
+  listAgentSessionSources?(): Promise<import("@edgeever/plugin-api").PluginAgentSessionSourceStatus[]>;
+  scanAgentSessions?(
+    input?: import("@edgeever/plugin-api").PluginAgentSessionScanInput,
+  ): Promise<import("@edgeever/plugin-api").PluginAgentSessionScanResult>;
   captureGlobalShortcut(capturing: boolean): Promise<boolean>;
   setAccountScope(accountId: string | null): Promise<{ ready: true; scope: string }>;
   updateStatus(): Promise<DesktopUpdateStatus>;
@@ -279,7 +283,7 @@ interface EdgeEverDesktopBridge {
     secrets: Record<string, string>;
     params: import("@edgeever/connectors").ConnectorPushParams;
   }): Promise<import("@edgeever/connectors").ConnectorPushResult>;
-  onImportMarkdown(callback: (payload: { name: string; content: string }) => void): () => void;
+  onImportMarkdown(callback: (payload: { name: string; content: string; filePath?: string }) => void): () => void;
   onImportScreenshot?(callback: (payload: import("@/lib/desktop-screenshot-import").DesktopScreenshotPayload) => void): () => void;
   readWeChatImportMedia?(importId: string, mediaId: string): Promise<{ filename: string; mimeType: string; bytes: Uint8Array }>;
   finishWeChatImport?(importId: string, success: boolean): Promise<void>;

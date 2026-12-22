@@ -29,6 +29,51 @@ export interface PluginWindowMaterialResult {
     material: PluginWindowMaterial;
     transparentBackground: boolean;
 }
+export declare const PLUGIN_AGENT_SESSION_SOURCES: readonly ["claude-code", "codex", "antigravity"];
+export type PluginAgentSessionSource = (typeof PLUGIN_AGENT_SESSION_SOURCES)[number];
+export interface PluginAgentSessionSourceStatus {
+    source: PluginAgentSessionSource;
+    available: boolean;
+    rootPath: string | null;
+    sessionCount: number;
+    latestUpdatedAt: string | null;
+}
+export interface PluginAgentSessionMessage {
+    role: "user" | "assistant";
+    text: string;
+    timestamp: string | null;
+}
+export interface PluginAgentSessionRecord {
+    source: PluginAgentSessionSource;
+    sessionId: string;
+    title: string | null;
+    workspacePath: string | null;
+    startedAt: string | null;
+    updatedAt: string;
+    messageCount: number;
+    truncated: boolean;
+    messages: PluginAgentSessionMessage[];
+}
+export interface PluginAgentSessionScanInput {
+    sources?: PluginAgentSessionSource[];
+    /** ISO-8601 timestamp; only sessions/messages updated after this point are included. */
+    since?: string;
+    /** Maximum number of sessions returned (default 40, max 200). */
+    maxSessions?: number;
+    /** Maximum number of messages kept per session (default 40, max 200). */
+    maxMessagesPerSession?: number;
+    /** Maximum characters kept per message (default 2000, max 8000). */
+    maxCharsPerMessage?: number;
+    /** Maximum total characters across all returned messages (default 120000, max 500000). */
+    maxTotalChars?: number;
+}
+export interface PluginAgentSessionScanResult {
+    scannedAt: string;
+    sessions: PluginAgentSessionRecord[];
+    skippedCount: number;
+    truncated: boolean;
+    warnings: string[];
+}
 export declare const PLUGIN_API_ERROR_CODES: readonly ["NOTE_CONFLICT", "RESOURCE_CONFLICT", "INVALID_MARKDOWN_EDIT", "STRUCTURED_NOTE_REQUIRED", "INVALID_STRUCTURED_EDIT", "NOTE_TYPE_MISMATCH", "TABLE_DATA_CHANGES_REQUIRED", "HOST_UPGRADE_REQUIRED"];
 export type PluginApiErrorCode = (typeof PLUGIN_API_ERROR_CODES)[number];
 export interface PluginApiError extends Error {
@@ -245,6 +290,12 @@ export interface PluginEditorDocument {
 export interface PluginOpenNoteOptions {
     /** Opens in-note search and reveals the first exact text match. */
     search?: string;
+    /**
+     * When true, exits any active plugin sidebar view and returns to the
+     * built-in notebooks sidebar before opening the note.
+     * Defaults to false so notes open alongside the active plugin sidebar view.
+     */
+    exitSidebarView?: boolean;
 }
 export interface PluginEmbedInput {
     type: string;
@@ -286,6 +337,22 @@ export interface PluginSidebarItemUpdate {
 export interface PluginSidebarItemHandle {
     update(patch: PluginSidebarItemUpdate): void;
     dispose(): void;
+}
+export type PluginSidebarViewLayout = "two-column" | "three-column";
+export interface PluginSidebarViewMountContext {
+    /** Switches the sidebar back to EdgeEver's built-in notebooks view. */
+    close(): void;
+}
+export interface PluginSidebarView {
+    id: string;
+    title: string;
+    icon?: PluginSidebarIcon;
+    /**
+     * Layout used when an EdgeEver native note is open while this sidebar view is active.
+     * Defaults to "two-column" (hides the middle note list so the custom sidebar sits next to the full-width editor).
+     */
+    layout?: PluginSidebarViewLayout;
+    mount(container: HTMLElement, context: PluginSidebarViewMountContext): void | (() => void) | Promise<void | (() => void)>;
 }
 export type PluginNotificationPermission = "granted" | "denied" | "default" | "unsupported";
 export interface PluginNotificationAction {
@@ -352,6 +419,12 @@ export interface PluginContext {
         }): Promise<{
             text: string;
         }>;
+    };
+    agentSessions: {
+        /** Lists supported local AI agent session stores detected on this desktop device. Desktop only. */
+        listSources(): Promise<PluginAgentSessionSourceStatus[]>;
+        /** Scans local AI agent sessions read-only with built-in secret redaction and size bounds. Desktop only. */
+        scan(input?: PluginAgentSessionScanInput): Promise<PluginAgentSessionScanResult>;
     };
     notes: {
         query(input?: PluginNoteQuery): Promise<PluginNoteQueryResult>;
@@ -555,6 +628,9 @@ export interface PluginContext {
         openTag(tag: string): Promise<void>;
         sidebar: {
             registerItem(item: PluginSidebarItemInput): PluginSidebarItemHandle;
+            registerView(view: PluginSidebarView): () => void;
+            openView(viewId: string): Promise<void>;
+            closeView(): Promise<void>;
         };
         notifications: {
             permission(): Promise<PluginNotificationPermission>;

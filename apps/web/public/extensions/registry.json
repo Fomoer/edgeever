@@ -1,6 +1,6 @@
 {
   "registryVersion": "1",
-  "updatedAt": "2026-12-13T07:45:00.000Z",
+  "updatedAt": "2026-12-21T13:38:00.000Z",
   "entries": [
     {
       "id": "org.edgeever.tasks",
@@ -41,6 +41,33 @@
           "manifestJson": "1cb1f4eb347cf9f566d5f888ecacda349ef112c80d03d4d848d2f19df079d6b2",
           "mainJs": "208153aac4648943e94370a664abbd83a284bdeb96c3cefade85d26cfe64a7f8",
           "stylesCss": "05cd135a1fe70c3f38d34850a2e9abf6b0c0530b09477960036f567375b2082e"
+        }
+      }
+    },
+    {
+      "id": "org.edgeever.plugins.ai-memory",
+      "name": "EdgeEver AI Memory",
+      "description": "Scans local Claude Code, Codex, and Antigravity sessions daily and maintains separate User Profile (USER) and Long-Term Memory (MEMORY) notes in EdgeEver.",
+      "locales": {
+        "zh-CN": {
+          "name": "EdgeEver AI 记忆",
+          "description": "每日自动扫描本机 Claude Code、Codex 与 Antigravity 会话记录，分别维护「用户画像（USER）」与「长期记忆（MEMORY）」两篇 Markdown 笔记。"
+        }
+      },
+      "author": "tianma-if",
+      "publisher": "edgeever",
+      "category": "AI & Productivity",
+      "repositoryUrl": "https://github.com/tianma-if/edgeever-ai-memory",
+      "distribution": {
+        "type": "github",
+        "repositoryUrl": "https://github.com/tianma-if/edgeever-ai-memory"
+      },
+      "verification": {
+        "version": "0.2.0",
+        "checksums": {
+          "manifestJson": "7e322fc524777ba416157700e6a7a7af00899847bb4e8c080781fa2040f7d0ee",
+          "mainJs": "dd374e2e26f63a177aef7609085fe38595e7ddb27358e0beaa28fbcee02c212c",
+          "stylesCss": "557d2a35c41b5ffb9dcd92e57efb8609f4c4d0c7b489c98c18e6d3b421af14a2"
         }
       }
     }

@@ -20,6 +20,7 @@ EdgeEver 支持 **客户端插件（JavaScript）** 与 **无代码主题扩展�
   - [6. 结构化笔记（图表、多维表格、海报、信息图）](#6-结构化笔记图表多维表格海报信息图)
   - [7. 事件清单（`PluginEventMap`）](#7-事件清单plugineventmap)
   - [8. 标准错误码（`PLUGIN_API_ERROR_CODES`）](#8-标准错误码plugin_api_error_codes)
+  - [9. 本机 AI Agent 会话只读扫描（`agentSessions`）](#9-本机-ai-agent-会话只读扫描agentsessions)
 - [无代码主题扩展（Theme Manifest）](#无代码主题扩展theme-manifest)
 - [打包、分发与本地调试](#打包分发与本地调试)
 
@@ -48,7 +49,7 @@ EdgeEver 支持 **客户端插件（JavaScript）** 与 **无代码主题扩展�
 
 - **必填**：`type: "plugin"`、`id`（反向域名）、`name`、`version`（SemVer）、`apiVersion: "2"`、`settingsUi: "host"`、`entry`（GitHub 分发固定 `./main.js`）。
 - **可选**：`description`、`author`、`locales`（BCP 47 键覆盖 `name`/`description`，≤ 50 项）、`platforms`（`"web" | "desktop" | "android" | "ios"`）、`permissions`、`networkHosts`（纯主机名不含协议/端口/路径，支持 `*.example.com`）、`settings`（宿主表单 Schema，≤ 50 字段）。
-- **可用权限标识（披露用）**：`notes:read` `notes:write` `notes:delete` `metadata:read` `metadata:write` `resources:read` `resources:write` `templates:read` `templates:write` `editor:read` `editor:write` `ui:commands` `ui:navigation` `ui:notices` `ui:panels` `ui:embeds` `storage` `secrets` `network` `network:public` `schedules` `ai:generate`。
+- **可用权限标识（披露用）**：`notes:read` `notes:write` `notes:delete` `metadata:read` `metadata:write` `resources:read` `resources:write` `templates:read` `templates:write` `editor:read` `editor:write` `ui:commands` `ui:navigation` `ui:notices` `ui:panels` `ui:embeds` `storage` `secrets` `network` `network:public` `schedules` `ai:generate` `agent-sessions:read`。
 - **入口生命周期**：`main.js` 默认导出 `{ activate(context), deactivate?() }`（TS 可用 `definePlugin(...)`）。`activate` 可返回清理函数；所有注册方法均返回 dispose 函数，停用时宿主自动回收。
 
 ### 2. 核心 API 速查（笔记、编辑器、存储、网络、定时任务、AI）
@@ -65,7 +66,7 @@ EdgeEver 支持 **客户端插件（JavaScript）** 与 **无代码主题扩展�
 | **`context.templates`** | `templates:read/write` | `list`, `create`, `update`, `delete`, `use` | `create` 可传正文或 `noteId`；`use(templateId, notebookId)` 创建笔记 |
 | **`context.resources`** | `resources:read/write` | `list`, `read`, `upload`, `update`, `rename`, `delete` | 单文件上限 100 MiB；`update` 需 `expectedContentHash` 乐观锁校验 |
 | **`context.editor`** | `editor:read/write`, `ui:embeds` | `getSelection`, `replaceSelection`, `insertAtCursor`, `getDocument`, `editMarkdown`, `insertEmbed`, `embeds.register` | 实时编辑保留未保存草稿；`insertEmbed` **必填 `resourceId`**，可选 `previewResourceId`，`data` ≤ 64 KiB，序列化为 `edgeever-plugin-embed` 块 |
-| **`context.ui`** | `ui:notices`, `ui:navigation`, `ui:panels` | `showNotice`, `openNote`, `openNotebook`, `openTag`, `sidebar.registerItem`, `notifications`, `theme.get`, `window.{getCapabilities,setMaterial}`, `panels.{register,open}` | `openNote(id, { search? })` 关键词定位，`openNotebook(id)` / `openTag(tag)`（自动剥离 `#`）直达视图；`sidebar.registerItem` + `panels` 支持按需搭建自定义工作台/仪表盘（见第 4 节，`panels` **必填 `purpose`**：`"workflow" \| "dashboard" \| "preview" \| "onboarding"`，禁止自定义设置页，`presentation`: `"dialog" \| "fullscreen" \| "workspace"`）；`shell.set()` 复用宿主 header/toolbar/empty，`beforeClose()` 返回 `boolean` 或确认弹窗对象；`theme.get()` 只读无需权限；`window` 见第 5 节 |
+| **`context.ui`** | `ui:notices`, `ui:navigation`, `ui:panels` | `showNotice`, `openNote`, `openNotebook`, `openTag`, `sidebar.{registerItem,registerView,openView,closeView}`, `notifications`, `theme.get`, `window.{getCapabilities,setMaterial}`, `panels.{register,open}` | `openNote(id, { search?, exitSidebarView? })` 关键词定位（插件侧栏激活时默认停留在当前侧栏，传 `exitSidebarView: true` 切回原生笔记本栏）；`openNotebook(id)` / `openTag(tag)`（自动剥离 `#`）直达视图；`sidebar.registerItem` / `sidebar.registerView` + `panels` 支持按需搭建自定义侧栏与工作台/仪表盘（见第 4 节，`panels` **必填 `purpose`**：`"workflow" \| "dashboard" \| "preview" \| "onboarding"`，禁止自定义设置页，`presentation`: `"dialog" \| "fullscreen" \| "workspace"`）；`shell.set()` 复用宿主 header/toolbar/empty，`beforeClose()` 返回 `boolean` 或确认弹窗对象；`theme.get()` 只读无需权限；`window` 见第 5 节 |
 | **`context.commands`** | `ui:commands` | `register` | `listed?: boolean`（市场卡片）与 `menu?: boolean`（工具栏菜单）均默认 `true` |
 | **`context.settings`** | *(无)* | `get`, `set`, `remove` | 当前插件的宿主托管配置；`get(key)` **不接受泛型**，返回 `Promise<string \| number \| boolean \| null>`；仅存本机不同步 |
 | **`context.storage`** | `storage` | `get<T>`, `set`, `remove` | 按工作区 + 插件 ID 隔离的本机 KV 存储 |
@@ -74,6 +75,7 @@ EdgeEver 支持 **客户端插件（JavaScript）** 与 **无代码主题扩展�
 | **`context.schedules`** | `schedules` | `upsert`, `list`, `remove` | **仅桌面端**；按 `key` 幂等更新，应用开启期间运行，`missedRunPolicy`: `"run-once" \| "skip"` |
 | **`context.events`** | *(无)* | `on(event, handler)` | 订阅工作区、设置与主题事件（见第 7 节） |
 | **`context.ai`** | `ai:generate` | `status`, `generate`, `transcribeResource`, `transcribeMedia` | 凭据由宿主保管；桌面端启用「本机 Agent (ACP)」时自动路由至所选本机 Agent（串行、单次无状态纯文本，禁用笔记 MCP 与工具权限审批，失败直接报错不回退内置模型）；`transcribeMedia` 接受独立音频/视频 `Blob`/`File` |
+| **`context.agentSessions`** | `agent-sessions:read` | `listSources`, `scan` | **仅桌面端**；只读扫描本机常见 AI Agent（`claude-code`、`codex`、`antigravity`）历史会话，按 `since` 增量过滤，宿主内置常见密钥脱敏、符号链接逃逸防护及大小/条数上限；旧桌面端抛 `HOST_UPGRADE_REQUIRED` |
 
 ### 3. 宿主托管设置（`settings` Schema）
 
@@ -83,14 +85,19 @@ EdgeEver 支持 **客户端插件（JavaScript）** 与 **无代码主题扩展�
 
 ### 4. 自定义工作台与仪表盘（`ui.sidebar` + `ui.panels`）
 
-EdgeEver 不强制内置默认工作台；有需求的用户可安装插件，通过 **`context.ui.sidebar.registerItem()`** + **`context.ui.panels.register({ purpose: "dashboard", presentation: "workspace" })`** 按需构建专属工作台、运维门户或仪表盘（未安装插件时零入口、零干扰）：
+EdgeEver 不强制内置默认工作台；有需求的用户可安装插件，通过 **`context.ui.sidebar.registerItem()`**（向原生导航追加入口）或 **`context.ui.sidebar.registerView()`**（注册完整自定义左侧栏视图）结合 **`context.ui.panels.register({ purpose: "dashboard", presentation: "workspace" })`** 按需构建专属工作台、项目门户或仪表盘（未安装插件时零入口、零干扰）：
 
 - **嵌入式全宽画布（`presentation: "workspace"`）**：打开后保留左侧笔记本边栏、收起中间笔记列表，将右侧整块全宽区域交给 `mount(container, ctx)`。桌面端不调用 `shell.set()` 时为**无外框透明画布**，可直接承接 `ui.window.setMaterial` 毛玻璃效果并自由排版卡片、图表与监控面板；移动端保留宿主返回栏。
 - **弹窗叠加**：在 `workspace` 面板打开期间，插件仍可调用 `panels.open()` 弹出 `"dialog"` 表单/详情弹窗，不会卸载底层工作台。
+- **自定义左侧栏视图（`sidebar.registerView`）**：单插件最多注册 1 个完整自定义侧边栏视图（支持 `mount(container, { close })`，需要 `ui:navigation` 权限），用于构建带专属品牌头部、搜索、分组菜单、角标与独立深浅皮肤的垂直工作台：
+  - **零干扰切换**：无插件注册侧栏视图时界面零变化；有插件注册时，桌面端最左侧自动出现 48px 宿主切换栏（含「笔记」、已注册工作台、设置与折叠按钮，移动端退化为抽屉顶部切换条），用户可随时一键切回原生笔记侧栏，插件异常或停用时自动回退。
+  - **右侧混排原生编辑器与插件面板**：自定义侧栏激活期间，右侧既可调用 `panels.open()` 打开 `"workspace"` 插件画布，也可调用 `openNote(noteId)` 直接打开 EdgeEver 原生 Markdown / 多维表格 / 图表 / 白板编辑器，**左侧保持停留在当前工作台侧栏不跳走**。`layout` 默认 `"two-column"`（隐藏中间笔记列表，左侧插件菜单直连右侧全宽编辑器），也可声明 `"three-column"` 保留中间笔记列表；显式传 `openNote(id, { exitSidebarView: true })` 可切回原生笔记本栏。
+  - **独立视觉作用域**：激活时宿主在 `<aside id="edgeever-notebook-sidebar">` 写入 `data-plugin-sidebar-view="<pluginId>:<viewId>"`，在 `.edgeever-workspace-shell` 写入 `data-edgeever-plugin-sidebar-view="<pluginId>:<viewId>"`，插件 `styles.css` 可仅针对自身视图定制深色背景、渐变或装饰元素，不影响默认笔记界面。
 - **侧边栏入口与选中态**：`sidebar.registerItem` 支持 `layout-grid` 等内置图标、`badge` 与 `active`。在 `mount()` 中 `update({ active: true })` 并在返回的清理函数中 `update({ active: false })`——用户点击任意笔记本/笔记或停用插件时，宿主自动卸载画布并触发清理。
 - **数据与直达导航**：结合 `notes.query` / `notebooks.list` / `tables.get` / `network.fetch` 汇总工作区或外部数据，点击卡片通过 `ui.openNote()` / `ui.openNotebook()` / `ui.openTag()` 直达对应内容。
 
 ```ts
+// 方式一：向原生侧栏追加轻量入口 + 右侧工作台画布
 const nav = context.ui.sidebar.registerItem({
   id: "ops-dashboard",
   label: "Dashboard",
@@ -111,6 +118,40 @@ context.ui.panels.register({
     return () => nav.update({ active: false });
   },
 });
+
+// 方式二：注册完整自定义左侧栏视图（右侧可混排插件面板与 EdgeEver 原生笔记/多维表格）
+context.ui.sidebar.registerView({
+  id: "project-hub",
+  title: "项目工作台",
+  icon: "layout-grid",
+  layout: "two-column", // 默认值；传 "three-column" 可保留中间笔记列表
+  mount(container, { close }) {
+    container.innerHTML = `
+      <div class="hub-nav">
+        <button data-action="gantt">进度甘特图</button>
+        <button data-action="table">需求变更台账</button>
+        <button data-action="exit">返回笔记</button>
+      </div>
+    `;
+    const onClick = (event: Event) => {
+      const action = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-action]")?.dataset.action;
+      if (action === "gantt") void context.ui.panels.open("ops-portal");
+      if (action === "table") void context.ui.openNote(tableNoteId); // 右侧直开原生多维表格，左侧不跳走
+      if (action === "exit") close(); // 或 context.ui.openNote(noteId, { exitSidebarView: true })
+    };
+    container.addEventListener("click", onClick);
+    return () => container.removeEventListener("click", onClick);
+  },
+});
+```
+
+```css
+/* styles.css：仅在当前插件侧栏激活时生效，不污染默认笔记侧栏 */
+#edgeever-notebook-sidebar[data-plugin-sidebar-view="com.example.project-hub:project-hub"] {
+  --workspace-sidebar: #1d1a33;
+  --workspace-divider: rgba(255, 255, 255, 0.08);
+  color: #f4f2ff;
+}
 ```
 
 ### 5. 桌面窗口材质（`ui.window`）
@@ -163,7 +204,29 @@ if ((await context.ui.window.getCapabilities()).supportsMaterial) {
 - `NOTE_TYPE_MISMATCH`：特殊笔记类型与专用接口不匹配
 - `INVALID_STRUCTURED_EDIT`：结构化批次非法或无法无损回读
 - `TABLE_DATA_CHANGES_REQUIRED`：表格结构变更影响已有非空数据，缺 `allowDataChanges: true`
-- `HOST_UPGRADE_REQUIRED`：旧版桌面宿主缺少事务保存桥
+- `HOST_UPGRADE_REQUIRED`：旧版桌面宿主缺少所需原生桥（如事务保存桥或本机 AI 会话扫描桥）
+
+### 9. 本机 AI Agent 会话只读扫描（`agentSessions`）
+
+仅桌面端可用，需声明 `agent-sessions:read` 权限（建议在 `manifest.json` 声明 `"platforms": ["desktop"]`）：
+
+- **支持的会话源与固定目录**：
+  - `claude-code`：`~/.claude/projects/*/*.jsonl`（优先读取 `CLAUDE_CONFIG_DIR`），自动跳过 `subagents/`、`agent-*`、侧链与元信息记录。
+  - `codex`：`~/.codex/sessions` 与 `archived_sessions`（优先读取 `CODEX_HOME`），兼容 `.jsonl` 与 `.jsonl.zst`，跳过 `developer` 提示词并优先保留最终回复。
+  - `antigravity`：`~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl`，仅提取用户输入与有正文的规划回复。
+- **能力探测与增量扫描**：
+  - `await context.agentSessions.listSources()` 返回各源的 `{ source, available, rootPath, sessionCount, latestUpdatedAt }`（仅做目录与文件元信息探测，不解析正文）。
+  - `await context.agentSessions.scan(input?)` 返回 `{ scannedAt, sessions, skippedCount, truncated, warnings }`；支持 `sources`、`since`（ISO-8601 增量水位线，仅返回此后的会话/消息）及上限参数 `maxSessions`（默认 40，上限 200）、`maxMessagesPerSession`（默认 40，上限 200）、`maxCharsPerMessage`（默认 2000，上限 8000）、`maxTotalChars`（默认 120000，上限 500000）。按最近更新时间倒序优先返回最新会话。
+- **宿主侧安全边界与降级**：只读访问固定目录，拒绝逃逸根目录的符号链接，限制单文件体积，并在返回渲染进程前对常见 API Key、Token、Bearer/Basic、JWT 与私钥块执行内置脱敏。Web 端调用抛出桌面端专用提示；旧版桌面宿主抛出 `HOST_UPGRADE_REQUIRED`。
+
+```ts
+const sources = await context.agentSessions.listSources();
+const { scannedAt, sessions } = await context.agentSessions.scan({
+  sources: sources.filter((item) => item.available).map((item) => item.source),
+  since: lastSyncedAt,
+  maxSessions: 40,
+});
+```
 
 ---
 

@@ -363,6 +363,23 @@ const desktopAiDirectEnabled = Boolean(
 export const directProviderFetch: typeof fetch = (input, init) =>
   client.fetchAiProvider(input, init);
 
+type WebCompanionAttachmentTools = ReturnType<
+  typeof import("./companion-local-tools").createWebCompanionAttachmentTools
+>;
+let companionAttachmentToolsPromise: Promise<WebCompanionAttachmentTools> | null = null;
+const loadCompanionAttachmentTools = () => {
+  companionAttachmentToolsPromise ??= import("./companion-local-tools").then(({ createWebCompanionAttachmentTools }) =>
+    createWebCompanionAttachmentTools({
+      getResourceResponse: (path, init) => client.getResourceResponse(path, init),
+    }),
+  );
+  return companionAttachmentToolsPromise;
+};
+const companionAttachmentTools: WebCompanionAttachmentTools = {
+  readResource: async (input) => (await loadCompanionAttachmentTools()).readResource(input),
+  transcribeResource: async (input) => (await loadCompanionAttachmentTools()).transcribeResource(input),
+};
+
 const client = createEdgeEverClient({
   baseUrl: getConfiguredDesktopApiBaseUrl,
   token: getDesktopSessionToken,
@@ -372,6 +389,7 @@ const client = createEdgeEverClient({
   directAiGeneration: desktopAiDirectEnabled,
   allowAiServerFallback: !desktopAiDirectEnabled,
   providerFetch: desktopAiDirectEnabled ? desktopProviderFetch : undefined,
+  companionAttachmentTools,
 });
 
 export const openPosterRenderEvents = () => {
