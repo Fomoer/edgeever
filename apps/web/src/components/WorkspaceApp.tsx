@@ -157,7 +157,7 @@ export const WorkspaceApp = ({
       : null
   ));
   const demoNotebookAutoSelectionHandledRef = useRef(
-    hasInitialUrlWorkspaceState || startupNotebookState.preference.mode !== "all"
+    !demoMode || hasInitialUrlWorkspaceState || startupNotebookState.preference.mode !== "all"
   );
   const [createdMemoEditId, setCreatedMemoEditId] = useState<string | null>(null);
   const pendingCreatedMemoIdRef = useRef<string | null>(null);
@@ -428,6 +428,7 @@ export const WorkspaceApp = ({
 
   const queries = useWorkspaceQueries({
     authRequired,
+    demoMode,
     user,
     isLoggingOut,
     isOnline,
@@ -779,8 +780,8 @@ export const WorkspaceApp = ({
           sharedFileImportsInProgress={sharedFileImportsInProgress}
           wechatImportOverlayActive={wechatImportOverlayActive}
           visibleActivePane={visibleActivePane}
-          activePluginNotification={plugin.activePluginNotification}
-          onDismissPluginNotification={() => plugin.setActivePluginNotification(null)}
+          plugin={plugin}
+          onOpenPluginLogs={nav.handleOpenPluginLogs}
           pullToRefreshVisible={pullToRefresh.pullToRefreshVisible}
           pullToRefreshDistance={pullToRefresh.pullToRefreshDistance}
           isPullRefreshing={pullToRefresh.isPullRefreshing}

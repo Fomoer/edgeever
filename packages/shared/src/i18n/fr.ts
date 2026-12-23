@@ -1537,7 +1537,12 @@ export const fr = {
     restoreFailed: "Certains plugins ou thèmes n’ont pas pu être restaurés. Consultez les erreurs ci-dessous et réessayez.",
     installing: "Installation en cours…",
     empty: "Cet espace de travail n'a encore aucun plugin ni thème installé.",
-    syncDescription: "La liste d'installation suit cet espace de travail sur le Web et l'ordinateur. Les paramètres et les secrets restent sur cet appareil.",
+    syncDescription: "La liste des plugins installés se synchronise entre vos appareils. L'IA des plugins suit le mode Agent actuel (Agent intégré ou local).",
+    aiMode: {
+      builtin: "L'IA du plugin suit le mode Agent actuel : Agent intégré.",
+      local: "L'IA du plugin suit le mode Agent actuel : Agent local (ACP) · {{agent}}.",
+      configure: "Modifier",
+    },
     permissions: {
       publicNetwork: "Lire le contenu de n'importe quel site web public"
     },
@@ -1577,6 +1582,40 @@ export const fr = {
       author: "Auteur",
       category: "Catégorie",
       networkHosts: "Sites web déclarés (métadonnées héritées)"
+    },
+    progress: {
+      regionLabel: "Progression des tâches des extensions",
+      running: "Exécution de {{plugin}}…",
+      succeeded: "Terminé",
+      failed: "Échec de l’exécution",
+      cancelling: "Annulation…",
+      cancelled: "Annulé",
+    },
+    logs: {
+      title: "Journaux",
+      description: "Enregistre l’activation, les commandes, les étapes de progression et les détails d’erreur (stockés localement, jusqu’aux 300 dernières entrées).",
+      viewLogs: "Voir les journaux",
+      filterLabel: "Filtrer les journaux par niveau",
+      filterAll: "Tout",
+      copyAll: "Tout copier",
+      copyEntry: "Copier",
+      copied: "Copié",
+      clear: "Effacer",
+      showDetails: "Afficher les détails",
+      hideDetails: "Masquer les détails",
+      detailData: "Données supplémentaires",
+      empty: "Aucun journal pour le moment. Les entrées apparaissent lors de l’exécution de commandes ou d’événements.",
+      emptyFiltered: "Aucun journal ne correspond au niveau sélectionné.",
+      levels: {
+        error: "Erreur",
+        warn: "Avertissement",
+        info: "Info",
+        debug: "Débogage",
+      },
+      source: {
+        host: "Hôte",
+        plugin: "Extension",
+      },
     },
     updates: {
       check: "Rechercher des mises à jour",
@@ -2191,6 +2230,8 @@ export const fr = {
       localLoginRequired: "Cet agent local nécessite une connexion. Connectez-vous sous Paramètres → Modèles et agents, puis réessayez.",
       workbuddyLoginRequired: "WorkBuddy ACP n'a pas pu utiliser une session enregistrée. Choisissez une méthode de connexion ACP sous Paramètres → Modèles et agents, puis réessayez.",
       agentRefused: "L'agent local a refusé cette requête. Vérifiez son état de connexion ou les paramètres du modèle, puis réessayez.",
+      localConnectionTimeout: "Délai d'attente dépassé lors de la connexion à l'agent local. Vérifiez son état, votre réseau ou proxy, ou passez à l'assistant intégré puis réessayez.",
+      localConnectionFailed: "Impossible de se connecter à l'agent local. Vérifiez son état sous Paramètres → Modèles et agents, ou passez à l'assistant intégré puis réessayez.",
       unavailable: "Connectez-vous à un compte personnel pour envoyer. Le mode démo et les sessions déconnectées ne peuvent pas utiliser l'assistant intégré.",
       proposalConfirm: "Appliquer à la note",
       proposalReject: "Ne pas appliquer",

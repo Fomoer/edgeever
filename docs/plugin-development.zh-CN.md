@@ -21,6 +21,7 @@ EdgeEver 支持 **客户端插件（JavaScript）** 与 **无代码主题扩展�
   - [7. 事件清单（`PluginEventMap`）](#7-事件清单plugineventmap)
   - [8. 标准错误码（`PLUGIN_API_ERROR_CODES`）](#8-标准错误码plugin_api_error_codes)
   - [9. 本机 AI Agent 会话只读扫描（`agentSessions`）](#9-本机-ai-agent-会话只读扫描agentsessions)
+  - [10. 执行进度与日志记录（`ui.withProgress` + `logger`）](#10-执行进度与日志记录uiwithprogress--logger)
 - [无代码主题扩展（Theme Manifest）](#无代码主题扩展theme-manifest)
 - [打包、分发与本地调试](#打包分发与本地调试)
 
@@ -66,7 +67,8 @@ EdgeEver 支持 **客户端插件（JavaScript）** 与 **无代码主题扩展�
 | **`context.templates`** | `templates:read/write` | `list`, `create`, `update`, `delete`, `use` | `create` 可传正文或 `noteId`；`use(templateId, notebookId)` 创建笔记 |
 | **`context.resources`** | `resources:read/write` | `list`, `read`, `upload`, `update`, `rename`, `delete` | 单文件上限 100 MiB；`update` 需 `expectedContentHash` 乐观锁校验 |
 | **`context.editor`** | `editor:read/write`, `ui:embeds` | `getSelection`, `replaceSelection`, `insertAtCursor`, `getDocument`, `editMarkdown`, `insertEmbed`, `embeds.register` | 实时编辑保留未保存草稿；`insertEmbed` **必填 `resourceId`**，可选 `previewResourceId`，`data` ≤ 64 KiB，序列化为 `edgeever-plugin-embed` 块 |
-| **`context.ui`** | `ui:notices`, `ui:navigation`, `ui:panels` | `showNotice`, `openNote`, `openNotebook`, `openTag`, `sidebar.{registerItem,registerView,openView,closeView}`, `notifications`, `theme.get`, `window.{getCapabilities,setMaterial}`, `panels.{register,open}` | `openNote(id, { search?, exitSidebarView? })` 关键词定位（插件侧栏激活时默认停留在当前侧栏，传 `exitSidebarView: true` 切回原生笔记本栏）；`openNotebook(id)` / `openTag(tag)`（自动剥离 `#`）直达视图；`sidebar.registerItem` / `sidebar.registerView` + `panels` 支持按需搭建自定义侧栏与工作台/仪表盘（见第 4 节，`panels` **必填 `purpose`**：`"workflow" \| "dashboard" \| "preview" \| "onboarding"`，禁止自定义设置页，`presentation`: `"dialog" \| "fullscreen" \| "workspace"`）；`shell.set()` 复用宿主 header/toolbar/empty，`beforeClose()` 返回 `boolean` 或确认弹窗对象；`theme.get()` 只读无需权限；`window` 见第 5 节 |
+| **`context.ui`** | `ui:notices`, `ui:navigation`, `ui:panels` | `showNotice`, `withProgress`, `openNote`, `openNotebook`, `openTag`, `sidebar.{registerItem,registerView,openView,closeView}`, `notifications`, `theme.get`, `window.{getCapabilities,setMaterial}`, `panels.{register,open}` | `withProgress(options, task)` 在右下角托管非阻塞进度卡片与取消信号（无需额外权限，见第 10 节）；`openNote(id, { search?, exitSidebarView? })` 关键词定位（插件侧栏激活时默认停留在当前侧栏，传 `exitSidebarView: true` 切回原生笔记本栏）；`openNotebook(id)` / `openTag(tag)`（自动剥离 `#`）直达视图；`sidebar.registerItem` / `sidebar.registerView` + `panels` 支持按需搭建自定义侧栏与工作台/仪表盘（见第 4 节，`panels` **必填 `purpose`**：`"workflow" \| "dashboard" \| "preview" \| "onboarding"`，禁止自定义设置页，`presentation`: `"dialog" \| "fullscreen" \| "workspace"`）；`shell.set()` 复用宿主 header/toolbar/empty，`beforeClose()` 返回 `boolean` 或确认弹窗对象；`theme.get()` 只读无需权限；`window` 见第 5 节 |
+| **`context.logger`** | *(无)* | `debug`, `info`, `warn`, `error` | 写入本机插件日志（最多保留 300 条，自动脱敏并提取 `Error` 堆栈/错误码，用户可在「插件详情 → 日志」查看与复制；见第 10 节） |
 | **`context.commands`** | `ui:commands` | `register` | `listed?: boolean`（市场卡片）与 `menu?: boolean`（工具栏菜单）均默认 `true` |
 | **`context.settings`** | *(无)* | `get`, `set`, `remove` | 当前插件的宿主托管配置；`get(key)` **不接受泛型**，返回 `Promise<string \| number \| boolean \| null>`；仅存本机不同步 |
 | **`context.storage`** | `storage` | `get<T>`, `set`, `remove` | 按工作区 + 插件 ID 隔离的本机 KV 存储 |
@@ -80,6 +82,8 @@ EdgeEver 支持 **客户端插件（JavaScript）** 与 **无代码主题扩展�
 ### 3. 宿主托管设置（`settings` Schema）
 
 - 字段类型：`text`、`secret`（本地加密不明文回显，禁止 `default`）、`number`（`min`/`max`/`step`）、`boolean`、`select`（1–100 项）。
+- 可选父级设置分组：声明 `settings.groups: [{ id, label, description?, locales? }]`，即可把相邻相关字段作为同一父配置项下的子项列表渲染（按同点前缀如 `sources.*` 自动归组，或通过 `field.group` 显式指定）。
+- 可选宿主托管字段图标：通过 `field.icon` 声明 `PLUGIN_SETTING_ICONS` 白名单内的图标 token（如 `"agent:claude-code"`、`"agent:codex"`、`"agent:antigravity"`）；遇到旧宿主未内置的合法 token 会自动忽略降级。
 - 任意字段支持 `locales`（覆盖文案）与只读 `list: { title?, actionLabel?, items }`（1–100 项，弹窗展示）。
 - 宿主全权控制布局与样式，剥离任意自定义 HTML/CSS 属性。
 
@@ -228,6 +232,32 @@ const { scannedAt, sessions } = await context.agentSessions.scan({
 });
 ```
 
+### 10. 执行进度与日志记录（`ui.withProgress` + `logger`）
+
+- **宿主默认兜底**：点击插件命令时，详情页按钮与工具栏菜单自动共享运行态并展示 loading 旋转态；超过 600ms 且插件未显式调用 `withProgress` 的长命令，宿主会自动在右下角浮现通用运行中卡片，失败时附带「查看日志」入口。
+- **精细进度与取消（`context.ui.withProgress`）**：无需额外权限，单插件最多并发 3 个显式进度任务；Promise 结束或插件停用/卸载时自动回收。`progress.report({ message?, percent? })` 支持不定进度（仅文案）与确定进度（`0–100`）；`cancellable: true` 时提供取消按钮，透传的 `AbortSignal` 可直接交给 `context.ai.generate` / `transcribeMedia` / `network.fetch`。
+- **结构化日志与错误详情（`context.logger`）**：无需额外权限，提供 `debug` / `info` / `warn` / `error(message, detail?)`。`detail` 可直接传 `Error` 对象或含 `error` 字段的普通对象，宿主自动提取错误名、错误码、`stack` 与 `cause` 链并对常见密钥/Token 脱敏。宿主同时自动记录插件激活、命令起止、进度阶段及未捕获异常；日志仅存于本机 IndexedDB（每插件上限 300 条），用户可在「插件详情 → 日志」按级别筛选、展开完整错误堆栈并一键复制。
+- **旧宿主渐进增强**：插件可使用 `context.ui.withProgress ? await context.ui.withProgress(...) : await run()` 与 `context.logger?.info(...)` 保持对旧版本 EdgeEver 的向后兼容。
+
+```ts
+await context.ui.withProgress(
+  { title: "扫描并整合", message: "准备扫描…", cancellable: true },
+  async (progress, signal) => {
+    context.logger.info("开始扫描任务", { trigger: "manual" });
+    progress.report({ message: "正在扫描会话…", percent: 25 });
+    const scan = await context.agentSessions.scan({ maxSessions: 40 });
+    if (signal.aborted) return;
+    progress.report({ message: `正在整合 ${scan.sessions.length} 条会话…`, percent: 70 });
+    try {
+      await context.ai.generate({ system: "...", prompt: "...", signal });
+    } catch (error) {
+      context.logger.error("AI 整合失败", { sessionCount: scan.sessions.length, error });
+      throw error;
+    }
+  },
+);
+```
+
 ---
 
 ## 无代码主题扩展（Theme Manifest）
@@ -251,7 +281,7 @@ const { scannedAt, sessions } = await context.agentSessions.scan({
 
 - **清单约束与模式匹配**：必填 `type: "theme"`、`id`、`name`、`version`、`themeApiVersion: "1"`、`modes`（`["light"]` / `["dark"]` / `["light", "dark"]`）；`modes` 含 `"light"` 必有 `light`，含 `"dark"` 必有 `dark`（未声明模式时回退默认外观）；可选 `common`（跨模式共享，`light`/`dark` 覆盖）、`platforms`、`locales`、`description`、`author`。运行时 `parseExtensionManifest` 默认忽略未知令牌保证向前兼容，提审与 CI 传 `{ strictThemeTokens: true }` 严格校验。`@edgeever/plugin-api` 导出 `defineTheme`、`resolveThemeTokens(theme, appearance)`、`getThemeContrastWarnings(tokens)`；亦可在「设置 → 自定义编辑器主题」一键导出标准 `ThemeManifest`。
 - **基础与语义色**（`#RRGGBB` / `#RRGGBBAA`）：`color.background`, `color.surface`, `color.surfaceMuted`, `color.text`, `color.textMuted`, `color.border`, `color.accent`, `color.accentForeground`, `color.createMemoButton`, `color.createMemoButtonForeground`, `color.success`, `color.warning`, `color.danger`（`color.createMemoButton*` 仅作用于左上角「新建笔记」圆形 `+` 按钮底色与图标前景色，未设置时默认跟随 `color.accent` / `color.accentForeground`）
-- **工作区细粒度表面**（可选，默认回退 `surface`/`surfaceMuted`）：`color.sidebar`, `color.memoList`, `color.editorBackground`, `color.selection`, `color.hover`
+- **工作区细粒度表面**（可选，默认回退 `surface`/`surfaceMuted`）：`color.sidebar`, `color.sidebarText`, `color.sidebarTextMuted`, `color.activityBar`, `color.memoList`, `color.editorBackground`, `color.selection`, `color.hover`（`color.sidebarText*` 与 `color.activityBar` 仅作用于左侧边栏与 48px 活动栏，可用于「深色左侧栏 + 浅色编辑区」撞色主题；`color.activityBar` 未设置时默认跟随 `color.sidebar`）
 - **阅读与代码块**：`color.link`, `color.codeBlockBackground`, `color.codeBlockText`, `color.codeBlockBorder`, `editor.codeBlockHighlight`（`"light" | "dark"`）, `color.inlineCodeBackground`, `color.inlineCodeText`, `color.blockquoteBackground`, `color.blockquoteText`
 - **排版与布局（强制安全范围）**：
   - `font.body`, `font.mono`：支持 Unicode/CJK 字体名，≤ 200 字符，禁 CSS 语法字符

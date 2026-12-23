@@ -4,7 +4,7 @@ import type { PluginThemeState } from "./theme";
 import type { PluginJsonValue, PluginPanel, PluginPanelActionVariant, PluginPanelOpenOptions } from "./panel-chrome";
 export * from "./structured-notes";
 export type { ExtensionPlatform, LocalizedExtensionMetadata, ExtensionLocales, } from "./extension-common";
-export { PLUGIN_API_VERSION, PLUGIN_PERMISSIONS, parseExtensionManifest, type PluginPermission, type PluginManifest, type PluginSettingListItem, type PluginSettingList, type PluginSettingField, type PluginSettingsSchema, type PluginSettingValue, type ExtensionManifest, } from "./manifest";
+export { PLUGIN_API_VERSION, PLUGIN_PERMISSIONS, PLUGIN_SETTING_ICONS, parseExtensionManifest, type PluginPermission, type PluginManifest, type PluginSettingIcon, type PluginSettingGroup, type PluginSettingListItem, type PluginSettingList, type PluginSettingField, type PluginSettingsSchema, type PluginSettingValue, type ExtensionManifest, } from "./manifest";
 export { THEME_API_VERSION, THEME_TOKEN_NAMES, defineTheme, resolveThemeTokens, getThemeContrastWarnings, type ThemeTokenName, type ThemeTokens, type ThemeManifest, type PluginThemeState, type ThemeContrastWarning, type ParseExtensionManifestOptions, } from "./theme";
 export { MARKETPLACE_REGISTRY_VERSION, isReservedMarketplacePluginId, parseMarketplaceRegistry, mergeCommunityMarketplace, rememberMarketplaceRevocations, type MarketplaceEntry, type MarketplaceRevocation, type MarketplaceRegistry, } from "./marketplace";
 export { normalizePluginPanelChrome, type PluginJsonValue, type PluginPanelPresentation, type PluginPanelPurpose, type PluginPanelOpenOptions, type PluginPanelActionVariant, type PluginPanelAction, type PluginPanelSelectOption, type PluginPanelToolbarItem, type PluginPanelEmptyState, type PluginPanelChrome, type PluginPanelShell, type PluginPanelMountContext, type PluginPanelCloseDecision, type PluginPanel, } from "./panel-chrome";
@@ -394,8 +394,36 @@ export interface PluginInlineFieldAction {
     keys: string[];
     onClick: (info: PluginInlineFieldClickInfo) => void | Promise<void>;
 }
+export interface PluginProgressUpdate {
+    /** Current step or status message. */
+    message?: string;
+    /** Optional determinate completion percentage in the range 0-100. Pass null to switch back to indeterminate. */
+    percent?: number | null;
+}
+export interface PluginProgressReporter {
+    report(update: PluginProgressUpdate): void;
+}
+export interface PluginProgressOptions {
+    /** Short title describing the running operation. */
+    title: string;
+    /** Optional initial step message. */
+    message?: string;
+    /** Optional initial completion percentage (0-100). */
+    percent?: number | null;
+    /** When true, shows a Cancel button wired to the AbortSignal passed to the task. Defaults to false. */
+    cancellable?: boolean;
+}
+export declare const PLUGIN_LOG_LEVELS: readonly ["debug", "info", "warn", "error"];
+export type PluginLogLevel = (typeof PLUGIN_LOG_LEVELS)[number];
+export interface PluginLogger {
+    debug(message: string, detail?: unknown): void;
+    info(message: string, detail?: unknown): void;
+    warn(message: string, detail?: unknown): void;
+    error(message: string, detail?: unknown): void;
+}
 export interface PluginContext {
     pluginId: string;
+    logger: PluginLogger;
     ai: {
         status(): Promise<{
             configured: boolean;
@@ -623,6 +651,7 @@ export interface PluginContext {
     };
     ui: {
         showNotice(message: string): void;
+        withProgress<T>(options: PluginProgressOptions, task: (progress: PluginProgressReporter, signal: AbortSignal) => Promise<T> | T): Promise<T>;
         openNote(noteId: string, options?: PluginOpenNoteOptions): Promise<void>;
         openNotebook(notebookId: string): Promise<void>;
         openTag(tag: string): Promise<void>;

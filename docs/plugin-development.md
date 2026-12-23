@@ -21,6 +21,7 @@ EdgeEver supports **client plugins (JavaScript)** and **code-free themes (declar
   - [7. Events (`PluginEventMap`)](#7-events-plugineventmap)
   - [8. Standard Error Codes (`PLUGIN_API_ERROR_CODES`)](#8-standard-error-codes-plugin_api_error_codes)
   - [9. Local AI Agent Session Scanning (`agentSessions`)](#9-local-ai-agent-session-scanning-agentsessions)
+  - [10. Execution Progress & Logging (`ui.withProgress` + `logger`)](#10-execution-progress--logging-uiwithprogress--logger)
 - [Code-Free Themes (Theme Manifest)](#code-free-themes-theme-manifest)
 - [Packaging, Distribution & Local Testing](#packaging-distribution--local-testing)
 
@@ -66,7 +67,8 @@ Authoritative TypeScript types live in `@edgeever/plugin-api` ([packages/plugin-
 | **`context.templates`** | `templates:read/write` | `list`, `create`, `update`, `delete`, `use` | `create` takes content or `noteId`; `use(templateId, notebookId)` creates a note |
 | **`context.resources`** | `resources:read/write` | `list`, `read`, `upload`, `update`, `rename`, `delete` | 100 MiB file limit; `update` requires `expectedContentHash` |
 | **`context.editor`** | `editor:read/write`, `ui:embeds` | `getSelection`, `replaceSelection`, `insertAtCursor`, `getDocument`, `editMarkdown`, `insertEmbed`, `embeds.register` | Live edits preserve unsaved drafts; `insertEmbed` **requires `resourceId`**, optional `previewResourceId`, `data` ≤ 64 KiB, serialized as `edgeever-plugin-embed` |
-| **`context.ui`** | `ui:notices`, `ui:navigation`, `ui:panels` | `showNotice`, `openNote`, `openNotebook`, `openTag`, `sidebar.{registerItem,registerView,openView,closeView}`, `notifications`, `theme.get`, `window.{getCapabilities,setMaterial}`, `panels.{register,open}` | `openNote(id, { search?, exitSidebarView? })` reveals matches (stays in any active plugin sidebar view by default; pass `exitSidebarView: true` to return to notebooks); `openNotebook(id)` / `openTag(tag)` (strips `#`) jump to views; combine `sidebar.registerItem` / `sidebar.registerView` + `panels` to build opt-in custom sidebars and workbenches/dashboards (see Section 4; `panels` **require `purpose`**: `"workflow" \| "dashboard" \| "preview" \| "onboarding"`, custom settings pages forbidden, `presentation`: `"dialog" \| "fullscreen" \| "workspace"`); use `shell.set()` for host header/toolbar/empty, `beforeClose()` returns `boolean` or confirm dialog spec; `theme.get()` is read-only (no permission); `window` see Section 5 |
+| **`context.ui`** | `ui:notices`, `ui:navigation`, `ui:panels` | `showNotice`, `withProgress`, `openNote`, `openNotebook`, `openTag`, `sidebar.{registerItem,registerView,openView,closeView}`, `notifications`, `theme.get`, `window.{getCapabilities,setMaterial}`, `panels.{register,open}` | `withProgress(options, task)` renders a host-managed non-blocking progress card with optional cancellation (no extra permission; see Section 10); `openNote(id, { search?, exitSidebarView? })` reveals matches (stays in any active plugin sidebar view by default; pass `exitSidebarView: true` to return to notebooks); `openNotebook(id)` / `openTag(tag)` (strips `#`) jump to views; combine `sidebar.registerItem` / `sidebar.registerView` + `panels` to build opt-in custom sidebars and workbenches/dashboards (see Section 4; `panels` **require `purpose`**: `"workflow" \| "dashboard" \| "preview" \| "onboarding"`, custom settings pages forbidden, `presentation`: `"dialog" \| "fullscreen" \| "workspace"`); use `shell.set()` for host header/toolbar/empty, `beforeClose()` returns `boolean` or confirm dialog spec; `theme.get()` is read-only (no permission); `window` see Section 5 |
+| **`context.logger`** | *(None)* | `debug`, `info`, `warn`, `error` | Writes device-local plugin logs (up to 300 entries per plugin, automatic secret redaction and `Error` stack/code extraction; viewable and copyable in Plugin Details → Logs; see Section 10) |
 | **`context.commands`** | `ui:commands` | `register` | `listed?: boolean` (marketplace card) and `menu?: boolean` (toolbar menu) default to `true` |
 | **`context.settings`** | *(None)* | `get`, `set`, `remove` | Current plugin's host-rendered settings; `get(key)` takes **no type parameter** and returns `Promise<string \| number \| boolean \| null>`; device-local (not synced) |
 | **`context.storage`** | `storage` | `get<T>`, `set`, `remove` | Device-local KV store isolated per workspace + plugin ID |
@@ -80,6 +82,8 @@ Authoritative TypeScript types live in `@edgeever/plugin-api` ([packages/plugin-
 ### 3. Host-Rendered Settings (`settings` Schema)
 
 - Field types: `text`, `secret` (encrypted locally, never echoed, `default` forbidden), `number` (`min`/`max`/`step`), `boolean`, `select` (1–100 options).
+- Optional parent setting groups: declare `settings.groups: [{ id, label, description?, locales? }]` to render related consecutive fields as sub-items under one parent setting row (bound automatically via matching dot-namespace prefix such as `sources.*`, or explicitly via `field.group`).
+- Optional host-managed field icons: declare `field.icon` using an allowlisted token from `PLUGIN_SETTING_ICONS` (such as `"agent:claude-code"`, `"agent:codex"`, `"agent:antigravity"`); unknown valid tokens are ignored gracefully for cross-version compatibility.
 - Any field supports `locales` (localized copy) and read-only `list: { title?, actionLabel?, items }` (1–100 items shown in a host popover).
 - Host owns layout and styling; custom HTML/CSS properties are stripped.
 
@@ -228,6 +232,32 @@ const { scannedAt, sessions } = await context.agentSessions.scan({
 });
 ```
 
+### 10. Execution Progress & Logging (`ui.withProgress` + `logger`)
+
+- **Host default fallback**: Running commands share live state across the plugin detail view and toolbar menu with spinner feedback. Any command running longer than 600ms without calling `withProgress` automatically surfaces a subtle bottom-right progress card, and failures include a direct "View logs" shortcut.
+- **Structured progress & cancellation (`context.ui.withProgress`)**: Requires no extra permission (max 3 concurrent explicit progress tasks per plugin) and cleans up automatically when the returned Promise settles or the plugin deactivates. `progress.report({ message?, percent? })` supports both indeterminate messages and determinate `0–100` bars; `cancellable: true` exposes a Cancel button wired to the `AbortSignal` passed to your task (compatible directly with `context.ai.generate`, `transcribeMedia`, and `network.fetch`).
+- **Structured logs & error details (`context.logger`)**: Requires no extra permission and provides `debug`, `info`, `warn`, and `error(message, detail?)`. Passing an `Error` instance (or an object containing an `error` field) automatically extracts error name, `code`, `stack`, and `cause` chains with built-in secret redaction. The host also records activation, command lifecycle, progress steps, and uncaught errors automatically. Logs stay device-local in IndexedDB (capped at 300 entries per plugin) and are inspectable/copyable under **Plugin Details → Logs**.
+- **Progressive enhancement**: Guard with `context.ui.withProgress ? ... : ...` and `context.logger?.info(...)` to stay compatible with older EdgeEver hosts.
+
+```ts
+await context.ui.withProgress(
+  { title: "Scan & consolidate", message: "Preparing…", cancellable: true },
+  async (progress, signal) => {
+    context.logger.info("Starting scan", { trigger: "manual" });
+    progress.report({ message: "Scanning sessions…", percent: 25 });
+    const scan = await context.agentSessions.scan({ maxSessions: 40 });
+    if (signal.aborted) return;
+    progress.report({ message: `Summarizing ${scan.sessions.length} sessions…`, percent: 70 });
+    try {
+      await context.ai.generate({ system: "...", prompt: "...", signal });
+    } catch (error) {
+      context.logger.error("AI consolidation failed", { sessionCount: scan.sessions.length, error });
+      throw error;
+    }
+  },
+);
+```
+
 ---
 
 ## Code-Free Themes (Theme Manifest)
@@ -251,7 +281,7 @@ Pure declarative `manifest.json` driving host semantic CSS variables across the 
 
 - **Manifest rules & mode matching**: Required `type: "theme"`, `id`, `name`, `version`, `themeApiVersion: "1"`, `modes` (`["light"]` / `["dark"]` / `["light", "dark"]`); `light` required when `"light"` is in `modes`, `dark` required when `"dark"` is in `modes` (unsupported mode falls back to default appearance); optional `common` (overridden by mode tokens), `platforms`, `locales`, `description`, `author`. Runtime `parseExtensionManifest` ignores unknown optional tokens by default; pass `{ strictThemeTokens: true }` for submission/CI checks. `@edgeever/plugin-api` exports `defineTheme`, `resolveThemeTokens(theme, appearance)`, and `getThemeContrastWarnings(tokens)`; standard `ThemeManifest` files can also be exported from **Settings → Custom Editor Themes**.
 - **Base & semantic colors** (`#RRGGBB` / `#RRGGBBAA`): `color.background`, `color.surface`, `color.surfaceMuted`, `color.text`, `color.textMuted`, `color.border`, `color.accent`, `color.accentForeground`, `color.createMemoButton`, `color.createMemoButtonForeground`, `color.success`, `color.warning`, `color.danger` (`color.createMemoButton*` defaults to `color.accent` / `color.accentForeground` when omitted, and overrides only the top-left New Note circular `+` button background & icon color)
-- **Granular workspace surfaces** (optional, fall back to `surface`/`surfaceMuted`): `color.sidebar`, `color.memoList`, `color.editorBackground`, `color.selection`, `color.hover`
+- **Granular workspace surfaces** (optional, fall back to `surface`/`surfaceMuted`): `color.sidebar`, `color.sidebarText`, `color.sidebarTextMuted`, `color.activityBar`, `color.memoList`, `color.editorBackground`, `color.selection`, `color.hover` (`color.sidebarText*` and `color.activityBar` scope to the left sidebar and 48px activity bar so themes can pair a dark sidebar with a light editor; `color.activityBar` falls back to `color.sidebar`)
 - **Reading & code blocks**: `color.link`, `color.codeBlockBackground`, `color.codeBlockText`, `color.codeBlockBorder`, `editor.codeBlockHighlight` (`"light" | "dark"`), `color.inlineCodeBackground`, `color.inlineCodeText`, `color.blockquoteBackground`, `color.blockquoteText`
 - **Typography & layout (safe bounds enforced)**:
   - `font.body`, `font.mono`: Unicode/CJK font names supported, ≤ 200 chars, no CSS syntax characters
