@@ -23,7 +23,7 @@
   <p>
     <a href="#wechat-group"><img src="../../assets/readme/community/wechat.svg" alt="WeChat" width="16" height="16" align="absmiddle" /> 微信交流群</a> &nbsp;|&nbsp;
     <a href="https://demo.edgeever.org">🌐 線上展示</a> &nbsp;|&nbsp;
-    <a href="https://github.com/users/tianma-if/projects/1">🗺️ 路線圖</a> &nbsp;|&nbsp;
+    <a href="https://edgeever.org/pricing/">☁️ 官方託管雲（即將上線）</a> &nbsp;|&nbsp;
     <a href="#全平台用戶端與瀏覽器外掛">📱 用戶端與外掛下載</a> &nbsp;|&nbsp;
     <a href="#features">核心功能與場景矩陣</a> &nbsp;|&nbsp;
     <a href="../note-migration-guide.md">📥 第三方筆記遷入</a>
@@ -37,6 +37,8 @@ EdgeEver 是一款現代化的開源筆記與個人知識庫工作區。它延�
 
 > 💡 **終身免伺服器，100% 免費**
 > EdgeEver 可以免費執行在 Cloudflare 配額內，無需購買或維護伺服器；希望使用 VPS、NAS 或家用伺服器的使用者，也可以透過 Docker 部署同一套應用程式。
+>
+> 不想折騰部署與維運？官方託管版 **[EdgeEver Cloud](https://edgeever.org/pricing/)** 即將上線，即開即用。
 
 > ⭐ 如果 EdgeEver 對你有幫助，歡迎點個 Star。你的支持會幫助更多人發現這個專案。
 
@@ -108,9 +110,14 @@ EdgeEver 是一款現代化的開源筆記與個人知識庫工作區。它延�
 
 ## 不只是筆記
 
-除了作為個人筆記與知識庫，EdgeEver 也可以直接作為 **AI 自動化內容創作的底座** 使用。借助原生 MCP / ACP、外部連接器（Notion、飛書文件、IMAP 郵箱）、開放外掛機制（支援定時任務與內建 AI 呼叫）、多形態富筆記（文件、多維表格、白板、圖表、資訊圖表、海報）及全管道採集分發能力，你可以用 AI Agent 或外掛串聯起「素材沉澱 → 自動生成 → 人工審校 → 一鍵發布」的完整內容工作流。
+除了個人筆記與知識庫，EdgeEver 還可依需求擴充為：
+
+- **AI 自動化內容底座**：結合原生 MCP / ACP、外部連接器、定時外掛與多形態富筆記，串聯「素材沉澱 → 自動生成 → 人工審校 → 一鍵發布」的完整工作流。
+- **自訂業務工作台**：透過外掛的自訂側邊欄與工作台畫布，混排儀表板、多維表格與原生文件，依需求搭建專案管理、輕量 CRM、營運看板等工作台（未安裝外掛時零干擾）。
 
 ## 部署
+
+> ☁️ 只想專注寫作與知識管理、免去一切部署維運煩惱？可以關注即將上線的官方託管版 **[EdgeEver Cloud](https://edgeever.org/pricing/)**，即開即用。
 
 Cloudflare 是建議的零伺服器部署方式；希望使用 VPS、NAS 或家用伺服器的使用者也可以選擇 Docker。
 
@@ -362,6 +369,8 @@ EdgeEver 名稱、Logo 及其他品牌識別用於識別官方專案。Fork 或�
 EdgeEver 是一款完全獨立的開源筆記軟體，由個人和社群自主開發維護。本專案與 Evernote®（印象筆記）及其關聯公司不存在任何商業合作、授權、贊助或隸屬關係。
 
 EdgeEver 是自行託管軟體。除官方展示實例外，專案維護者不託管、控制或審核使用者內容。實例中儲存或展示的內容由使用者或實例營運者負責，不代表專案維護者的立場。
+
+第三方及社群外掛與主題由各自作者獨立開發和維護，與 EdgeEver 及專案維護者無隸屬關係。目錄收錄不構成官方背書或擔保，專案維護者不對其安全性、合法性及使用風險承擔責任，安裝或啟用前請自行核實來源。
 
 ## 貢獻者
 

@@ -4,6 +4,7 @@ import { runOnlineTableMigration } from "../apps/api/src/table-storage-migration
 import { backfillSearchDocumentsBatch } from "../apps/api/src/memo-search-index.ts";
 import { readSharedMemoMarkdown } from "../apps/api/src/table-memo-storage.ts";
 import { Database } from "bun:sqlite";
+import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -75,6 +76,25 @@ if (
 
 await ensureSelfHostedCredentialSecrets(dataDirectory, runtimeEnvironment, { generateIfMissing: true });
 
+const detectedDeploymentRuntime =
+  runtimeEnvironment.EDGE_EVER_DEPLOYMENT_RUNTIME?.trim()
+  || (runtimeEnvironment.EDGE_EVER_CONTAINER_IMAGE?.trim() || existsSync("/.dockerenv") || dataDirectory === "/data"
+    ? "docker"
+    : "bun");
+runtimeEnvironment.EDGE_EVER_DEPLOYMENT_RUNTIME = detectedDeploymentRuntime;
+
+let selfHostedAppVersion = runtimeEnvironment.EDGE_EVER_APP_VERSION?.trim() || "";
+if (!selfHostedAppVersion) {
+  try {
+    const pkg = JSON.parse(await readFile(join(projectRoot, "package.json"), "utf8"));
+    if (typeof pkg?.version === "string" && pkg.version.trim()) {
+      selfHostedAppVersion = pkg.version.trim();
+    }
+  } catch {
+    // Packaged binary may omit package.json.
+  }
+}
+
 const storage = config.storageBackend === "s3"
   ? (
       await import("../apps/api/src/s3-compatible-storage-adapter.ts")
@@ -95,6 +115,8 @@ const env = {
   publicNetworkFetch: nodePublicFetch,
   EDGE_EVER_AUTH_USERNAME: runtimeEnvironment.EDGE_EVER_AUTH_USERNAME ?? "admin",
   EDGE_EVER_RUNTIME: "self-hosted-bun",
+  EDGE_EVER_DEPLOYMENT_RUNTIME: detectedDeploymentRuntime,
+  EDGE_EVER_APP_VERSION: selfHostedAppVersion || undefined,
   EDGE_EVER_CONTAINER_IMAGE: runtimeEnvironment.EDGE_EVER_CONTAINER_IMAGE,
   EDGE_EVER_DEPLOYMENT_TRIGGER: runtimeEnvironment.EDGE_EVER_DEPLOYMENT_TRIGGER,
   EDGE_EVER_DEPLOYMENT_METHOD: runtimeEnvironment.EDGE_EVER_DEPLOYMENT_METHOD,

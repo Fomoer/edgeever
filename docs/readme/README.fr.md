@@ -23,7 +23,7 @@
   <p>
     <a href="https://t.me/+GvKYnL37feUwOTNl"><img src="../../assets/readme/community/telegram.svg" alt="Telegram" width="16" height="16" align="absmiddle" /> Groupe Telegram</a> &nbsp;|&nbsp;
     <a href="https://demo.edgeever.org">🌐 Démo en ligne</a> &nbsp;|&nbsp;
-    <a href="https://github.com/users/tianma-if/projects/1">🗺️ Feuille de route</a> &nbsp;|&nbsp;
+    <a href="https://edgeever.org/en/pricing/">☁️ EdgeEver Cloud (Bientôt)</a> &nbsp;|&nbsp;
     <a href="#all-platform-clients--browser-extension">📱 Clients et extension</a> &nbsp;|&nbsp;
     <a href="#features">Matrice des fonctionnalités et capacités</a> &nbsp;|&nbsp;
     <a href="../note-migration-guide.en-US.md">📥 Migration de notes</a>
@@ -37,6 +37,8 @@ EdgeEver est un espace de travail moderne et open source pour vos notes et votre
 
 > 💡 **Serverless & 100 % gratuit pour toujours**
 > EdgeEver fonctionne dans les limites des quotas gratuits de Cloudflare, sans achat de serveur ni maintenance de VPS. Les utilisateurs préférant un VPS, un NAS ou un serveur domestique peuvent déployer la même application avec Docker.
+>
+> Vous préférez éviter le déploiement et la maintenance ? **[EdgeEver Cloud](https://edgeever.org/en/pricing/)** arrive bientôt, prêt à l'emploi.
 
 > ⭐ Si EdgeEver vous est utile, n'hésitez pas à lui attribuer une étoile (Star) sur GitHub. Votre soutien aide d'autres utilisateurs à découvrir le projet.
 
@@ -110,9 +112,14 @@ Un espace de travail tout-en-un reliant la capture d'inspiration, la création a
 
 ## Bien plus que des notes
 
-Au-delà de la prise de notes et de la base de connaissances personnelle, EdgeEver peut aussi servir directement de **socle pour la création de contenu automatisée par IA**. Grâce au MCP / ACP natif, aux connecteurs externes (Notion, Feishu Docs, e-mail IMAP), à un système de plugins ouvert (prenant en charge les tâches planifiées et les appels IA intégrés), aux notes multiformats (documents, tableaux multidimensionnels, tableaux blancs, diagrammes, infographies, affiches) ainsi qu'à la capture et la diffusion multicanales, vous pouvez utiliser des agents IA ou des plugins pour piloter un flux complet allant de la collecte de sources et la génération automatique jusqu'à la relecture humaine et la publication en un clic.
+Au-delà des notes personnelles et de la base de connaissances, EdgeEver s'adapte à la demande en :
+
+- **Socle de contenu automatisé par IA** : Combinez MCP / ACP natif, connecteurs externes, plugins planifiés et notes multiformats pour piloter un flux complet, de la collecte et la génération jusqu'à la relecture humaine et la publication en un clic.
+- **Espace de travail métier sur mesure** : Utilisez les barres latérales et canevas de travail personnalisés des plugins pour mixer tableaux de bord, tableaux multidimensionnels et documents natifs (gestion de projet, CRM léger, suivi opérationnel), sans aucun encombrement sans plugin installé.
 
 ## Déploiement
+
+> ☁️ Vous voulez simplement vous concentrer sur l'écriture et la gestion de vos connaissances, sans vous soucier du déploiement ni de la maintenance ? Découvrez la prochaine offre gérée **[EdgeEver Cloud](https://edgeever.org/en/pricing/)**, prête à l'emploi.
 
 Cloudflare est l'option recommandée pour un déploiement serverless sans infrastructure à gérer. Docker est disponible pour les utilisateurs qui préfèrent un VPS, un NAS ou un serveur domestique.
 
@@ -357,6 +364,8 @@ Le nom EdgeEver, son logo et les autres éléments d'identité de marque identif
 EdgeEver est une application de prise de notes open source indépendante, développée et maintenue par des contributeurs individuels et la communauté. Elle n'est en aucun cas affiliée, autorisée, sponsorisée ou approuvée par Evernote Corporation ou ses filiales.
 
 EdgeEver est un logiciel auto-hébergé. À l'exception des instances de démonstration officielles, les mainteneurs du projet n'hébergent, ne contrôlent ni n'examinent le contenu des utilisateurs. Les contenus stockés ou affichés par une instance relèvent de la seule responsabilité de ses utilisateurs ou administrateurs et ne reflètent pas les opinions des mainteneurs.
+
+Les plugins et thèmes tiers ou communautaires sont développés et maintenus de manière indépendante par leurs auteurs respectifs et ne sont affiliés ni à EdgeEver ni à ses mainteneurs. Leur référencement dans le catalogue ne constitue ni un aval officiel ni une garantie ; les mainteneurs déclinent toute responsabilité quant à leur sécurité, leur légalité ou les risques liés à leur utilisation—veuillez vérifier la source avant toute installation ou activation.
 
 ## Contributeurs
 

@@ -1,5 +1,6 @@
 import { migratePlaintextApiTokensBatch } from "./api-token-encryption";
 import { backfillMemoTitleFeed } from "./memo-title-backfill";
+import { getHealthTelemetryDescriptor } from "./instance-telemetry";
 import { D1_MIGRATION_DAILY_ALLOWANCE, runOnlineTableMigration } from "./table-storage-migration";
 import { readSharedMemoMarkdown } from "./table-memo-storage";
 import { servePublicDemoRequest } from "./public-demo-page";
@@ -281,6 +282,7 @@ app.get("/api/health", async (c) => {
 
   const runtime = c.env.EDGE_EVER_RUNTIME ?? "cloudflare-workers";
   const { migration, supportsV4 } = await getAppliedMigration(c.env);
+  const telemetryDescriptor = await getHealthTelemetryDescriptor(c.env);
 
   return c.json({
     ok: true,
@@ -289,6 +291,11 @@ app.get("/api/health", async (c) => {
     tableViewLayouts: [...TABLE_VIEW_SUPPORTED_LAYOUTS],
     tableCapabilities: [...TABLE_SUPPORTED_CAPABILITIES],
     runtime,
+    deploymentRuntime: telemetryDescriptor.deploymentRuntime,
+    serverVersion: telemetryDescriptor.serverVersion,
+    ...(telemetryDescriptor.telemetryInstanceId
+      ? { telemetryInstanceId: telemetryDescriptor.telemetryInstanceId }
+      : {}),
     ...(runtime === "self-hosted-bun"
       ? {
           containerImageSource: resolveContainerImageSource(c.env.EDGE_EVER_CONTAINER_IMAGE),

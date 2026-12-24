@@ -23,7 +23,7 @@
   <p>
     <a href="https://t.me/+GvKYnL37feUwOTNl"><img src="../../assets/readme/community/telegram.svg" alt="Telegram" width="16" height="16" align="absmiddle" /> Nhóm Telegram</a> &nbsp;|&nbsp;
     <a href="https://demo.edgeever.org">🌐 Bản Demo trực tuyến</a> &nbsp;|&nbsp;
-    <a href="https://github.com/users/tianma-if/projects/1">🗺️ Lộ trình phát triển</a> &nbsp;|&nbsp;
+    <a href="https://edgeever.org/en/pricing/">☁️ EdgeEver Cloud (Sắp ra mắt)</a> &nbsp;|&nbsp;
     <a href="#ứng-dụng-đa-nền-tảng-và-tiện-ích-trình-duyệt">📱 Ứng dụng & Tiện ích</a> &nbsp;|&nbsp;
     <a href="#features">Bảng tính năng & Khả năng</a> &nbsp;|&nbsp;
     <a href="../../docs/note-migration-guide.en-US.md">📥 Di chuyển ghi chú</a>
@@ -37,6 +37,8 @@ EdgeEver là không gian làm việc ghi chú và cơ sở tri thức mã nguồ
 
 > 💡 **Serverless & Miễn phí 100% mãi mãi**
 > EdgeEver có thể vận hành hoàn toàn trong hạn mức miễn phí của Cloudflare mà không cần mua máy chủ hay bảo trì VPS. Nếu muốn dùng VPS, NAS hoặc máy chủ tại nhà, bạn có thể triển khai cùng ứng dụng này bằng Docker.
+>
+> Không muốn tự triển khai hay bảo trì? **[EdgeEver Cloud](https://edgeever.org/en/pricing/)** sắp ra mắt, sẵn sàng dùng ngay.
 
 > ⭐ Nếu EdgeEver hữu ích với bạn, hãy tặng dự án một ngôi sao (Star). Sự ủng hộ của bạn giúp nhiều người biết đến dự án hơn.
 
@@ -108,9 +110,14 @@ Không gian làm việc tất cả trong một kết nối liền mạch từ gh
 
 ## Không chỉ là ghi chú
 
-Bên cạnh ghi chú cá nhân và quản lý tri thức, EdgeEver còn đóng vai trò trực tiếp như một **nền tảng cho quy trình sáng tạo nội dung tự động hóa bằng AI**. Nhờ MCP / ACP nguyên bản, trình kết nối ngoài (Notion, Feishu Docs, email IMAP), hệ thống plugin mở (hỗ trợ tác vụ định kỳ và gọi AI tích hợp), ghi chú đa định dạng (tài liệu, bảng đa chiều, bảng trắng, biểu đồ, infographic, poster) cùng khả năng thu thập và xuất bản đa kênh, bạn có thể dùng AI agent hoặc plugin để vận hành trọn vẹn quy trình nội dung từ thu thập tư liệu, tạo nội dung tự động đến con người duyệt bài và xuất bản chỉ với một cú nhấp.
+Bên cạnh ghi chú cá nhân và cơ sở tri thức, EdgeEver còn mở rộng linh hoạt thành:
+
+- **Nền tảng sáng tạo nội dung tự động bằng AI**: Kết hợp MCP / ACP nguyên bản, trình kết nối ngoài, plugin định kỳ và ghi chú đa định dạng để vận hành trọn vẹn quy trình từ thu thập tư liệu, tạo nội dung đến duyệt bài và xuất bản chỉ với một cú nhấp.
+- **Bàn làm việc nghiệp vụ tùy biến**: Dùng thanh bên tùy chỉnh và khung làm việc của plugin để kết hợp bảng điều khiển, bảng đa chiều và tài liệu gốc cho quản lý dự án, CRM gọn nhẹ hoặc điều hành (hoàn toàn tinh gọn khi chưa cài plugin).
 
 ## Triển khai
+
+> ☁️ Chỉ muốn tập trung viết lách và quản lý kiến thức mà không phải bận tâm đến việc triển khai hay bảo trì? Hãy theo dõi phiên bản lưu trữ chính thức sắp ra mắt **[EdgeEver Cloud](https://edgeever.org/en/pricing/)** — sẵn sàng sử dụng ngay.
 
 Cloudflare là phương án triển khai không cần máy chủ được khuyến nghị. Docker dành cho người dùng muốn chạy trên VPS, NAS hoặc máy chủ tại nhà.
 
@@ -354,6 +361,8 @@ Tên gọi EdgeEver, logo và các dấu hiệu nhận diện thương hiệu kh
 EdgeEver là ứng dụng ghi chú mã nguồn mở độc lập do các cá nhân và cộng đồng phát triển, duy trì. Dự án không liên kết, không được ủy quyền, tài trợ hay chứng thực bởi Evernote Corporation hoặc các công ty liên kết.
 
 EdgeEver là phần mềm tự lưu trữ. Ngoại trừ các bản demo chính thức, những người duy trì dự án không lưu trữ, kiểm soát hay kiểm duyệt nội dung của người dùng. Nội dung được lưu trữ hoặc hiển thị bởi một instance thuộc trách nhiệm của người dùng hoặc người vận hành instance đó và không đại diện cho quan điểm của những người duy trì dự án.
+
+Các plugin và giao diện của bên thứ ba hoặc cộng đồng do từng tác giả tự phát triển và duy trì độc lập, không có quan hệ liên kết với EdgeEver hay những người duy trì dự án. Việc xuất hiện trong danh mục không đồng nghĩa với chứng thực hay bảo đảm chính thức; những người duy trì không chịu trách nhiệm về tính bảo mật, tính hợp pháp hay rủi ro khi sử dụng—vui lòng tự xác minh nguồn trước khi cài đặt hoặc kích hoạt.
 
 ## Người đóng góp
 

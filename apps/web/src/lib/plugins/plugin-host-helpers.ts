@@ -3,6 +3,7 @@ import {
   PLUGIN_SIDEBAR_ICONS,
   parseExtensionManifest,
   type ExtensionManifest,
+  type ExtensionPlatform,
   type MarketplaceRevocation,
   type PluginApiErrorCode,
   type PluginEditorActionIcon,
@@ -52,6 +53,18 @@ export const INSTALLED_EXTENSIONS_STORAGE_KEY = "edgeever.extensions.installed.v
 export const ACTIVE_THEME_STORAGE_KEY = "edgeever.extensions.active-theme.v1";
 export const STORAGE_PREFIX = "edgeever.plugin-data.v1";
 export const SETTINGS_STORAGE_PREFIX = "edgeever.plugin-settings.v1";
+/**
+ * Bump whenever `parseExtensionManifest` starts preserving new manifest fields
+ * (e.g. v2: `settings.groups`, `field.group`, `field.icon`) so extensions
+ * installed by an older host automatically re-parse from cached/pinned manifests.
+ */
+export const CURRENT_EXTENSION_MANIFEST_SCHEMA_VERSION = 2;
+
+export const needsExtensionManifestRefresh = (extension: Pick<InstalledExtension, "manifestSchemaVersion">): boolean => (
+  (typeof extension.manifestSchemaVersion === "number" && Number.isInteger(extension.manifestSchemaVersion)
+    ? extension.manifestSchemaVersion
+    : 1) < CURRENT_EXTENSION_MANIFEST_SCHEMA_VERSION
+);
 
 export const MAX_SIDEBAR_ITEMS_PER_PLUGIN = 2;
 export const MAX_SIDEBAR_VIEWS_PER_PLUGIN = 1;
@@ -228,9 +241,15 @@ export const readInstalledExtensions = (): InstalledExtension[] => {
         const candidate = item as Partial<InstalledExtension>;
         if (typeof candidate.manifestUrl !== "string") return [];
         const installedAt = typeof candidate.installedAt === "string" ? candidate.installedAt : new Date().toISOString();
+        const manifestSchemaVersion = typeof candidate.manifestSchemaVersion === "number"
+          && Number.isInteger(candidate.manifestSchemaVersion)
+          && candidate.manifestSchemaVersion > 0
+          ? candidate.manifestSchemaVersion
+          : undefined;
         return [{
           manifestUrl: candidate.manifestUrl,
           manifest: parseExtensionManifest(candidate.manifest),
+          ...(manifestSchemaVersion !== undefined ? { manifestSchemaVersion } : {}),
           enabled: Boolean(candidate.enabled),
           installedAt,
           catalogUpdatedAt: typeof candidate.catalogUpdatedAt === "string" ? candidate.catalogUpdatedAt : installedAt,
@@ -541,3 +560,28 @@ export const trackMountedContribution = (
   mounted.add(dispose);
   return dispose;
 };
+
+export const getCurrentExtensionPlatform = (): ExtensionPlatform => (
+  typeof window !== "undefined" && window.edgeeverDesktop?.isAvailable ? "desktop" : "web"
+);
+
+export const isExtensionSupportedOnPlatform = (
+  manifest: Pick<ExtensionManifest, "platforms">,
+  platform: ExtensionPlatform = getCurrentExtensionPlatform(),
+): boolean => !manifest.platforms?.length || manifest.platforms.includes(platform);
+
+export const getUnsupportedExtensionPlatformNoticeKey = (
+  manifest: Pick<ExtensionManifest, "platforms">,
+  platform: ExtensionPlatform = getCurrentExtensionPlatform(),
+): "plugins.platform.desktopOnly" | "plugins.platform.unsupported" | null => {
+  if (isExtensionSupportedOnPlatform(manifest, platform)) return null;
+  return manifest.platforms?.length === 1 && manifest.platforms[0] === "desktop"
+    ? "plugins.platform.desktopOnly"
+    : "plugins.platform.unsupported";
+};
+
+const PLATFORM_MISMATCH_ERROR_PATTERN = / does not support the (?:web|desktop|android|ios) platform\.$/;
+
+export const isPlatformMismatchErrorMessage = (message: string | null | undefined): boolean => (
+  typeof message === "string" && PLATFORM_MISMATCH_ERROR_PATTERN.test(message)
+);

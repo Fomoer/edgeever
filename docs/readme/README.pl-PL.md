@@ -23,7 +23,7 @@
   <p>
     <a href="https://t.me/+GvKYnL37feUwOTNl"><img src="../../assets/readme/community/telegram.svg" alt="Telegram" width="16" height="16" align="absmiddle" /> Grupa na Telegramie</a> &nbsp;|&nbsp;
     <a href="https://demo.edgeever.org">🌐 Demo na żywo</a> &nbsp;|&nbsp;
-    <a href="https://github.com/users/tianma-if/projects/1">🗺️ Plan rozwoju</a> &nbsp;|&nbsp;
+    <a href="https://edgeever.org/en/pricing/">☁️ EdgeEver Cloud (Wkrótce)</a> &nbsp;|&nbsp;
     <a href="#aplikacje-i-rozszerzenia">📱 Aplikacje i rozszerzenia</a> &nbsp;|&nbsp;
     <a href="#features">Macierz funkcji i zastosowań</a> &nbsp;|&nbsp;
     <a href="../note-migration-guide.en-US.md">📥 Migracja notatek</a>
@@ -37,6 +37,8 @@ EdgeEver to nowoczesna, otwartoźródłowa przestrzeń do notatek i zarządzania
 
 > 💡 **Bez serwera i bez opłat w ramach darmowego planu**
 > EdgeEver może działać w darmowym planie Cloudflare, bez kupowania i utrzymywania serwera. Jeśli wolisz VPS, NAS lub serwer domowy, tę samą aplikację możesz wdrożyć przez Dockera.
+>
+> Wolisz korzystać bez konfiguracji i utrzymania serwera? **[EdgeEver Cloud](https://edgeever.org/en/pricing/)** już wkrótce — gotowy do użycia od razu.
 
 > ⭐ Jeśli EdgeEver Ci się przydaje, zostaw gwiazdkę na GitHubie. Dzięki temu więcej osób znajdzie projekt.
 
@@ -108,9 +110,14 @@ Wszechstronny obszar roboczy łączący zbieranie inspiracji, głębokie tworzen
 
 ## Więcej niż notatki
 
-Poza rolą aplikacji do notatek i osobistej bazy wiedzy EdgeEver sprawdza się również jako **fundament do zautomatyzowanego tworzenia treści z AI**. Dzięki natywnemu MCP / ACP, zewnętrznym konektorom (Notion, Feishu Docs, poczta IMAP), otwartemu systemowi wtyczek (z obsługą zadań cyklicznych i wbudowanych wywołań AI), wieloformatowym notatkom (dokumenty, tabele wielowymiarowe, tablice, diagramy, infografiki, plakaty) oraz wielokanałowemu zbieraniu i publikacji możesz za pomocą agentów AI lub wtyczek prowadzić pełny przepływ pracy: od gromadzenia materiałów i automatycznego generowania po redakcję człowieka i publikację jednym kliknięciem.
+Poza osobistymi notatkami i bazą wiedzy EdgeEver można na żądanie rozbudować do:
+
+- **Fundamentu treści automatyzowanego przez AI**: Połącz natywne MCP / ACP, zewnętrzne konektory, wtyczki cykliczne i wieloformatowe notatki w pełny przepływ pracy — od gromadzenia materiałów i generowania po redakcję i publikację jednym kliknięciem.
+- **Spersonalizowanego pulpitu roboczego**: Wykorzystaj niestandardowe paski boczne i płótna robocze wtyczek, łącząc dashboardy, tabele wielowymiarowe i natywne dokumenty na potrzeby zarządzania projektami, lekkiego CRM czy operacji (zero zbędnych elementów bez wtyczek).
 
 ## Wdrożenie
+
+> ☁️ Chcesz po prostu skupić się na pisaniu i zarządzaniu wiedzą bez zajmowania się konfiguracją i utrzymaniem serwera? Sprawdź nadchodzącą wersję zarządzaną **[EdgeEver Cloud](https://edgeever.org/en/pricing/)** — gotową do użycia od razu.
 
 Cloudflare to zalecana opcja bez własnego serwera. Docker jest dostępny dla osób korzystających z VPS, NAS lub serwera domowego. Szczegółowe przewodniki wdrożenia są obecnie dostępne po angielsku.
 
@@ -355,6 +362,8 @@ Nazwa EdgeEver, logo i inne elementy identyfikacji wyróżniają oficjalny proje
 EdgeEver to niezależna, otwartoźródłowa aplikacja do notatek rozwijana przez osoby prywatne i społeczność. Projekt nie jest powiązany z Evernote Corporation ani jej podmiotami zależnymi, nie jest przez nie autoryzowany, sponsorowany ani popierany.
 
 EdgeEver jest oprogramowaniem do samodzielnego hostingu. Poza oficjalnymi instancjami demonstracyjnymi opiekunowie projektu nie hostują, nie kontrolują ani nie przeglądają treści użytkowników. Za treść przechowywaną lub wyświetlaną przez instancję odpowiadają jej użytkownicy lub operatorzy; nie reprezentuje ona poglądów opiekunów projektu.
+
+Wtyczki i motywy zewnętrzne oraz tworzone przez społeczność są niezależnie rozwijane i utrzymywane przez ich autorów i nie są powiązane z EdgeEver ani opiekunami projektu. Umieszczenie w katalogu nie oznacza oficjalnej rekomendacji ani gwarancji; opiekunowie nie ponoszą odpowiedzialności za ich bezpieczeństwo, legalność ani ryzyko użycia—przed instalacją lub włączeniem zweryfikuj źródło.
 
 ## Współtwórcy
 

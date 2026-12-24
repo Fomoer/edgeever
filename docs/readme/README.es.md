@@ -23,7 +23,7 @@
   <p>
     <a href="https://t.me/+GvKYnL37feUwOTNl"><img src="../../assets/readme/community/telegram.svg" alt="Telegram" width="16" height="16" align="absmiddle" /> Grupo de Telegram</a> &nbsp;|&nbsp;
     <a href="https://demo.edgeever.org">🌐 Demostración en vivo</a> &nbsp;|&nbsp;
-    <a href="https://github.com/users/tianma-if/projects/1">🗺️ Hoja de ruta</a> &nbsp;|&nbsp;
+    <a href="https://edgeever.org/en/pricing/">☁️ EdgeEver Cloud (Próximamente)</a> &nbsp;|&nbsp;
     <a href="#clientes-y-extensiones">📱 Clientes y extensiones</a> &nbsp;|&nbsp;
     <a href="#features">Matriz de funciones y capacidades</a> &nbsp;|&nbsp;
     <a href="../note-migration-guide.en-US.md">📥 Migración de notas</a>
@@ -37,6 +37,8 @@ EdgeEver es un espacio de trabajo moderno y de código abierto para notas y base
 
 > 💡 **Serverless y 100% gratuito para siempre**
 > EdgeEver puede ejecutarse dentro de las cuotas gratuitas de Cloudflare sin necesidad de adquirir servidores ni mantener un VPS. Los usuarios que prefieran un VPS, NAS o servidor doméstico pueden desplegar la misma aplicación con Docker.
+>
+> ¿Prefieres evitar la configuración y el mantenimiento? **[EdgeEver Cloud](https://edgeever.org/en/pricing/)** llegará pronto, listo para usar al instante.
 
 > ⭐ Si EdgeEver te resulta útil, considera darle una estrella (Star). Tu apoyo ayuda a que más personas descubran el proyecto.
 
@@ -110,9 +112,14 @@ Un espacio de trabajo integral que conecta la captura de inspiración, la creaci
 
 ## Más que notas
 
-Además de funcionar como aplicación de notas y base de conocimiento personal, EdgeEver también sirve directamente como **base para la creación de contenido automatizada con IA**. Con MCP / ACP nativos, conectores externos (Notion, Feishu Docs, correo IMAP), un sistema abierto de plugins (con tareas programadas y llamadas de IA integradas), notas multiformato (documentos, tablas multidimensionales, pizarras, diagramas, infografías y pósteres) y captura y publicación omnicanal, puedes usar agentes de IA o plugins para impulsar un flujo completo desde la recopilación de material y la generación automática hasta la revisión humana y la publicación en un clic.
+Más allá de las notas personales y la base de conocimiento, EdgeEver también puede escalar bajo demanda como:
+
+- **Base de contenido automatizada con IA**: Combina MCP / ACP nativos, conectores externos, plugins programados y notas multiformato para impulsar un flujo completo desde la recopilación y generación hasta la revisión humana y publicación en un clic.
+- **Entorno de trabajo personalizado**: Usa barras laterales y lienzos de trabajo mediante plugins para mezclar paneles, tablas multidimensionales y documentos nativos en espacios de gestión de proyectos, CRM ligero u operaciones (sin distracciones cuando no hay plugins instalados).
 
 ## Despliegue
+
+> ☁️ ¿Solo quieres centrarte en escribir y gestionar tu conocimiento sin preocuparte por el despliegue ni el mantenimiento? Echa un vistazo a la próxima versión gestionada **[EdgeEver Cloud](https://edgeever.org/en/pricing/)**, lista para usar al instante.
 
 Cloudflare es la opción recomendada para un despliegue sin servidor. Docker está disponible para usuarios que prefieran un VPS, NAS o servidor doméstico.
 
@@ -356,6 +363,8 @@ El nombre EdgeEver, su logotipo y otros identificadores de marca distinguen al p
 EdgeEver es una aplicación de notas independiente y de código abierto desarrollada y mantenida por particulares y la comunidad. No está afiliada, autorizada, patrocinada ni respaldada por Evernote Corporation ni por sus filiales.
 
 EdgeEver es software autoalojado. Salvo en las instancias de demostración oficiales, los mantenedores del proyecto no alojan, controlan ni revisan el contenido de los usuarios. El contenido almacenado o mostrado por una instancia es responsabilidad de sus usuarios u operadores y no representa la opinión de los mantenedores.
+
+Los plugins y temas de terceros y de la comunidad son desarrollados y mantenidos de forma independiente por sus respectivos autores y no están afiliados a EdgeEver ni a sus mantenedores. Su inclusión en el catálogo no constituye respaldo oficial ni garantía; los mantenedores no asumen responsabilidad por su seguridad, legalidad o riesgos—verifica la fuente antes de instalarlos o activarlos.
 
 ## Colaboradores
 

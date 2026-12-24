@@ -1535,6 +1535,10 @@ export const fr = {
     sourcePlaceholder: "https://github.com/owner/edgeever-plugin",
     install: "Installer",
     restoreFailed: "Certains plugins ou thèmes n’ont pas pu être restaurés. Consultez les erreurs ci-dessous et réessayez.",
+    platform: {
+      desktopOnly: "Uniquement sur ordinateur",
+      unsupported: "Non disponible sur cette plateforme",
+    },
     installing: "Installation en cours…",
     empty: "Cet espace de travail n'a encore aucun plugin ni thème installé.",
     syncDescription: "La liste des plugins installés se synchronise entre vos appareils. L'IA des plugins suit le mode Agent actuel (Agent intégré ou local).",
@@ -3708,6 +3712,9 @@ export const fr = {
     showBranding: "Afficher la marque EdgeEver",
     publishedWith: "Propulsé par EdgeEver",
     independentHostingNotice: "Contenu hébergé de manière indépendante par ce site",
+    userContentDisclaimer: "Contenu publié par l’utilisateur, non approuvé par EdgeEver",
+    reportAbuse: "Signaler un abus",
+    publicContentPolicyNotice: "Toute personne disposant du lien peut consulter ce contenu. Ne publiez pas de contenu illégal, explicite, frauduleux ou portant atteinte aux droits d’auteur ; les liens en infraction peuvent être retirés immédiatement.",
     demoDisabled: "Le partage public est désactivé dans l’environnement de démonstration.",
     readOnly: "Partage en lecture seule",
     wideContent: "Contenu élargi",
@@ -4599,6 +4606,15 @@ export const fr = {
       diagramReadOnly: "Diagramme en lecture seule",
       diagramReadOnlyHint: "L'édition visuelle de diagrammes est actuellement disponible sur le Web et sur ordinateur."
     }
+  },
+  legal: {
+    title: "Licence open source et mentions légales",
+    summary: "Ce logiciel est publié sous licence GNU Affero General Public License v3.0 (AGPL-3.0) SANS AUCUNE GARANTIE. Vous pouvez l'utiliser, le modifier et le redistribuer selon les termes de l'AGPL-3.0.",
+    networkSourceOffer: "Conformément à la section 13 de l'AGPL-3.0, toute personne exploitant une version modifiée sur un réseau doit fournir gratuitement aux utilisateurs le code source complet correspondant.",
+    viewLicense: "Voir la licence AGPL-3.0",
+    sourceCode: "Code source",
+    trademarkPolicy: "Politique de marque",
+    noWarrantyShort: "AGPL-3.0 · Sans garantie",
   },
 } as const;
 

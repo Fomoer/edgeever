@@ -23,7 +23,7 @@
   <p>
     <a href="https://t.me/+GvKYnL37feUwOTNl"><img src="assets/readme/community/telegram.svg" alt="Telegram" width="16" height="16" align="absmiddle" /> Telegram Group</a> &nbsp;|&nbsp;
     <a href="https://demo.edgeever.org">🌐 Live Demo</a> &nbsp;|&nbsp;
-    <a href="https://github.com/users/tianma-if/projects/1">🗺️ Roadmap</a> &nbsp;|&nbsp;
+    <a href="https://edgeever.org/en/pricing/">☁️ EdgeEver Cloud (Coming Soon)</a> &nbsp;|&nbsp;
     <a href="#all-platform-clients--browser-extension">📱 Clients & Extension</a> &nbsp;|&nbsp;
     <a href="#features">Feature Matrix & Capabilities</a> &nbsp;|&nbsp;
     <a href="docs/note-migration-guide.en-US.md">📥 Note Migration</a>
@@ -37,6 +37,8 @@ EdgeEver is a modern, open-source notes and knowledge base workspace. It preserv
 
 > 💡 **Serverless & 100% Free Forever**
 > EdgeEver can run within Cloudflare's free quotas with no server purchase or VPS maintenance. Users who prefer a VPS, NAS, or home server can deploy the same application with Docker.
+>
+> Prefer zero setup or maintenance? **[EdgeEver Cloud](https://edgeever.org/en/pricing/)** is coming soon, ready out of the box.
 
 > ⭐ If EdgeEver is useful to you, consider giving it a Star. Your support helps more people discover the project.
 
@@ -108,9 +110,14 @@ An all-in-one workspace connecting inspiration capture, deep creation, and knowl
 
 ## More Than Notes
 
-Beyond personal note-taking and knowledge management, EdgeEver also works directly as a **foundation for AI-automated content creation**. With native MCP / ACP, external connectors (Notion, Feishu Docs, IMAP email), an open plugin system (supporting scheduled tasks and built-in AI calls), multi-format notes (documents, multi-dimensional tables, whiteboards, diagrams, infographics, posters), and omnichannel capture and publishing, you can use AI agents or plugins to drive an end-to-end content workflow from material intake and automated generation to human review and one-click publishing.
+Beyond personal notes and a knowledge base, EdgeEver also scales on demand into:
+
+- **An AI-Automated Content Foundation**: Combine native MCP / ACP, external connectors, scheduled plugins, and multi-format notes to drive an end-to-end workflow from intake and generation to human review and one-click publishing.
+- **A Custom Business Workbench**: Use plugin-powered custom sidebars and workspace canvases to mix dashboards, multi-dimensional tables, and native docs for project management, lightweight CRM, or operations—with zero clutter when no workbench plugin is installed.
 
 ## Deployment
+
+> ☁️ Just want to focus on writing and knowledge management without any setup or maintenance hassle? Check out the upcoming managed **[EdgeEver Cloud](https://edgeever.org/en/pricing/)**—ready to use right away.
 
 Cloudflare is the recommended zero-server deployment. Docker is available for users who prefer a VPS, NAS, or home server.
 
@@ -354,6 +361,8 @@ The EdgeEver name, logo, and other brand identifiers distinguish the official pr
 EdgeEver is an independent open-source note-taking application developed and maintained by individuals and the community. It is not affiliated with, authorized, sponsored, or endorsed by Evernote Corporation or its affiliates.
 
 EdgeEver is self-hosted software. Except for official demo instances, project maintainers do not host, control, or review user content. Content stored or displayed by an instance is the responsibility of its users or operators and does not represent the maintainers' views.
+
+Third-party and community plugins and themes are independently developed and maintained by their respective authors and are not affiliated with EdgeEver or its maintainers. Catalog listing does not constitute official endorsement or warranty; maintainers assume no liability for their security, legality, or risks—please verify the source before installing or enabling.
 
 ## Contributors
 

@@ -1535,6 +1535,10 @@ export const de = {
     "sourcePlaceholder": "https://github.com/owner/edgeever-plugin",
     "install": "Installieren",
     restoreFailed: "Einige Plugins oder Designs konnten nicht wiederhergestellt werden. Prüfe die folgenden Fehler und versuche es erneut.",
+    "platform": {
+      "desktopOnly": "Nur für Desktop",
+      "unsupported": "Auf dieser Plattform nicht verfügbar",
+    },
     "installing": "Wird installiert…",
     "empty": "In diesem Arbeitsbereich sind noch keine Plugins oder Designs installiert.",
     "syncDescription": "Die Liste installierter Plugins wird geräteübergreifend synchronisiert. Plugin-KI folgt dem aktuellen Agent-Modus (integrierter oder lokaler Agent).",
@@ -3708,6 +3712,9 @@ export const de = {
     "showBranding": "EdgeEver-Branding anzeigen",
     "publishedWith": "Bereitgestellt mit EdgeEver",
     "independentHostingNotice": "Inhalte werden unabhängig von dieser Website gehostet",
+    "userContentDisclaimer": "Vom Nutzer veröffentlichter Inhalt, nicht von EdgeEver unterstützt",
+    "reportAbuse": "Missbrauch melden",
+    "publicContentPolicyNotice": "Jeder mit dem Link kann diesen Inhalt ansehen. Veröffentlichen Sie keine illegalen, anstößigen, betrügerischen oder rechtsverletzenden Inhalte; Verstöße können umgehend entfernt werden.",
     "demoDisabled": "Öffentliches Teilen ist in der Demo-Umgebung deaktiviert.",
     "readOnly": "Schreibgeschützte Freigabe",
     "wideContent": "Breite Ansicht",
@@ -4602,5 +4609,14 @@ export const de = {
       "diagramReadOnly": "Schreibgeschütztes Diagramm",
       "diagramReadOnlyHint": "Die visuelle Diagrammbearbeitung ist derzeit im Web und auf dem Desktop verfügbar."
     }
+  },
+  "legal": {
+    "title": "Open-Source-Lizenz & Rechtlicher Hinweis",
+    "summary": "Diese Software steht unter der GNU Affero General Public License v3.0 (AGPL-3.0) und wird OHNE JEGLICHE GEWÄHRLEISTUNG bereitgestellt. Sie dürfen sie gemäß den Bedingungen der AGPL-3.0 nutzen, ändern und weiterverbreiten.",
+    "networkSourceOffer": "Gemäß Abschnitt 13 der AGPL-3.0 muss jeder Betreiber einer geänderten Version über ein Netzwerk allen Nutzern den vollständigen zugehörigen Quellcode kostenlos zur Verfügung stellen.",
+    "viewLicense": "AGPL-3.0-Lizenz ansehen",
+    "sourceCode": "Quellcode",
+    "trademarkPolicy": "Markenrichtlinie",
+    "noWarrantyShort": "AGPL-3.0 · Keine Gewährleistung"
   }
 } as const;

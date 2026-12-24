@@ -26,6 +26,7 @@
     "./image-display": "./src/image-display.ts",
     "./image-gallery-editing": "./src/image-gallery-editing.ts",
     "./native-image-gallery": "./src/native-image-gallery.ts",
+    "./native-video-preview": "./src/native-video-preview.ts",
     "./i18n": "./src/i18n/index.ts",
     "./i18n/error-screens-en-US": "./src/i18n/error-screens-en-US.ts",
     "./i18n/en-US": "./src/i18n/en-US.ts",
@@ -68,7 +69,9 @@
     "./note-import/types": "./src/note-import/types.ts",
     "./community-plugin-submission-metadata": "./src/community-plugin-submission-metadata.ts",
     "./connectors": "./src/connectors.ts",
-    "./search-segmentation": "./src/search-segmentation.ts"
+    "./legal-notice": "./src/legal-notice.ts",
+    "./search-segmentation": "./src/search-segmentation.ts",
+    "./telemetry": "./src/telemetry.ts"
   },
   "types": "./src/index.ts",
   "dependencies": {
