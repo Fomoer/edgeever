@@ -3,9 +3,6 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { type QueryClient, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Navigate, Route, Routes, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
-import { PwaUpdateNotice } from "@/components/PwaUpdateNotice";
-import { PwaInstallProvider } from "@/components/PwaInstallContext";
-import { PwaIosPrompt } from "@/components/PwaIosPrompt";
 import { Button } from "@/components/ui/button";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import {
@@ -21,9 +18,11 @@ import { classifyLoginError, getLoginProblemMessageKey } from "@/lib/login-error
 import { EVERNOTE_MIGRATION_PATH } from "@/lib/routes";
 import { syncPublishedNoteBodyFont } from "@/lib/published-note-body-font";
 import { getNoteWindowMemoId } from "@/lib/desktop-note-windows";
+import { resetRememberedCodeBlockLanguage } from "@/lib/code-block-language-memory";
 import { ApiRequestError, getMfaChallenge } from "@edgeever/client";
 import type { AuthSession, MfaChallenge } from "@edgeever/shared";
 import { twoFactorErrorKey } from "@/components/two-factor/TwoFactorSteps";
+import { withEnvironmentTitlePrefix } from "@/lib/environment-title";
 
 const EvernoteImportGuidePane = lazy(() =>
   import("@/components/EvernoteImportGuidePane").then((module) => ({ default: module.EvernoteImportGuidePane }))
@@ -54,6 +53,7 @@ const PublicSharePage = lazy(() => import("@/components/PublicSharePage").then((
 const PublicTableFormPage = lazy(() => import("@/components/PublicTableFormPage").then((module) => ({ default: module.PublicTableFormPage })));
 const NoteWindowApp = lazy(() => import("@/components/NoteWindowApp").then((module) => ({ default: module.NoteWindowApp })));
 const NotebookSiteManagementPage = lazy(() => import("@/components/NotebookSiteManagementPage").then((module) => ({ default: module.NotebookSiteManagementPage })));
+const OAuthAuthorizePage = lazy(() => import("@/components/OAuthAuthorizePage").then((module) => ({ default: module.OAuthAuthorizePage })));
 
 const AuthLoadingScreen = ({ title = "EdgeEver", detail }: { title?: string; detail?: string }) => (
   <div className="flex h-[100dvh] items-center justify-center bg-slate-50 px-6 text-center text-slate-700">
@@ -83,7 +83,13 @@ const EvernoteMigrationRoute = () => {
   );
 };
 
-const AuthenticatedWorkspace = ({ siteManagement = false }: { siteManagement?: boolean }) => {
+const AuthenticatedWorkspace = ({
+  siteManagement = false,
+  oauthAuthorize = false,
+}: {
+  siteManagement?: boolean;
+  oauthAuthorize?: boolean;
+}) => {
   const queryClient = useQueryClient();
   const { t, i18n } = useTranslation();
   const desktopBridge = window.edgeeverDesktop;
@@ -116,6 +122,21 @@ const AuthenticatedWorkspace = ({ siteManagement = false }: { siteManagement?: b
     if (!desktopAccountId || isDemoSession) return;
     void syncPublishedNoteBodyFont();
   }, [desktopAccountId, isDemoSession]);
+
+  const sessionUserId = sessionQuery.data?.user?.id ?? null;
+  const sessionCloudName = sessionQuery.data?.authenticated ? sessionQuery.data.cloud?.name?.trim() || null : null;
+  useEffect(() => {
+    // Code block language memory lasts for one editing session only.
+    resetRememberedCodeBlockLanguage();
+  }, [sessionUserId]);
+
+  useEffect(() => {
+    if (siteManagement || oauthAuthorize) return;
+    document.title = withEnvironmentTitlePrefix(sessionCloudName || "EdgeEver", {
+      development: import.meta.env.DEV,
+      profile: __EDGEEVER_DEVELOPMENT_PROFILE__,
+    });
+  }, [oauthAuthorize, sessionCloudName, siteManagement]);
 
   useEffect(() => {
     if (!desktopBridge?.isAvailable || sessionQuery.isLoading) return;
@@ -340,10 +361,13 @@ const AuthenticatedWorkspace = ({ siteManagement = false }: { siteManagement?: b
         </div>
       )}
       <Suspense fallback={<AuthLoadingScreen />}>
-        {siteManagement ? <NotebookSiteManagementPage /> : <WorkspaceApp
+        {oauthAuthorize ? (
+          <OAuthAuthorizePage user={session.user} />
+        ) : siteManagement ? <NotebookSiteManagementPage /> : <WorkspaceApp
           key={JSON.stringify([getConfiguredDesktopApiBaseUrl(), session.user?.id])}
           authRequired={session.authRequired}
           demoMode={session.demoMode}
+          cloud={session.cloud ?? null}
           isLoggingOut={logoutMutation.isPending}
           user={session.user}
           onLogout={() => logoutMutation.mutate()}
@@ -374,29 +398,26 @@ export const App = () => {
 
   return (
     <TooltipProvider delayDuration={0} skipDelayDuration={0}>
-      <PwaInstallProvider>
-        <Routes>
-          <Route path="/share/notebook/:token/:memoId?" element={<Suspense fallback={<AuthLoadingScreen />}><PublicNotebookSharePage /></Suspense>} />
-          <Route path="/s/:slug/:memoId?" element={<Suspense fallback={<AuthLoadingScreen />}><PublicNotebookSharePage /></Suspense>} />
-          <Route path="/share/:token" element={<Suspense fallback={<AuthLoadingScreen />}><PublicSharePage /></Suspense>} />
-          <Route path="/form/:token" element={<Suspense fallback={<AuthLoadingScreen />}><PublicTableFormPage /></Suspense>} />
-          <Route path={EVERNOTE_MIGRATION_PATH} element={<EvernoteMigrationRoute />} />
-          <Route path="/" element={<AuthenticatedWorkspace />} />
-          <Route path="/notes/:memoId" element={<AuthenticatedWorkspace />} />
-          <Route path="/settings" element={<AuthenticatedWorkspace />} />
-          <Route path="/notebooks/:notebookId/site" element={<AuthenticatedWorkspace siteManagement />} />
-          <Route path="/plugins" element={<AuthenticatedWorkspace />} />
-          <Route path="/plugins/:pluginId" element={<AuthenticatedWorkspace />} />
-          <Route path="/templates" element={<AuthenticatedWorkspace />} />
-          <Route path="/ai-prompts" element={<AuthenticatedWorkspace />} />
-          <Route path="/execution-center" element={<AuthenticatedWorkspace />} />
-          <Route path="/assets" element={<AuthenticatedWorkspace />} />
-          <Route path="/tags" element={<AuthenticatedWorkspace />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-        <PwaUpdateNotice />
-        <PwaIosPrompt />
-      </PwaInstallProvider>
+      <Routes>
+        <Route path="/share/notebook/:token/:memoId?" element={<Suspense fallback={<AuthLoadingScreen />}><PublicNotebookSharePage /></Suspense>} />
+        <Route path="/s/:slug/:memoId?" element={<Suspense fallback={<AuthLoadingScreen />}><PublicNotebookSharePage /></Suspense>} />
+        <Route path="/share/:token" element={<Suspense fallback={<AuthLoadingScreen />}><PublicSharePage /></Suspense>} />
+        <Route path="/form/:token" element={<Suspense fallback={<AuthLoadingScreen />}><PublicTableFormPage /></Suspense>} />
+        <Route path={EVERNOTE_MIGRATION_PATH} element={<EvernoteMigrationRoute />} />
+        <Route path="/" element={<AuthenticatedWorkspace />} />
+        <Route path="/notes/:memoId" element={<AuthenticatedWorkspace />} />
+        <Route path="/settings" element={<AuthenticatedWorkspace />} />
+        <Route path="/oauth/authorize" element={<AuthenticatedWorkspace oauthAuthorize />} />
+        <Route path="/notebooks/:notebookId/site" element={<AuthenticatedWorkspace siteManagement />} />
+        <Route path="/plugins" element={<AuthenticatedWorkspace />} />
+        <Route path="/plugins/:pluginId" element={<AuthenticatedWorkspace />} />
+        <Route path="/templates" element={<AuthenticatedWorkspace />} />
+        <Route path="/ai-prompts" element={<AuthenticatedWorkspace />} />
+        <Route path="/execution-center" element={<AuthenticatedWorkspace />} />
+        <Route path="/assets" element={<AuthenticatedWorkspace />} />
+        <Route path="/tags" element={<AuthenticatedWorkspace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
     </TooltipProvider>
   );
 };

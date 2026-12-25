@@ -51,6 +51,64 @@ describe("instance policy hooks (P0/P1)", () => {
       expect(body.publicSharingEnabled).toBe(false);
       expect(body.readOnly).toBe(true);
       expect(body.allowExternalObjectStorage).toBe(false);
+      expect(body.cloud).toBeUndefined();
+    } finally {
+      cleanup();
+    }
+  });
+
+  it("exposes managed cloud metadata in /api/health and authenticated /api/v1/auth/session only", async () => {
+    const { env, ctx, cleanup } = createTestEnv({
+      EDGE_EVER_ALLOW_UNAUTHENTICATED: "false",
+      EDGE_EVER_AUTH_USERNAME: "owner",
+      EDGE_EVER_AUTH_PASSWORD: "StrongPassword123!",
+      EDGE_EVER_EDITION: "cloud",
+      EDGE_EVER_CLOUD_NAME: "EdgeEver Cloud",
+      EDGE_EVER_CLOUD_PLAN: "pro",
+      EDGE_EVER_CLOUD_TRIAL: "true",
+      EDGE_EVER_CLOUD_BILLING_URL: "https://app.edgeever.app/_cloud/billing",
+    });
+    try {
+      const healthRes = await fetchEdgeEverApp(new Request("https://app.edgeever.app/api/health"), env, ctx);
+      expect(healthRes.status).toBe(200);
+      const health = await healthRes.json();
+      expect(health.edition).toBe("cloud");
+      expect(health.cloudName).toBe("EdgeEver Cloud");
+
+      const unauthSessionRes = await fetchEdgeEverApp(new Request("https://app.edgeever.app/api/v1/auth/session"), env, ctx);
+      expect(unauthSessionRes.status).toBe(200);
+      const unauthSession = await unauthSessionRes.json();
+      expect(unauthSession.authenticated).toBe(false);
+      expect(unauthSession.cloud).toBeUndefined();
+
+      const loginRes = await fetchEdgeEverApp(
+        new Request("https://app.edgeever.app/api/v1/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username: "owner", password: "StrongPassword123!" }),
+        }),
+        env,
+        ctx,
+      );
+      expect(loginRes.status).toBe(200);
+      const { sessionToken } = await loginRes.json();
+
+      const authSessionRes = await fetchEdgeEverApp(
+        new Request("https://app.edgeever.app/api/v1/auth/session", {
+          headers: { Authorization: `Bearer ${sessionToken}` },
+        }),
+        env,
+        ctx,
+      );
+      expect(authSessionRes.status).toBe(200);
+      const authSession = await authSessionRes.json();
+      expect(authSession.authenticated).toBe(true);
+      expect(authSession.cloud).toEqual({
+        name: "EdgeEver Cloud",
+        planCode: "pro",
+        isTrial: true,
+        billingUrl: "https://app.edgeever.app/_cloud/billing",
+      });
     } finally {
       cleanup();
     }
@@ -300,6 +358,81 @@ describe("instance policy hooks (P0/P1)", () => {
       );
       expect(extStorageRes.status).toBe(403);
       expect((await extStorageRes.json()).error.code).toBe("external_object_storage_disabled");
+    } finally {
+      cleanup();
+    }
+  });
+
+  it("disables user management routes when EDGE_EVER_EDITION=cloud", async () => {
+    const { env, ctx, cleanup } = createTestEnv({
+      EDGE_EVER_ALLOW_UNAUTHENTICATED: "false",
+      EDGE_EVER_EDITION: "cloud",
+      EDGE_EVER_AUTH_USERNAME: "owner",
+      EDGE_EVER_AUTH_PASSWORD: "StrongPassword123!",
+      EDGE_EVER_MAX_USERS: "5",
+    });
+    try {
+      const loginRes = await fetchEdgeEverApp(
+        new Request("https://app.edgeever.app/api/v1/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username: "owner", password: "StrongPassword123!" }),
+        }),
+        env,
+        ctx,
+      );
+      expect(loginRes.status).toBe(200);
+      const { sessionToken } = await loginRes.json();
+      const authHeaders = {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${sessionToken}`,
+      };
+
+      const listRes = await fetchEdgeEverApp(
+        new Request("https://app.edgeever.app/api/v1/users", {
+          method: "GET",
+          headers: authHeaders,
+        }),
+        env,
+        ctx,
+      );
+      expect(listRes.status).toBe(403);
+      expect((await listRes.json()).error.code).toBe("user_management_disabled");
+
+      const createRes = await fetchEdgeEverApp(
+        new Request("https://app.edgeever.app/api/v1/users", {
+          method: "POST",
+          headers: authHeaders,
+          body: JSON.stringify({ username: "member2", password: "MemberPassword123!" }),
+        }),
+        env,
+        ctx,
+      );
+      expect(createRes.status).toBe(403);
+      expect((await createRes.json()).error.code).toBe("user_management_disabled");
+
+      const patchRes = await fetchEdgeEverApp(
+        new Request("https://app.edgeever.app/api/v1/users/usr_owner", {
+          method: "PATCH",
+          headers: authHeaders,
+          body: JSON.stringify({ displayName: "Renamed" }),
+        }),
+        env,
+        ctx,
+      );
+      expect(patchRes.status).toBe(403);
+      expect((await patchRes.json()).error.code).toBe("user_management_disabled");
+
+      const deleteRes = await fetchEdgeEverApp(
+        new Request("https://app.edgeever.app/api/v1/users/usr_member", {
+          method: "DELETE",
+          headers: authHeaders,
+        }),
+        env,
+        ctx,
+      );
+      expect(deleteRes.status).toBe(403);
+      expect((await deleteRes.json()).error.code).toBe("user_management_disabled");
     } finally {
       cleanup();
     }

@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next";
 import {
   getStartupNotebookTarget,
   type AuthUser,
+  type CloudInstanceInfo,
   type Notebook,
   type StartupNotebookPreference,
 } from "@edgeever/shared";
@@ -92,12 +93,14 @@ const WeChatImportSetupNotice = lazyWithRetry(() =>
 export const WorkspaceApp = ({
   authRequired,
   demoMode,
+  cloud = null,
   user,
   isLoggingOut,
   onLogout,
 }: {
   authRequired: boolean;
   demoMode: boolean;
+  cloud?: CloudInstanceInfo | null;
   user: AuthUser | null;
   isLoggingOut: boolean;
   onLogout: () => void;
@@ -218,7 +221,6 @@ export const WorkspaceApp = ({
     localDataScope,
     demoMode,
     queryClient,
-    setAppNoticeDialog,
     t,
     onOpenWorkspacePluginPanel: () => {
       setRightView("plugin-panel");
@@ -836,6 +838,7 @@ export const WorkspaceApp = ({
               pullToRefresh={pullToRefresh}
               authRequired={authRequired}
               user={user}
+              cloud={cloud}
               demoMode={demoMode}
               isLoggingOut={isLoggingOut}
               onLogout={onLogout}
@@ -914,6 +917,7 @@ export const WorkspaceApp = ({
               localDataScope={localDataScope}
               authRequired={authRequired}
               demoMode={demoMode}
+              cloud={cloud}
               user={user}
               isLoggingOut={isLoggingOut}
               onLogout={onLogout}

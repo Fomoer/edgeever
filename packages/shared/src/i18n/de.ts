@@ -923,6 +923,28 @@ export const de = {
     "nodeText": "Knotentext",
     "nodeIcon": "Knotensymbol",
     "changeNodeIcon": "Knotensymbol ändern",
+    "boundaryMembership": "Grenze",
+    "noBoundary": "Keine Grenze",
+    "detachFromBoundary": "Von Grenze lösen",
+    "edgeKind": "Verbindungstyp",
+    "edgeKindDependency": "Abhängigkeit",
+    "edgeKindRequest": "Anfrage",
+    "edgeKindAsync": "Asynchron",
+    "edgeKindData": "Datenfluss",
+    "edgeBidirectional": "Bidirektional",
+    "nodeColor": "Benutzerdefinierte Farbe",
+    "resetColor": "Farbe zurücksetzen",
+    "alignNodes": "Ausrichten und verteilen",
+    "alignLeft": "Linksbündig",
+    "alignCenter": "Horizontal zentrieren",
+    "alignRight": "Rechtsbündig",
+    "alignTop": "Oben ausrichten",
+    "alignMiddle": "Vertikal zentrieren",
+    "alignBottom": "Unten ausrichten",
+    "distributeHorizontal": "Horizontal verteilen",
+    "distributeVertical": "Vertikal verteilen",
+    "groupNodes": "Formen gruppieren",
+    "ungroupNodes": "Gruppierung aufheben",
     "addNodeImage": "Bild hinzufügen",
     "replaceNodeImage": "Bild ersetzen",
     "removeNodeImage": "Bild entfernen",
@@ -2393,7 +2415,20 @@ export const de = {
     }
   },
   "accountInfo": {
-    "title": "Aktuelles Konto"
+    "title": "Aktuelles Konto",
+    "cloudService": "Verwalteter Dienst",
+    "cloudBilling": "Tarif & Abrechnung",
+    "cloudUpgrade": "Tarif wählen",
+    "cloudTrial": "Testphase",
+    "cloudTierBadge": {
+      "trial": "Test",
+      "free": "Free"
+    },
+    "cloudPlans": {
+      "free": "Free",
+      "pro": "Pro",
+      "ultra": "Ultra"
+    }
   },
   "systemInfo": {
     "title": "Systeminformationen",
@@ -2435,6 +2470,7 @@ export const de = {
       "web": "Web"
     },
     "deploymentPlatform": "Bereitstellungsplattform",
+    "serviceEdition": "Diensttyp",
     "deploymentPlatforms": {
       "cloudflare": "Cloudflare",
       "docker": "Docker",
@@ -2496,6 +2532,7 @@ export const de = {
     "copyFailed": "Kopieren fehlgeschlagen. Überprüfen Sie die Berechtigungen für die Zwischenablage und versuchen Sie es erneut.",
     "copyFieldLabel": "Feld",
     "copyValueLabel": "Wert",
+    "clientAheadOfCloudInstance": "Dieser Client ist neuer als die verbundene EdgeEver Cloud-Instanz. Server-Updates werden automatisch ausgerollt – bitte versuchen Sie es bald erneut.",
     "clientAheadOfInstanceByPlatform": {
       "cloudflare": "Dieser Client ist neuer als die verbundene Cloud-Instanz. Sie können auf die tägliche automatische Instanzaktualisierung warten oder den Workflow „Update deployed EdgeEver“ ausführen.",
       "docker": "Dieser Client ist neuer als die verbundene Cloud-Instanz. Sie können auf die tägliche automatische Instanzaktualisierung warten oder ./update.sh im Installationsverzeichnis (Standard: ~/edgeever) ausführen.",
@@ -3333,6 +3370,9 @@ export const de = {
       "imageEmbedFailed": "Bild exportiert, aber keines der {{total}} Notizbilder konnte eingebunden werden."
     },
     "imageShare": {
+      "scope": "Exportbereich",
+      "selectionOnly": "Nur Auswahl",
+      "wholeNote": "Ganze Notiz",
       "title": "Als Bild teilen",
       "description": "Erstellen Sie eine ansprechende Freigabekarte mit anpassbaren Stilen, Typografie und Layout.",
       "previewAlt": "Vorschau der Notiz-Bildfreigabe",
@@ -3791,9 +3831,18 @@ export const de = {
     "codeBlockActions": "Codeblock-Aktionen",
     "syncCodeLanguageAll": "Sprache auf alle Codeblöcke anwenden",
     "syncCodeLanguagePlaintext": "Sprache nur auf Klartextblöcke anwenden",
+    "deleteCodeBlock": "Codeblock löschen",
+    "deleteCodeBlockConfirmTitle": "Codeblock löschen?",
+    "deleteCodeBlockConfirmDescription": "Nur der ausgewählte Codeblock wird gelöscht. Benachbarte Codeblöcke und der übrige Inhalt der Notiz bleiben erhalten.",
+    "insertBlankLineBetweenCodeBlocks": "Leerzeile zwischen Codeblöcken einfügen",
     "codeCopied": "Kopiert",
     "codeCopyFailed": "Kopieren fehlgeschlagen",
     "codeLanguage": "Codesprache",
+    "searchCodeLanguage": "Sprachen suchen",
+    "codeLanguageNoResults": "Keine passenden Sprachen",
+    "codeDescription": "Codeblock-Beschreibung",
+    "codeDescriptionPlaceholder": "Beschreibung hinzufügen (optional)",
+    "codeDescriptionLimitReached": "Zeichenlimit von {{max}} erreicht",
     "plainText": "Reiner Text",
     embeddedWhiteboard: "Eingebettetes Whiteboard",
     "mermaidDiagram": "Mermaid-Diagramm einfügen",
@@ -4152,6 +4201,8 @@ export const de = {
     "errorInvalidCode": "Der Code ist falsch oder wurde bereits verwendet. Warten Sie auf den nächsten Code und versuchen Sie es erneut.",
     "errorInvalidRecoveryCode": "Der Wiederherstellungscode ist falsch oder wurde bereits verwendet.",
     "errorSetupExpired": "Diese Einrichtung ist abgelaufen. Beginnen Sie von vorn.",
+    "setupExpiredBadge": "Abgelaufen",
+    "restartSetup": "Neu starten",
     "errorRateLimited": "Zu viele Versuche. Versuchen Sie es später erneut.",
     "errorUnavailable": "Der Server kann Ihr Authentifikator-Geheimnis nicht lesen. Verwenden Sie stattdessen einen Wiederherstellungscode.",
     "errorFailed": "Etwas ist schiefgelaufen. Versuchen Sie es erneut.",
@@ -4270,6 +4321,36 @@ export const de = {
       "read:tags": "Tags lesen",
       "write:tags": "Tags verwalten",
       "ai:generate": "Video-Notiz-Zusammenfassungen generieren"
+    },
+    "oauthGrants": {
+      "title": "Autorisierte OAuth-Clients",
+      "empty": "Noch keine OAuth-Clients autorisiert",
+      "loading": "Autorisierte Clients werden geladen...",
+      "revoke": "Widerrufen",
+      "revokeConfirmTitle": "Zugriff für „{{name}}“ widerrufen?",
+      "revokeConfirmDescription": "Clients, die diese OAuth-Verbindung nutzen, verlieren sofort den MCP-Zugriff.",
+      "revokeConfirmLabel": "Zugriff widerrufen",
+      "clientIdLabel": "Client-ID: {{clientId}}",
+      "createdAtLabel": "Autorisiert {{time}}",
+      "lastUsedLabel": "Zuletzt verwendet {{time}}"
+    },
+    "oauthAuthorize": {
+      "title": "MCP-Zugriff autorisieren",
+      "subtitle": "Legen Sie fest, worauf „{{name}}“ in Ihrem EdgeEver-Arbeitsbereich zugreifen darf.",
+      "verifying": "Client-Metadaten werden überprüft...",
+      "invalidTitle": "Ungültige Autorisierungsanfrage",
+      "invalidParams": "Diesem Autorisierungslink fehlen erforderliche OAuth-2.1- oder PKCE-Parameter.",
+      "accountLabel": "Angemeldetes Konto",
+      "clientIdLabel": "Verifizierter Client",
+      "redirectUriLabel": "Callback-URL",
+      "requestedScopeLabel": "Angeforderter Bereich",
+      "requestedScopeNone": "Nicht angegeben",
+      "permissionsTitle": "Zugriffsberechtigungen",
+      "deny": "Ablehnen",
+      "approve": "Zugriff erlauben",
+      "redirecting": "Zurück zum Client wird weitergeleitet...",
+      "returnToWorkspace": "Zurück zum Arbeitsbereich",
+      "errorGeneric": "Autorisierung fehlgeschlagen. Bitte versuchen Sie es erneut."
     }
   },
   "advancedPlay": {

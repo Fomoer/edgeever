@@ -23,6 +23,7 @@ import { EMPTY_EXTERNAL_LINK_NODE_TYPE } from "./empty-external-link";
 import { FRONT_MATTER_LANGUAGE, createFrontMatterNode, getFrontMatterSource, splitMarkdownFrontMatter } from "./front-matter";
 import { splitMarkdownParseChunks } from "./markdown-block-start";
 import { createEdgeEverMarked } from "./markdown-options";
+import { normalizeCodeBlockTitle, parseCodeBlockFenceInfo } from "./code-block";
 
 export { PluginEmbed, PLUGIN_EMBED_NODE_TYPE, pluginEmbedToMarkdown, normalizePluginEmbedAttributes } from "./plugin-embed";
 export type { PluginEmbedAttributes } from "./plugin-embed";
@@ -165,7 +166,9 @@ const markdownManager = createEdgeEverMarkdownManager({
   mathematics: createEdgeEverMarkdownMathematics(),
 });
 
-const PROTECTED_MARKDOWN_SEGMENT = /(```[\s\S]*?```|~~~[\s\S]*?~~~|\$\$[\s\S]*?\$\$)/g;
+// The closing delimiter must be as long as the opening one, so a longer fence can contain shorter ones.
+// A run is only tried at its full length; otherwise a long unclosed run backtracks through the whole note.
+const PROTECTED_MARKDOWN_SEGMENT = /(((?<!`)`{3,}(?!`)|(?<!~)~{3,}(?!~)|\$\$)[\s\S]*?\2)/g;
 // Legacy TipTap versions serialized 2+ consecutive empty paragraphs as
 // `\n\n\n\n&nbsp;` (4 newlines for the first empty paragraph + `&nbsp;` for
 // each additional one). Collapse that leading 4-newline prefix to 3 newlines
@@ -179,7 +182,9 @@ const LEGACY_TIPTAP_EMPTY_PAIR = /([^\n])\n\n\n\n(?=(?:&nbsp;|\u00A0)(?:$|\n))/g
  * code or display-math blocks.
  */
 const expandExtraBlankLinesForParse = (markdown: string) =>
-  markdown.split(PROTECTED_MARKDOWN_SEGMENT).map((segment) => {
+  markdown.split(PROTECTED_MARKDOWN_SEGMENT).map((segment, index) => {
+    // split() also returns the captured delimiter: [text, protected, delimiter, text, ...].
+    if (index % 3 === 2) return "";
     if (segment.startsWith("```") || segment.startsWith("~~~") || segment.startsWith("$$")) {
       return segment;
     }
@@ -247,6 +252,26 @@ const upgradeMathCodeFences = (doc: TiptapDoc): TiptapDoc => {
   return content.some((node, index) => node !== doc.content[index]) ? { ...doc, content } : doc;
 };
 
+/** Split legacy fence info strings such as `python title="old.py"` stored in language. */
+const upgradeLegacyCodeBlockInfo = (doc: TiptapDoc): TiptapDoc => {
+  const visit = (node: TiptapNode): TiptapNode => {
+    let next = node;
+    if (node.type === "codeBlock" && typeof node.attrs?.language === "string"
+      && /\btitle=/i.test(node.attrs.language)) {
+      const { language, title } = parseCodeBlockFenceInfo(node.attrs.language);
+      const nextTitle = normalizeCodeBlockTitle(node.attrs.title) || title || null;
+      if (node.attrs.language !== (language ?? null) || (node.attrs.title ?? null) !== nextTitle) {
+        next = { ...node, attrs: { ...node.attrs, language, title: nextTitle } };
+      }
+    }
+    if (!next.content) return next;
+    const content = next.content.map(visit);
+    return content.some((child, index) => child !== next.content?.[index]) ? { ...next, content } : next;
+  };
+  const content = doc.content.map(visit);
+  return content.some((node, index) => node !== doc.content[index]) ? { ...doc, content } : doc;
+};
+
 // Older desktop writes stored each nonblank Markdown line as a literal paragraph.
 // Match that exact shape before treating rules or images as omitted formatting.
 const isLegacyDesktopLineDocument = (doc: TiptapDoc, markdown: string) => {
@@ -270,9 +295,9 @@ export const resolveMemoContentDoc = (
   contentMarkdown: string | null | undefined
 ): TiptapDoc => {
   const currentDoc = contentJson && Array.isArray(contentJson.content)
-    ? upgradeMathCodeFences(normalizeImageGalleries(
+    ? upgradeMathCodeFences(upgradeLegacyCodeBlockInfo(normalizeImageGalleries(
         upgradeStandaloneFileLinks(upgradeStandalonePdfLinks(upgradeLegacyAttachmentLinks(contentJson))),
-      ))
+      )))
     : emptyDoc();
   if (getFrontMatterSource(currentDoc) !== null) return currentDoc;
   if (
