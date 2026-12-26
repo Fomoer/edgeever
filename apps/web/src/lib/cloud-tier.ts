@@ -28,9 +28,40 @@ export const getCloudTierBadgeClassName = (tier: CloudTierKind): string => {
   }
 };
 
+export const computeTrialDaysRemaining = (
+  trialEndsAt: string | null | undefined,
+  nowMs: number = Date.now(),
+): number | null => {
+  const trimmed = trialEndsAt?.trim();
+  if (!trimmed) return null;
+  const endMs = Date.parse(trimmed);
+  if (!Number.isFinite(endMs)) return null;
+  return Math.max(0, Math.ceil((endMs - nowMs) / (24 * 60 * 60 * 1000)));
+};
+
 export const isMobileAppShell = (): boolean => {
   if (typeof window === "undefined") return false;
   const win = window as Window & { Capacitor?: unknown; ReactNativeWebView?: unknown };
   const ua = typeof navigator !== "undefined" ? navigator.userAgent || "" : "";
   return Boolean(win.Capacitor || win.ReactNativeWebView || /EdgeEverMobile/i.test(ua));
+};
+
+export const resolveBillingLink = (
+  billingUrl: string | null | undefined,
+  desktopClient: boolean,
+): { href: string; openInNewTab: boolean } | null => {
+  const trimmed = billingUrl?.trim();
+  if (!trimmed) return null;
+  if (desktopClient || typeof window === "undefined") {
+    return { href: trimmed, openInNewTab: true };
+  }
+  try {
+    const parsed = new URL(trimmed, window.location.origin);
+    if (parsed.origin === window.location.origin) {
+      return { href: `${parsed.pathname}${parsed.search}${parsed.hash}`, openInNewTab: false };
+    }
+    return { href: parsed.toString(), openInNewTab: true };
+  } catch {
+    return { href: trimmed, openInNewTab: true };
+  }
 };

@@ -367,6 +367,7 @@ export function useWorkspaceQueries({
 
   const clearPendingMemoSelection = useMemoSelectionReconciliation({
     memos,
+    isLoadingMemos: memosQuery.isLoading,
     selectedMemoId,
     setSelectedMemoId,
     rendererRecoveryMode,
@@ -386,8 +387,9 @@ export function useWorkspaceQueries({
   }, [showDescendantNotes, clearMemoSelection, clearPendingMemoSelection]);
 
   useEffect(() => {
-    if (!rendererRecoveryMode || !selectedMemoId) return;
+    if (!rendererRecoveryMode) return;
     clearRendererRecoveryRequired();
+    if (!selectedMemoId) return;
     setRendererRecoveryMode(false);
   }, [rendererRecoveryMode, selectedMemoId, setRendererRecoveryMode]);
 
