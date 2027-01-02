@@ -376,7 +376,7 @@ export const EditorPaneHeader = ({
   const { t } = useTranslation();
 
   return (
-    <header className="relative shrink-0 border-b border-[var(--workspace-divider)] bg-transparent">
+    <header data-mac-window-header="pane" className="relative shrink-0 border-b border-[var(--workspace-divider)] bg-transparent">
       <div className={MEMO_EDITOR_TOP_ROW_CLASS_NAME}>
         <div
           className={cn(
@@ -479,7 +479,7 @@ export const EditorPaneHeader = ({
           </div>
         </div>
 
-        <div ref={setHeaderStatusCluster} className="absolute right-1 top-0 flex h-full shrink-0 items-center gap-1 sm:right-2">
+        <div ref={setHeaderStatusCluster} data-desktop-header-right="absolute" className="absolute right-1 top-0 flex h-full shrink-0 items-center gap-1 sm:right-2">
           <div className="flex min-w-0 items-center gap-1.5">
             <span className="hidden shrink-0 whitespace-nowrap text-xs tabular-nums text-slate-400 sm:inline">
               {t("editor.characterCount", { count: characterCount })}

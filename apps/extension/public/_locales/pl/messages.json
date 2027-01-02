@@ -32,6 +32,9 @@
   "readingAndSaving": {
     "message": "Odczytywanie i zapisywanie strony…"
   },
+  "readingAndCopying": {
+    "message": "Odczytywanie i kopiowanie Markdown…"
+  },
   "completePluginConfiguration": {
     "message": "Dokończ konfigurację rozszerzenia"
   },
@@ -836,6 +839,15 @@
   "regionReselect": {
     "message": "Wybierz ponownie"
   },
+  "regionCopyMarkdown": {
+    "message": "Kopiuj Markdown"
+  },
+  "regionMarkdownCopied": {
+    "message": "Skopiowano Markdown."
+  },
+  "regionCopyFailed": {
+    "message": "Nie udało się skopiować. Sprawdź uprawnienie przeglądarki do schowka."
+  },
   "regionSave": {
     "message": "Zapisz w EdgeEver"
   },
@@ -895,65 +907,26 @@
   "connectionTitle": {
     "message": "Połączenie"
   },
-  "connectionModeCloud": {
-    "message": "EdgeEver"
-  },
-  "connectionModeSelfHosted": {
+  "useSelfHosted": {
     "message": "Self-hosted"
   },
-  "connectionModeActive": {
-    "message": "Aktywne"
-  },
-  "quickSignInDescription": {
-    "message": "Zaloguj się kontem EdgeEver, aby połączyć się automatycznie — bez ręcznego kopiowania tokenu API."
-  },
-  "selfHostedDescription": {
-    "message": "Połącz się z własną instancją EdgeEver za pomocą jej adresu URL i tokenu API."
-  },
-  "switchToCloudHint": {
-    "message": "Obecnie połączono z własną instancją. Zalogowanie się do EdgeEver zastąpi to połączenie."
-  },
-  "switchToSelfHostedHint": {
-    "message": "Obecnie połączono z EdgeEver. Zapisanie tych ustawień przełączy na własną instancję."
-  },
-  "switchAndSave": {
-    "message": "Zapisz i przełącz"
+  "getApiToken": {
+    "message": "Pobierz token API"
   },
   "disconnectInstance": {
     "message": "Rozłącz"
   },
   "instanceDisconnected": {
-    "message": "Rozłączono z własną instancją."
+    "message": "Rozłączono z instancją."
   },
   "preferencesTitle": {
     "message": "Preferencje wycinania"
   },
-  "continueWithGoogle": {
-    "message": "Kontynuuj z Google"
+  "openSettingsToConnect": {
+    "message": "Otwórz ustawienia, aby połączyć"
   },
-  "continueWithApple": {
-    "message": "Kontynuuj z Apple"
-  },
-  "continueWithGitHub": {
-    "message": "Kontynuuj z GitHub"
-  },
-  "quickSignInFailed": {
-    "message": "Logowanie nie zostało ukończone. Spróbuj ponownie."
-  },
-  "cloudConnected": {
-    "message": "Połączono z EdgeEver"
-  },
-  "disconnectCloud": {
-    "message": "Wyloguj się"
-  },
-  "cloudDisconnected": {
-    "message": "Wylogowano z EdgeEver."
-  },
-  "openSettingsToSignIn": {
-    "message": "Otwórz ustawienia, aby się zalogować"
-  },
-  "sessionExpiredSignInAgain": {
-    "message": "Sesja wygasła. Otwórz ustawienia i zaloguj się ponownie."
+  "authTokenInvalid": {
+    "message": "Uwierzytelnianie nie powiodło się lub token API jest nieprawidłowy. Sprawdź ustawienia."
   },
   "workspaceSuspendedError": {
     "message": "Przestrzeń robocza jest wstrzymana. Sprawdź status konta EdgeEver."

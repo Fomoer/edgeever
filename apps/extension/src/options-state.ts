@@ -1,47 +1,39 @@
-import {
-  isManagedCloudInstanceUrl,
-  normalizeInstanceUrl,
-  type ExtensionSettings,
-} from "./extension";
+import { normalizeInstanceUrl } from "./extension";
 
-export type ConnectionMode = "cloud" | "self-hosted";
-export type ActiveConnectionMode = ConnectionMode | "none";
+export const OFFICIAL_INSTANCE_URL = "https://app.edgeever.app";
 
-export type SelfHostedDraft = {
-  instanceUrl: string;
-  token: string;
+export const isSelfHostedInstanceUrl = (instanceUrl: string): boolean => {
+  const normalized = normalizeInstanceUrl(instanceUrl);
+  if (!normalized) return false;
+  return normalized.toLowerCase() !== OFFICIAL_INSTANCE_URL;
 };
 
-export const getActiveConnectionMode = (
-  settings: Pick<ExtensionSettings, "instanceUrl" | "token">,
-): ActiveConnectionMode => {
-  const url = settings.instanceUrl.trim();
-  const token = settings.token.trim();
-  if (!url || !token) return "none";
-  return isManagedCloudInstanceUrl(url) ? "cloud" : "self-hosted";
-};
-
-export const getInitialConnectionMode = (
-  settings: Pick<ExtensionSettings, "instanceUrl" | "token">,
-): ConnectionMode => {
-  const url = settings.instanceUrl.trim();
-  if (url && !isManagedCloudInstanceUrl(url)) {
-    return "self-hosted";
+export const resolveEffectiveInstanceUrl = (input: {
+  useSelfHosted: boolean;
+  customInstanceUrl: string;
+}): string => {
+  if (!input.useSelfHosted) {
+    return OFFICIAL_INSTANCE_URL;
   }
-  return "cloud";
+  return input.customInstanceUrl.trim();
 };
 
-export const getInitialSelfHostedDraft = (
-  settings: Pick<ExtensionSettings, "instanceUrl" | "token">,
-): SelfHostedDraft => {
-  const url = settings.instanceUrl.trim();
-  if (url && !isManagedCloudInstanceUrl(url)) {
-    return {
-      instanceUrl: settings.instanceUrl,
-      token: settings.token,
-    };
+export const getApiTokensUrl = (instanceUrl: string): string => {
+  const trimmed = instanceUrl.trim();
+  if (trimmed && !/^[a-z][a-z0-9+.-]*:(?!\/\/|\d+(?:\/|$))/i.test(trimmed)) {
+    const normalized = normalizeInstanceUrl(trimmed);
+    if (normalized) {
+      try {
+        const parsed = new URL(normalized);
+        if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+          return `${normalized}/settings?tab=mcp`;
+        }
+      } catch {
+        // Fall back to the official hosted instance URL below.
+      }
+    }
   }
-  return { instanceUrl: "", token: "" };
+  return `${OFFICIAL_INSTANCE_URL}/settings?tab=mcp`;
 };
 
 export const resolveNotebookIdOnConnectionChange = (input: {

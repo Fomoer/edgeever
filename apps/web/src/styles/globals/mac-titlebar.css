@@ -1,0 +1,251 @@
+/* Integrated desktop title bars:
+ * - macOS: hiddenInset (traffic lights integrated into top-left)
+ * - Windows: hidden + titleBarOverlay (native min/max/close integrated into top-right)
+ * Scoped strictly to data-edgeever-mac-titlebar / data-edgeever-win-titlebar so
+ * Linux, Web, and mobile layouts remain completely unaffected. */
+
+:root[data-edgeever-mac-titlebar="inset"] {
+  --edgeever-mac-titlebar-height: 2.25rem;
+  --edgeever-mac-traffic-light-inset: 4.75rem;
+}
+
+:root[data-edgeever-mac-titlebar="inset"][data-edgeever-mac-fullscreen="true"],
+:root[data-edgeever-mac-titlebar="inset"][data-edgeever-window-fullscreen="true"] {
+  --edgeever-mac-titlebar-height: 0px;
+  --edgeever-mac-traffic-light-inset: 0px;
+}
+
+:root[data-edgeever-win-titlebar="overlay"] {
+  --edgeever-win-titlebar-height: 2.25rem;
+  --edgeever-win-controls-inset: calc(
+    max(
+      8.75rem,
+      100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, calc(100vw - 8.75rem))
+    ) + 0.5rem
+  );
+}
+
+:root[data-edgeever-win-titlebar="overlay"][data-edgeever-window-fullscreen="true"] {
+  --edgeever-win-titlebar-height: 0px;
+  --edgeever-win-controls-inset: 0px;
+}
+
+.edgeever-mac-traffic-light-spacer,
+.edgeever-mac-floating-drag-strip,
+.edgeever-win-caption-spacer {
+  display: none;
+}
+
+/* Shared drag/no-drag behavior across macOS inset and Windows overlay windows. */
+:root:is(
+  [data-edgeever-mac-titlebar="inset"]:not([data-edgeever-mac-fullscreen="true"]),
+  [data-edgeever-win-titlebar="overlay"]:not([data-edgeever-window-fullscreen="true"])
+) {
+  .edgeever-mac-floating-drag-strip {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 2.25rem;
+    z-index: 20;
+    -webkit-app-region: drag;
+  }
+
+  [data-mac-window-header="memo-list"],
+  [data-mac-window-header="page"],
+  [data-mac-window-header="standalone-page"],
+  [data-mac-window-header="empty-pane"],
+  [data-mac-window-header="ai-sidebar"],
+  [data-mac-window-header="pane"] > div:first-child,
+  [data-mac-top-banner="true"] {
+    -webkit-app-region: drag;
+  }
+
+  :is(
+    [data-mac-window-header="memo-list"],
+    [data-mac-window-header="page"],
+    [data-mac-window-header="standalone-page"],
+    [data-mac-window-header="empty-pane"],
+    [data-mac-window-header="ai-sidebar"],
+    [data-mac-window-header="pane"] > div:first-child,
+    [data-mac-top-banner="true"]
+  ) :is(
+    button,
+    a,
+    input,
+    textarea,
+    select,
+    [role="button"],
+    [role="combobox"],
+    [role="tab"],
+    [role="menuitem"],
+    [role="textbox"],
+    [contenteditable="true"],
+    [data-mac-no-drag="true"]
+  ) {
+    -webkit-app-region: no-drag;
+  }
+}
+
+/* Active macOS windowed inset state (hidden when in native/HTML fullscreen). */
+:root[data-edgeever-mac-titlebar="inset"]:not([data-edgeever-mac-fullscreen="true"]) {
+  .edgeever-mac-traffic-light-spacer {
+    display: block;
+    height: var(--edgeever-mac-titlebar-height);
+    flex-shrink: 0;
+    -webkit-app-region: drag;
+  }
+
+  /* Widen the collapsed sidebar rail to 76px (12 + 52 + 12) so traffic lights
+   * sit symmetrically inside the rail without crossing the vertical divider. */
+  .edgeever-workspace-grid--sidebar-collapsed {
+    --notebook-sidebar-width: var(--edgeever-mac-traffic-light-inset);
+  }
+
+  [data-notebook-sidebar-rail] {
+    padding-top: 0.375rem;
+  }
+
+  /* Plugin activity bar (48px) shares the top 36px strip with the pane to its
+   * right so no vertical divider cuts through the green traffic light dot. */
+  .edgeever-activity-bar {
+    position: relative;
+    padding-top: calc(var(--edgeever-mac-titlebar-height) + 0.375rem);
+    border-right-color: transparent;
+  }
+
+  .edgeever-activity-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: var(--edgeever-mac-titlebar-height);
+    -webkit-app-region: drag;
+  }
+
+  .edgeever-activity-bar::after {
+    content: "";
+    position: absolute;
+    top: var(--edgeever-mac-titlebar-height);
+    right: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--workspace-divider);
+    pointer-events: none;
+  }
+
+  /* Top-of-window banners (e.g. WeChat share onboarding, note window save alert). */
+  [data-mac-top-banner="true"] {
+    padding-left: var(--edgeever-mac-traffic-light-inset);
+  }
+
+  .edgeever-activity-bar + div > [data-mac-top-banner="true"] {
+    padding-left: calc(var(--edgeever-mac-traffic-light-inset) - 48px + 0.75rem);
+  }
+
+  .edgeever-workspace-shell:has([data-mac-top-banner="true"]) .edgeever-mac-traffic-light-spacer {
+    display: none;
+  }
+
+  [data-mac-window-root="standalone"]:has([data-mac-top-banner="true"])
+    [data-mac-window-header="pane"] > div:first-child {
+    padding-left: 0;
+  }
+
+  /* Focus mode & standalone note windows put the right pane directly at x=0. */
+  :is(.edgeever-workspace-grid--focus, [data-mac-window-root="standalone"])
+    [data-mac-window-header="pane"] > div:first-child {
+    padding-left: var(--edgeever-mac-traffic-light-inset);
+  }
+
+  :is(.edgeever-workspace-grid--focus, [data-mac-window-root="standalone"])
+    [data-mac-window-header="page"],
+  [data-mac-window-header="standalone-page"] {
+    padding-left: calc(var(--edgeever-mac-traffic-light-inset) + 0.5rem);
+  }
+
+  /* When the 48px plugin activity bar is shown and the sidebar is collapsed,
+   * the green dot extends ~16px into the adjacent column header. */
+  .edgeever-activity-bar + div > .edgeever-workspace-grid--memo-and-editor
+    [data-mac-window-header="memo-list"],
+  .edgeever-activity-bar + div > .edgeever-workspace-grid--focus
+    [data-mac-window-header="page"],
+  .edgeever-activity-bar + div > .edgeever-workspace-grid--focus
+    [data-mac-window-header="pane"] > div:first-child {
+    padding-left: calc(var(--edgeever-mac-traffic-light-inset) - 48px + 0.75rem);
+  }
+}
+
+/* Active Windows titleBarOverlay state (hidden when in fullscreen). */
+:root[data-edgeever-win-titlebar="overlay"]:not([data-edgeever-window-fullscreen="true"]) {
+  .edgeever-win-caption-spacer {
+    display: block;
+    height: var(--edgeever-win-titlebar-height);
+    flex-shrink: 0;
+    -webkit-app-region: drag;
+  }
+
+  /* Top-of-window banners clear the top-right Windows caption buttons. */
+  [data-mac-top-banner="true"] {
+    padding-right: var(--edgeever-win-controls-inset);
+  }
+
+  /* Right-aligned status/action clusters inside top editor rows clear Windows controls. */
+  [data-mac-window-header="pane"] [data-desktop-header-right="absolute"] {
+    right: calc(var(--edgeever-win-controls-inset) + 0.25rem);
+  }
+
+  [data-mac-window-header="pane"] > div:first-child:not(:has([data-desktop-header-right="absolute"])),
+  [data-mac-window-header="empty-pane"],
+  [data-mac-window-header="page"],
+  [data-mac-window-header="standalone-page"] {
+    padding-right: var(--edgeever-win-controls-inset);
+  }
+
+  /* When a top banner is shown in a standalone window, it owns the top-right corner. */
+  [data-mac-window-root="standalone"]:has([data-mac-top-banner="true"])
+    [data-mac-window-header="pane"] [data-desktop-header-right="absolute"] {
+    right: 0.5rem;
+  }
+
+  [data-mac-window-root="standalone"]:has([data-mac-top-banner="true"])
+    [data-mac-window-header="pane"] > div:first-child:not(:has([data-desktop-header-right="absolute"])) {
+    padding-right: 0;
+  }
+
+  /* When the docked AI sidebar is open, it owns the top-right corner (via its own
+   * edgeever-win-caption-spacer), so the editor header reclaims its full right width. */
+  :is(.edgeever-workspace-editor, [data-mac-window-root="standalone"]):has(
+    [data-desktop-ai-sidebar="open"][data-ai-sidebar-docked="true"]
+  ) [data-mac-window-header="pane"] [data-desktop-header-right="absolute"] {
+    right: 0.5rem;
+  }
+
+  :is(.edgeever-workspace-editor, [data-mac-window-root="standalone"]):has(
+    [data-desktop-ai-sidebar="open"][data-ai-sidebar-docked="true"]
+  ) [data-mac-window-header="pane"] > div:first-child:not(:has([data-desktop-header-right="absolute"])) {
+    padding-right: 0;
+  }
+}
+
+/* Narrow main window (<1024px) displays one pane at a time across the full width. */
+@media (max-width: 1023.98px) {
+  :root[data-edgeever-mac-titlebar="inset"]:not([data-edgeever-mac-fullscreen="true"]) {
+    [data-mac-window-header="memo-list"] {
+      padding-top: var(--edgeever-mac-titlebar-height);
+    }
+
+    [data-mac-window-header="pane"] > div:first-child {
+      padding-left: var(--edgeever-mac-traffic-light-inset);
+    }
+
+    [data-mac-window-header="page"] {
+      padding-left: calc(var(--edgeever-mac-traffic-light-inset) + 0.5rem);
+    }
+  }
+
+  :root[data-edgeever-win-titlebar="overlay"]:not([data-edgeever-window-fullscreen="true"]) {
+    [data-mac-window-header="memo-list"],
+    #edgeever-notebook-sidebar header {
+      padding-top: var(--edgeever-win-titlebar-height);
+    }
+  }
+}

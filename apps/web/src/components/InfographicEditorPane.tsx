@@ -773,7 +773,7 @@ function InfographicEditorSession({
     }}
   >
     <div className="relative flex h-full min-h-0 min-w-0 flex-1 flex-col">
-    <header className="shrink-0 border-b border-slate-200 bg-card">
+    <header data-mac-window-header="pane" className="shrink-0 border-b border-slate-200 bg-card">
       <div className={cn(MEMO_EDITOR_TOP_ROW_CLASS_NAME, "border-b-0")}>
         <div ref={setHeaderTitleSlot} className="min-w-0 w-full" style={titleStatusClearancePx > 0 ? { paddingRight: titleStatusClearancePx } : undefined}>
           <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 px-4 sm:flex-nowrap">
@@ -807,7 +807,7 @@ function InfographicEditorSession({
             />
           </div>
         </div>
-        <div ref={setHeaderStatusCluster} className="absolute right-1 top-0 flex h-full shrink-0 items-center gap-1 sm:right-2">
+        <div ref={setHeaderStatusCluster} data-desktop-header-right="absolute" className="absolute right-1 top-0 flex h-full shrink-0 items-center gap-1 sm:right-2">
           <div className="flex min-w-0 items-center gap-1.5">
             {readOnly ? <span className="text-xs text-slate-500">{t("infographic.readOnly")}</span> : (
               <>
